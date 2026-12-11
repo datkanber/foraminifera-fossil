@@ -63,23 +63,25 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 12px 24px;
-  background: #0c1824;
-  border-bottom: 1px solid rgb(203 162 108 / 38%);
+  padding: 12px 22px;
+  background-color: #1D1D1D;
+  background-image: var(--dot-grid-dark);
+  background-size: 16px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .mode-card-kicker {
   font-family: var(--font-mono);
   font-size: 10.5px;
   font-weight: 600;
-  letter-spacing: 0.11em;
-  color: #e4c191;
+  letter-spacing: 0.1em;
+  color: var(--accent-lavender);
 }
 
 .mode-card-step {
-  color: rgb(255 255 255 / 55%);
+  color: rgba(255, 255, 255, 0.55);
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
@@ -97,38 +99,40 @@
   display: grid;
   place-items: center;
   flex: 0 0 auto;
-  width: 58px;
-  height: 58px;
+  width: 52px;
+  height: 52px;
   padding: 8px;
-  border: 1px solid var(--ms-blue-tint-strong);
-  border-radius: 50%;
-  background: var(--ms-blue-tint);
-  transition: border-color var(--duration-fast) var(--ease-easy), transform var(--duration-normal) var(--ease-decelerate-max);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-surface-subtle);
+  transition: border-color var(--motion-btn) ease, background-color var(--motion-btn) ease;
 }
 
 .mode-card:hover .mode-icon-frame {
-  border-color: var(--geo-bronze);
-  transform: scale(1.04);
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  transform: none;
 }
 
 .mode-icon-svg {
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   max-width: 100%;
   object-fit: contain;
   display: block;
-  filter: brightness(0) saturate(100%) invert(18%) sepia(42%) saturate(1580%) hue-rotate(174deg) brightness(86%) contrast(115%);
+  filter: brightness(0) saturate(100%) invert(35%) sepia(83%) saturate(2600%) hue-rotate(224deg) brightness(98%) contrast(96%);
 }
 
 :root[data-theme="dark"] .mode-icon-svg {
-  filter: brightness(0) saturate(100%) invert(76%) sepia(26%) saturate(750%) hue-rotate(174deg) brightness(99%) contrast(95%);
+  filter: brightness(0) saturate(100%) invert(82%) sepia(18%) saturate(900%) hue-rotate(205deg) brightness(102%) contrast(98%);
 }
 
 .mode-card strong {
   font-family: var(--font-display);
-  font-size: 26px;
+  font-size: 24px;
   font-weight: 500;
   line-height: 1.2;
+  letter-spacing: -0.02em;
   color: var(--color-text);
 }
 
@@ -153,7 +157,7 @@
 }
 
 .mode-card-steps-preview span:nth-child(even) {
-  color: var(--geo-bronze);
+  color: var(--primary);
 }
 
 .mode-card-action {
@@ -161,18 +165,21 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 15px 28px;
-  border-top: 1px solid var(--color-border-subtle);
-  background: var(--color-surface-alt);
-  color: var(--color-accent-text);
-  font-size: 14px;
-  font-weight: 600;
-  transition: background-color var(--duration-fast) var(--ease-easy), color var(--duration-fast) var(--ease-easy);
+  padding: 14px 24px;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface-subtle);
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background-color var(--motion-btn) ease, color var(--motion-btn) ease;
 }
 
 .mode-card:hover .mode-card-action {
-  background: var(--color-primary);
-  color: #ffffff;
+  background: var(--primary);
+  color: #FFFFFF;
 }
 
 .mode-scope-ledger {
@@ -180,14 +187,14 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
   margin: 0;
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-card);
   background: var(--color-surface);
   overflow: hidden;
 }
 
 .mode-scope-ledger > div {
   padding: 16px 20px;
-  border-right: 1px solid var(--color-border-subtle);
+  border-right: 1px solid var(--color-border);
 }
 
 .mode-scope-ledger > div:last-child {
@@ -200,14 +207,15 @@
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--geo-bronze);
+  color: var(--color-text-muted);
 }
 
 .mode-scope-ledger dd {
   margin: 6px 0 0;
   font-family: var(--font-display);
-  font-size: 20px;
-  font-weight: 500;
+  font-size: 21px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
   color: var(--color-text);
   font-variant-numeric: tabular-nums;
 }
@@ -358,7 +366,7 @@
 }
 
 .wizard-mode-sep {
-  color: var(--geo-bronze);
+  color: var(--color-text-muted);
   font-size: 13px;
 }
 
@@ -408,7 +416,7 @@
 .wizard-progress-fill {
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, var(--color-primary), var(--geo-bronze));
+  background: var(--primary);
   transition: width var(--duration-slow) var(--ease-decelerate-max);
 }
 
@@ -424,7 +432,7 @@
 }
 
 .breadcrumb-sep {
-  color: var(--geo-bronze);
+  color: var(--color-text-muted);
 }
 
 .breadcrumb-step {
@@ -464,15 +472,15 @@
 }
 
 .steps-header {
-  font-family: var(--font-base);
-  font-size: 11.5px;
+  font-family: var(--font-mono);
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  border-bottom: 1px solid var(--color-border-subtle);
+  border-bottom: 1px solid var(--color-border);
   padding-bottom: 10px;
   margin-bottom: 12px;
-  color: var(--geo-bronze);
+  color: var(--color-text-muted);
 }
 
 .steps-empty {
@@ -596,12 +604,12 @@
 }
 
 .question-code {
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
-  color: var(--geo-bronze);
+  color: var(--color-accent-text);
   font-family: var(--font-mono);
   margin-bottom: 8px;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
 }
 
 .question-text {
@@ -688,14 +696,14 @@
   width: 26px;
   height: 26px;
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  background: var(--color-surface-alt);
-  color: var(--geo-bronze);
+  border-radius: var(--radius-tag);
+  background: var(--color-surface-subtle);
+  color: var(--color-text);
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 600;
   flex-shrink: 0;
-  transition: background-color var(--duration-fast) var(--ease-easy), border-color var(--duration-fast) var(--ease-easy), color var(--duration-fast) var(--ease-easy);
+  transition: background-color var(--motion-btn) ease, border-color var(--motion-btn) ease, color var(--motion-btn) ease;
 }
 
 .answer-btn:hover {
@@ -783,12 +791,14 @@
 .result-module-badge {
   display: inline-block;
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 600;
-  background: var(--geo-bronze-soft);
-  border: 1px solid var(--geo-bronze-border);
-  color: var(--geo-bronze);
-  border-radius: var(--radius-sm);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: var(--accent-lavender);
+  border: 1px solid rgba(80, 101, 246, 0.3);
+  color: #111111;
+  border-radius: var(--radius-tag);
   padding: 3px 10px;
   margin-bottom: 20px;
 }
@@ -956,11 +966,11 @@
   font-family: var(--font-mono);
   font-weight: 600;
   font-size: 11px;
-  background: var(--color-sap-bg);
-  border: 1px solid var(--color-border-subtle);
-  color: var(--geo-bronze);
+  background: var(--color-surface-subtle);
+  border: 1px solid var(--color-border);
+  color: var(--color-accent-text);
   padding: 2px 7px;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-tag);
   flex-shrink: 0;
 }
 

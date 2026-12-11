@@ -4,25 +4,25 @@
 
 .lab-wrapper {
   color-scheme: dark;
-  --lab-bg: #0b141e;
-  --lab-panel: #0e1925;
-  --lab-border: rgb(203 222 238 / 16%);
-  --lab-border-strong: rgb(203 222 238 / 34%);
-  --lab-text: #edf2f7;
-  --lab-muted: rgb(186 206 224 / 76%);
-  --lab-accent: #8cc9ec;
-  --lab-accent-deep: #173f5f;
-  --lab-plankton: #d98cb4;
-  --lab-art: #c79bdc;
-  --lab-danger: #f08a94;
+  --lab-bg: #111111;
+  --lab-panel: #1D1D1D;
+  --lab-border: rgba(255, 255, 255, 0.14);
+  --lab-border-strong: rgba(255, 255, 255, 0.28);
+  --lab-text: #FFFFFF;
+  --lab-muted: rgba(255, 255, 255, 0.62);
+  --lab-accent: #C7CCFF;
+  --lab-accent-deep: #5065F6;
+  --lab-plankton: #F59791;
+  --lab-art: #D49CCC;
+  --lab-danger: #E46374;
 
   position: relative;
   width: 100%;
-  height: calc(100vh - var(--header-height));
-  height: calc(100dvh - var(--header-height));
-  min-height: 480px;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 540px;
   overflow: hidden;
-  background: #060d15;
+  background: #111111;
   font-family: var(--font-base), system-ui, sans-serif;
   color: var(--lab-text);
 }
@@ -378,7 +378,7 @@
 
 .lab-help-btn {
   position: absolute;
-  top: 16px;
+  top: calc(var(--header-height) + 12px);
   right: 16px;
   width: 40px;
   height: 40px;
@@ -408,10 +408,10 @@
 /* ── NOTEBOOK ─────────────────────────────────────────────────────────────── */
 .lab-notebook {
   position: absolute;
-  top: 16px;
+  top: calc(var(--header-height) + 12px);
   left: 16px;
   width: 290px;
-  max-height: calc(100% - 90px);
+  max-height: calc(100% - var(--header-height) - 96px);
   display: flex;
   flex-direction: column;
   background: var(--lab-bg);

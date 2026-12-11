@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useLanguage } from "../contexts/LanguageContext";
-import TypewriterText from "../components/ms/TypewriterText";
+import HeroParticleCanvas from "../components/dk/HeroParticleCanvas";
+import AnimatedCounter from "../components/dk/AnimatedCounter";
 import { dayTwoPhotos } from "../data/fieldPhotos";
 import workshopPhoto from "../assets/photos/1792745417607.jpg";
 import collectionPhoto from "../assets/photos/1792745403944.jpg";
@@ -16,948 +17,976 @@ import discocyclinaImg from "../assets/hyaline/discocyclina.png";
 import lepidocyclinaImg from "../assets/hyaline/lepidocyclina.png";
 import orbitoclypeusImg from "../assets/hyaline/orbitoclypeus.png";
 import asterocyclinaImg from "../assets/hyaline/asterocyclina.png";
-import Reveal from "../components/ms/Reveal";
 import "../styles/pages/home.css";
 
-const featuredTaxa = [
+const PARTNER_STANDARDS = [
+  "ESOGÜ GEOLOGY",
+  "ERASMUS+ STONE",
+  "WORMS APHIA API",
+  "OWL 2 DL · HERMIT",
+  "NEO4J KNOWLEDGE GRAPH",
+  "GEOKNOW RELEASE v33",
+];
+
+const CAROUSEL_ITEMS = [
   {
-    plate: "PL. I",
-    name: "Amphistegina",
+    id: "stone-field",
+    to: "/haberler#day-2",
+    img: (dayTwoPhotos.find(p => p.id === "20261023_150127") || dayTwoPhotos[8]).src,
+    fit: "cover",
+    date: { tr: "22–24 EKİM 2026", en: "22–24 OCT 2026" },
+    title: {
+      tr: "Yazılıkaya ve Frig Vadisi Saha Çalışması",
+      en: "Yazılıkaya & Phrygian Valley Field Study",
+    },
+    meta: { tr: "STONE Geo Academy · Eskişehir", en: "STONE Geo Academy · Eskişehir" },
+    initials: "ST",
+  },
+  {
+    id: "stone-lab",
+    to: "/haberler#day-1",
+    img: workshopPhoto,
+    fit: "cover",
+    date: { tr: "ESOGÜ ATÖLYE", en: "ESOGÜ WORKSHOP" },
+    title: {
+      tr: "Laboratuvarda İnce Kesit ve Taş Mirası Oturumu",
+      en: "Thin-Section & Stone Heritage Lab Session",
+    },
+    meta: { tr: "Türkiye · İspanya Ortaklığı", en: "Türkiye · Spain Partnership" },
+    initials: "ES",
+  },
+  {
+    id: "amphistegina",
+    to: "/jeoloji?taxon=Amphistegina",
     img: amphisteginaImg,
-    age: { tr: "İlerdiyen – Küiziyen", en: "Ilerdian – Cuisian" },
-    zone: { tr: "Sığ Karbonat Rampası", en: "Shallow Carbonate Ramp" },
+    fit: "contain",
+    date: { tr: "İLERDİYEN – KÜİZİYEN", en: "ILERDIAN – CUISIAN" },
+    title: { tr: "Amphistegina · Sığ Karbonat Rampası", en: "Amphistegina · Shallow Carbonate Ramp" },
+    meta: { tr: "Hiyalin Modülü · Takson Profili", en: "Hyaline Module · Taxon Profile" },
+    initials: "Am",
   },
   {
-    plate: "PL. II",
-    name: "Heterostegina",
-    img: heterosteginaImg,
-    age: { tr: "Küiziyen – Orta Eosen", en: "Cuisian – Middle Eocene" },
-    zone: { tr: "İç / Orta Şelf", en: "Inner / Middle Shelf" },
-  },
-  {
-    plate: "PL. III",
-    name: "Discocyclina",
+    id: "discocyclina",
+    to: "/jeoloji?taxon=Discocyclina",
     img: discocyclinaImg,
-    age: { tr: "Tanesiyen – Küiziyen", en: "Thanetian – Cuisian" },
-    zone: { tr: "Orta – Dış Şelf", en: "Middle – Outer Shelf" },
+    fit: "contain",
+    date: { tr: "TANESİYEN – KÜİZİYEN", en: "THANETIAN – CUISIAN" },
+    title: { tr: "Discocyclina · Orta – Dış Şelf", en: "Discocyclina · Middle – Outer Shelf" },
+    meta: { tr: "Hiyalin Modülü · Takson Profili", en: "Hyaline Module · Taxon Profile" },
+    initials: "Di",
   },
   {
-    plate: "PL. IV",
-    name: "Orbitoclypeus",
+    id: "heterostegina",
+    to: "/jeoloji?taxon=Heterostegina",
+    img: heterosteginaImg,
+    fit: "contain",
+    date: { tr: "KÜİZİYEN – ORTA EOSEN", en: "CUISIAN – MID EOCENE" },
+    title: { tr: "Heterostegina · İç / Orta Şelf", en: "Heterostegina · Inner / Middle Shelf" },
+    meta: { tr: "Hiyalin Modülü · Takson Profili", en: "Hyaline Module · Taxon Profile" },
+    initials: "He",
+  },
+  {
+    id: "orbitoclypeus",
+    to: "/jeoloji?taxon=Orbitoclypeus",
     img: orbitoclypeusImg,
-    age: { tr: "Tanesiyen – İlerdiyen", en: "Thanetian – Ilerdian" },
-    zone: { tr: "Düşük Enerjili Rampa", en: "Low-Energy Ramp" },
+    fit: "contain",
+    date: { tr: "TANESİYEN – İLERDİYEN", en: "THANETIAN – ILERDIAN" },
+    title: { tr: "Orbitoclypeus · Düşük Enerjili Rampa", en: "Orbitoclypeus · Low-Energy Ramp" },
+    meta: { tr: "Hiyalin Modülü · Takson Profili", en: "Hyaline Module · Taxon Profile" },
+    initials: "Or",
   },
   {
-    plate: "PL. V",
-    name: "Asterocyclina",
+    id: "asterocyclina",
+    to: "/jeoloji?taxon=Asterocyclina",
     img: asterocyclinaImg,
-    age: { tr: "İlerdiyen – Küiziyen", en: "Ilerdian – Cuisian" },
-    zone: { tr: "Orta Rampa Fasiyesi", en: "Mid-Ramp Facies" },
+    fit: "contain",
+    date: { tr: "İLERDİYEN – KÜİZİYEN", en: "ILERDIAN – CUISIAN" },
+    title: { tr: "Asterocyclina · Orta Rampa Fasiyesi", en: "Asterocyclina · Mid-Ramp Facies" },
+    meta: { tr: "Hiyalin Modülü · Takson Profili", en: "Hyaline Module · Taxon Profile" },
+    initials: "As",
   },
   {
-    plate: "PL. VI",
-    name: "Lepidocyclina",
+    id: "lepidocyclina",
+    to: "/jeoloji?taxon=Lepidocyclina",
     img: lepidocyclinaImg,
-    age: { tr: "Eosen Geçiş Zonu", en: "Eocene Transition Zone" },
-    zone: { tr: "Resif Önü / Şelf", en: "Fore-Reef / Shelf" },
+    fit: "contain",
+    date: { tr: "EOSEN GEÇİŞ ZONU", en: "EOCENE TRANSITION" },
+    title: { tr: "Lepidocyclina · Resif Önü / Şelf", en: "Lepidocyclina · Fore-Reef / Shelf" },
+    meta: { tr: "Hiyalin Modülü · Takson Profili", en: "Hyaline Module · Taxon Profile" },
+    initials: "Le",
   },
 ];
-
-const heroSlides = [
-  {
-    id: "spotlight-1",
-    photo: dayTwoPhotos.find(p => p.id === "20261023_150127") || dayTwoPhotos[8],
-    tabLabel: {
-      tr: "Dijital Keşif",
-      en: "Digital Discovery",
-    },
-    eyebrow: {
-      tr: "Dijital Jeoloji ve Fosil Keşfi",
-      en: "Digital Geology & Fossil Discovery",
-    },
-    title: {
-      tr: "Dünyanın geçmişini mikroskobik yaşamla okuyun.",
-      en: "Read Earth's past through microscopic life.",
-    },
-    summary: {
-      tr: "Foraminiferleri kural tabanlı ontoloji ve görsel yapay zekâ ile tanıyın, jeolojik bağlamı keşfedin ve bilimsel gözlemlerinizi karar desteğine dönüştürün.",
-      en: "Identify foraminifera with rule-based ontology and visual AI, explore their geological context, and turn observations into decision support.",
-    },
-    actionPrimary: {
-      to: "/tani",
-      tr: "Tanılamayı başlat",
-      en: "Start identification",
-    },
-    actionSecondary: {
-      to: "/lab",
-      tr: "3D Laboratuvarı Keşfet",
-      en: "Explore 3D Lab",
-    },
-  },
-  {
-    id: "spotlight-2",
-    photo: dayTwoPhotos.find(p => p.id === "20261023_145821") || dayTwoPhotos[6],
-    tabLabel: {
-      tr: "STONE Saha Mirası",
-      en: "STONE Heritage",
-    },
-    eyebrow: {
-      tr: "Erasmus+ STONE Saha Çalışması",
-      en: "Erasmus+ STONE Field Study",
-    },
-    title: {
-      tr: "Yazılıkaya ve Frig Vadisi'nde jeolojik miras.",
-      en: "Geological heritage in Yazılıkaya and Phrygian Valley.",
-    },
-    summary: {
-      tr: "Türkiye ve İspanya'dan araştırmacılar Eskişehir'de taş mirası ve jeolojik formasyonları yerinde inceledi.",
-      en: "Researchers from Türkiye and Spain examined stone heritage and geological formations on-site in Eskişehir.",
-    },
-    actionPrimary: {
-      to: "/haberler",
-      tr: "Etkinlik Raporunu Oku",
-      en: "Read Event Report",
-    },
-    actionSecondary: {
-      to: "/jeoloji",
-      tr: "Jeolojik Bağlam",
-      en: "Geological Context",
-    },
-  },
-  {
-    id: "spotlight-3",
-    photo: {
-      id: "visual-ai-thin-section",
-      src: thinSectionVisual,
-      caption: {
-        tr: "İnce kesitte kavkı duvarları ve loca düzeni",
-        en: "Test walls and chamber arrangements in thin section",
-      },
-    },
-    tabLabel: {
-      tr: "Görsel Yapay Zekâ",
-      en: "Visual AI",
-    },
-    eyebrow: {
-      tr: "Görsel Yapay Zekâ & Karar Destek",
-      en: "Visual AI & Decision Support",
-    },
-    title: {
-      tr: "Mikroskop kesitlerinden otomatik karakter çıkarımı.",
-      en: "Automated character extraction from thin-section imagery.",
-    },
-    summary: {
-      tr: "Görsel YZ modeli foraminifer kesitlerindeki loca dizilimi, duvar yapısı ve kavkı formunu tespit ederek tanı sürecinizi hızlandırır.",
-      en: "Our Visual AI model identifies chamber arrangements, wall structures, and test forms from thin sections to accelerate diagnosis.",
-    },
-    actionPrimary: {
-      to: "/vlm",
-      tr: "Görsel YZ'yi Dene",
-      en: "Try Visual AI",
-    },
-    actionSecondary: {
-      to: "/hakkinda",
-      tr: "Proje Hakkında",
-      en: "About Project",
-    },
-  },
-];
-
-const galleryPhotos = [
-  ...dayTwoPhotos
-    .filter(photo => ["20261023_150127", "20261023_145547"].includes(photo.id))
-    .map(photo => ({ ...photo, href: "/haberler#day-2" })),
-  {
-    id: "workshop",
-    src: workshopPhoto,
-    width: 1152,
-    height: 1536,
-    href: "/haberler#day-1",
-    caption: { tr: "Laboratuvarda bilgi paylaşımı", en: "Sharing knowledge in the laboratory" },
-  },
-  {
-    id: "collections",
-    src: collectionPhoto,
-    width: 1152,
-    height: 1536,
-    href: "/haberler#day-1",
-    caption: { tr: "Jeoloji koleksiyonlarının ziyareti", en: "Visiting the geological collections" },
-  },
-];
-
-function QuickIcon({ name }) {
-  if (name === "diagnose") {
-    return (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-        <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z" />
-        <path d="M12 6a6 6 0 1 0 6 6 6 6 0 0 0-6-6zm0 10a4 4 0 1 1 4-4 4 4 0 0 1-4 4z" />
-        <circle cx="12" cy="12" r="1.5" />
-      </svg>
-    );
-  }
-  if (name === "vlm") {
-    return (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-        <rect x="3" y="3" width="18" height="18" rx="2" />
-        <circle cx="8.5" cy="8.5" r="1.5" />
-        <path d="m21 15-5-5L5 21" />
-        <path d="m15 11 2-2 4 4" />
-      </svg>
-    );
-  }
-  if (name === "lab") {
-    return (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-        <path d="m12 2 9 5v10l-9 5-9-5V7l9-5z" />
-        <path d="m12 12 9-5" />
-        <path d="M12 12v10" />
-        <path d="m12 12-9-5" />
-      </svg>
-    );
-  }
-  if (name === "geology") {
-    return (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-        <path d="M2 18h20" />
-        <path d="M2 12h20" />
-        <path d="M2 6h20" />
-        <path d="m6 6 4 6-4 6" />
-        <path d="m14 6 4 6-4 6" />
-      </svg>
-    );
-  }
-  if (name === "news") {
-    return (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-        <rect x="3" y="4" width="18" height="16" rx="2" />
-        <line x1="7" y1="8" x2="17" y2="8" />
-        <line x1="7" y1="12" x2="17" y2="12" />
-        <line x1="7" y1="16" x2="13" y2="16" />
-      </svg>
-    );
-  }
-  return null;
-}
-
-const SLIDE_DURATION_MS = 7000;
 
 export default function Home() {
   const { lang } = useLanguage();
-  const [slideIndex, setSlideIndex] = useState(0);
-  const swipeStart = useRef(null);
-  const [isHovered, setIsHovered] = useState(false);
-  const [isUserPaused, setIsUserPaused] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  const [hasFocus, setHasFocus] = useState(false);
-  const [isDocumentVisible, setIsDocumentVisible] = useState(() => !document.hidden);
-  const [persona, setPersona] = useState("researchers");
+  const [activeSticky, setActiveSticky] = useState(0);
+  const [apiTab, setApiTab] = useState("score");
+  const [copiedKey, setCopiedKey] = useState(null);
+  const [carouselIndex, setCarouselIndex] = useState(0);
+  const cardRefs = useRef([]);
 
-  const activeSlide = heroSlides[slideIndex];
-  const isPaused = isHovered || hasFocus || isUserPaused || !isDocumentVisible;
-
-  useEffect(() => {
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const onPreferenceChange = event => { if (event.matches) setIsUserPaused(true); };
-    const onVisibilityChange = () => setIsDocumentVisible(!document.hidden);
-    preference.addEventListener("change", onPreferenceChange);
-    document.addEventListener("visibilitychange", onVisibilityChange);
-    return () => {
-      preference.removeEventListener("change", onPreferenceChange);
-      document.removeEventListener("visibilitychange", onVisibilityChange);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (isPaused) return;
-    const timer = window.setInterval(() => {
-      setSlideIndex(prev => (prev + 1) % heroSlides.length);
-    }, SLIDE_DURATION_MS);
-    return () => window.clearInterval(timer);
-  }, [isPaused, slideIndex]);
-
-  useEffect(() => {
-    heroSlides.forEach(slide => {
-      if (slide.photo?.src) {
-        const img = new Image();
-        img.src = slide.photo.src;
-      }
-    });
-  }, []);
-
-  function navigateTabs(event, keys, select) {
-    if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(event.key)) return;
-    const tabs = Array.from(event.currentTarget.querySelectorAll('[role="tab"]'));
-    const current = tabs.indexOf(document.activeElement);
-    if (current < 0) return;
-    event.preventDefault();
-    const isNext = event.key === "ArrowRight" || event.key === "ArrowDown";
-    const index = event.key === "Home" ? 0 : event.key === "End" ? tabs.length - 1
-      : (current + (isNext ? 1 : -1) + tabs.length) % tabs.length;
-    select(keys[index]);
-    tabs[index].focus();
-  }
-
-  const personaGuides = {
-    researchers: {
+  const stickyFeatures = [
+    {
+      id: "decision-engine",
       num: "01",
-      label: { tr: "Araştırmacılar için", en: "For Researchers" },
-      title: { tr: "Şeffaf Karakter Kuralları ve WoRMS Entegrasyonu", en: "Transparent Character Rules & WoRMS Integration" },
+      title: { tr: "Karar Ağacı ve 21 Karakterli Puanlama", en: "Decision Tree & 21-Character Scoring" },
       desc: {
-        tr: "İnce kesit fotoğraflarından Görsel YZ ile karakter çıkarımı yapın, kural matrisinde aday cinsleri daraltın ve her eşleşmenin stratigrafik dayanağını görün.",
-        en: "Extract diagnostic traits from thin sections with Visual AI, narrow candidates through the rule matrix, and inspect each match's stratigraphic rationale.",
+        tr: "78 karar düğümü ve 708 derecelendirilmiş kural kartı (M/D/S/C) ile aday cinsleri şeffaf biçimde eleyin; gözlenemeyen veya belirsiz karakterleri cezalandırmadan izleyin.",
+        en: "Narrow candidate genera transparently across 78 decision nodes and 708 graded rule cards (M/D/S/C) while handling unobservable or uncertain states safely.",
       },
-      cta: { to: "/vlm", tr: "Görsel YZ Stüdyosunu Aç", en: "Open Visual AI Studio" },
+      cta: { to: "/tani", tr: "Tanı motorunu aç", en: "Open diagnosis engine" },
     },
-    students: {
+    {
+      id: "visual-ai",
       num: "02",
-      label: { tr: "Öğrenciler ve Eğitim", en: "For Students & Education" },
-      title: { tr: "3D Sanal Laboratuvarda Etkileşimli Kavkı İnceleme", en: "Interactive Shell Inspection in the 3D Virtual Lab" },
+      title: { tr: "Görsel Yapay Zekâ İnce Kesit Çıkarımı", en: "Visual AI Thin-Section Extraction" },
       desc: {
-        tr: "Hiyalin, porselen ve aglütinat kavkı örneklerini 3D kesit modunda döndürün, ölçüm cetveliyle karşılaştırın ve kısa tanı testiyle bilginizi sınayın.",
-        en: "Inspect hyaline, porcelaneous, and agglutinated tests in 3D cross-section mode, compare sizes on the logarithmic ruler, and test yourself in the lab quiz.",
+        tr: "Optik mikroskop ince kesit görüntülerinden duvar bileşimi, sarılım ve loca karakterlerini kontrollü CHR sözlüğüne normalize ederek karar motoruna bağlayın.",
+        en: "Extract wall composition, coiling, and chamber traits from optical thin-section imagery normalized directly to the controlled CHR vocabulary.",
       },
-      cta: { to: "/lab", tr: "3D Laboratuvara Gir", en: "Enter 3D Lab" },
+      cta: { to: "/vlm", tr: "Görsel YZ stüdyosu", en: "Visual AI studio" },
     },
-    fieldwork: {
+    {
+      id: "virtual-lab",
       num: "03",
-      label: { tr: "Saha ve Taş Mirası", en: "Fieldwork & Heritage" },
-      title: { tr: "Paleosen–Eosen Zaman Çizelgesi ve STONE Raporları", en: "Paleocene–Eocene Timeline & STONE Field Reports" },
+      title: { tr: "3D Sanal Müze ve Kavkı Kesitleri", en: "3D Virtual Museum & Shell Cross-Sections" },
       desc: {
-        tr: "Tanesiyen'den Küiziyen'e çökelme derinliklerini filtreleyin ve Yazılıkaya Frig Vadisi ile ESOGÜ'de yürütülen uluslararası saha belgelerine erişin.",
-        en: "Filter depositional depth zones from Thanetian to Cuisian and browse international field documentation from Yazılıkaya and ESOGÜ.",
+        tr: "Üç boyutlu foraminifer modellerini tarayıcıda döndürün, kesit sürgüsüyle iç loca mimarisini inceleyin ve logaritmik cetvel üzerinde karşılaştırın.",
+        en: "Inspect interactive 3D foraminifera models in the browser, slice internal chambers with the section slider, and compare scale on a logarithmic ruler.",
       },
-      cta: { to: "/jeoloji", tr: "Jeolojik Bağlamı Keşfet", en: "Explore Geological Context" },
-    },
-  };
-  const personaKeys = Object.keys(personaGuides);
-  const slideIds = heroSlides.map((_, index) => index);
-
-  const quickItems = [
-    {
-      num: "01",
-      to: "/tani",
-      icon: "diagnose",
-      title: lang === "tr" ? "Tanı Yap" : "Diagnose",
-      sub: lang === "tr" ? "Karar ağacı ve puanlama" : "Decision tree & scoring",
+      cta: { to: "/lab", tr: "3D laboratuvara gir", en: "Enter 3D laboratory" },
     },
     {
-      num: "02",
-      to: "/vlm",
-      icon: "vlm",
-      title: lang === "tr" ? "Görsel YZ" : "Visual AI",
-      sub: lang === "tr" ? "İnce kesit karakter çıkarımı" : "Thin-section extraction",
-    },
-    {
-      num: "03",
-      to: "/lab",
-      icon: "lab",
-      title: lang === "tr" ? "3D Laboratuvar" : "3D Lab",
-      sub: lang === "tr" ? "Etkileşimli kavkı modelleri" : "Interactive shell models",
-    },
-    {
+      id: "worms-geology",
       num: "04",
-      to: "/jeoloji",
-      icon: "geology",
-      title: lang === "tr" ? "Jeoloji" : "Geology",
-      sub: lang === "tr" ? "Paleosen–Eosen ortamları" : "Paleocene–Eocene zones",
-    },
-    {
-      num: "05",
-      to: "/haberler",
-      icon: "news",
-      title: lang === "tr" ? "Haberler" : "News",
-      sub: lang === "tr" ? "STONE Geo Academy arşivi" : "STONE Geo Academy archive",
+      title: { tr: "Paleo-Ortam ve Canlı WoRMS Doğrulaması", en: "Paleo-Environments & Live WoRMS Validation" },
+      desc: {
+        tr: "Tanesiyen'den Küiziyen'e çökelme derinliği kayıtlarını inceleyin; her cins için canlı WoRMS AphiaID kabul durumu ve eşanlamlılık kayıtlarını anında doğrulayın.",
+        en: "Explore Thanetian–Cuisian depositional depth records and verify live WoRMS AphiaID acceptance status and synonymy for every genus.",
+      },
+      cta: { to: "/jeoloji", tr: "Jeolojik bağlam", en: "Geological context" },
     },
   ];
 
-  const [leadPhoto, ...stripPhotos] = galleryPhotos;
-
-  const handlePrev = () => {
-    setSlideIndex(prev => (prev - 1 + heroSlides.length) % heroSlides.length);
+  const apiTabs = {
+    score: {
+      label: { tr: "SKOR API", en: "SCORE API" },
+      desc: {
+        tr: "21 kontrollü karakter üzerinden kanıt ağırlıklı sıralama ve zorunlu (M) kural elemesi yapın.",
+        en: "Run evidence-weighted ranking and mandatory (M) rule exclusions across 21 controlled characters.",
+      },
+      cmd: `curl -X POST https://foraminifera-fossil.onrender.com/api/diagnose/score -H "Content-Type: application/json" -d '{"observations":{"CHR_01":{"value":"AGGLUTINATED","state":"PRESENT"}}}'`,
+      primary: { to: "/tani", tr: "Puanlamayı dene", en: "Try scoring" },
+      secondary: { to: "/hakkinda", tr: "Ontoloji şeması", en: "Ontology schema" },
+    },
+    health: {
+      label: { tr: "SÜRÜM & GRAF", en: "RELEASE & GRAPH" },
+      desc: {
+        tr: "Canlı Neo4j bilgi grafı ile API'nin SHA-256 veri parmak izini ve v33 sürüm eşleşmesini doğrulayın.",
+        en: "Verify the live Neo4j graph release tag and SHA-256 data checksum against the running API.",
+      },
+      cmd: `curl https://foraminifera-fossil.onrender.com/api/health`,
+      primary: { to: "/tani", tr: "Karar ağacına geç", en: "Launch decision tree" },
+      secondary: { to: "/iletisim", tr: "Araştırma ekibi", en: "Research team" },
+    },
+    worms: {
+      label: { tr: "CANLI WORMS", en: "LIVE WORMS" },
+      desc: {
+        tr: "Fosil kayıtlarını da kapsayan extant_only=false sorgusuyla taksonomik kabul durumunu çekin.",
+        en: "Query live WoRMS taxonomic acceptance including extinct fossil genera via extant_only=false.",
+      },
+      cmd: `curl https://foraminifera-fossil.onrender.com/api/taxa/Rhabdammina/profile`,
+      primary: { to: "/jeoloji", tr: "Takson profilleri", en: "Taxon profiles" },
+      secondary: { to: "/lab", tr: "3D örnekleri aç", en: "Open 3D specimens" },
+    },
   };
 
-  const handleNext = () => {
-    setSlideIndex(prev => (prev + 1) % heroSlides.length);
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return undefined;
+    const nodes = cardRefs.current.filter(Boolean);
+    if (nodes.length === 0) return undefined;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        let bestIdx = -1;
+        let bestRatio = 0;
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && entry.intersectionRatio >= bestRatio) {
+            bestRatio = entry.intersectionRatio;
+            bestIdx = Number(entry.target.getAttribute("data-sticky-idx"));
+          }
+        });
+        if (bestIdx >= 0) {
+          setActiveSticky(bestIdx);
+        }
+      },
+      { rootMargin: "-26% 0px -38% 0px", threshold: [0.15, 0.4, 0.7] }
+    );
+
+    nodes.forEach((n) => observer.observe(n));
+    return () => observer.disconnect();
+  }, []);
+
+  const handleSelectSticky = (idx) => {
+    setActiveSticky(idx);
+    const target = cardRefs.current[idx];
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
   };
 
-  const handleSwipeStart = event => {
-    if (event.pointerType === "mouse") return;
-    swipeStart.current = { x: event.clientX, y: event.clientY };
+  const handleCopy = (key, text) => {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).catch(() => {});
+    }
+    setCopiedKey(key);
+    window.setTimeout(() => setCopiedKey(null), 1800);
   };
 
-  const handleSwipeEnd = event => {
-    if (!swipeStart.current || event.pointerType === "mouse") return;
-    const dx = event.clientX - swipeStart.current.x;
-    const dy = event.clientY - swipeStart.current.y;
-    swipeStart.current = null;
-    if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
-    if (dx < 0) handleNext();
-    else handlePrev();
-  };
+  const maxCarousel = CAROUSEL_ITEMS.length - 1;
+  const prevSlide = () => setCarouselIndex((i) => (i <= 0 ? maxCarousel : i - 1));
+  const nextSlide = () => setCarouselIndex((i) => (i >= maxCarousel ? 0 : i + 1));
+
+  const visibleCarousel = [
+    CAROUSEL_ITEMS[carouselIndex % CAROUSEL_ITEMS.length],
+    CAROUSEL_ITEMS[(carouselIndex + 1) % CAROUSEL_ITEMS.length],
+    CAROUSEL_ITEMS[(carouselIndex + 2) % CAROUSEL_ITEMS.length],
+  ];
+
+  const currentApi = apiTabs[apiTab];
 
   return (
-    <main className="gk-home" lang={lang}>
-      {/* ── 1. FULL-BLEED CINEMATIC GEOLOGICAL COVER ── */}
-      <section
-        className={`gk-hero${isPaused ? " is-paused" : ""}`}
-        aria-roledescription="carousel"
-        aria-label={lang === "tr" ? "Öne Çıkanlar" : "Featured Highlights"}
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
-        onFocusCapture={() => setHasFocus(true)}
-        onBlurCapture={event => {
-          if (!event.currentTarget.contains(event.relatedTarget)) {
-            setHasFocus(false);
-          }
-        }}
-        onPointerDown={handleSwipeStart}
-        onPointerUp={handleSwipeEnd}
-        onPointerCancel={() => { swipeStart.current = null; }}
-      >
-        <div className="gk-hero-backdrop" key={`bg-${activeSlide.id}`} aria-hidden="true">
-          <img
-            src={activeSlide.photo.src}
-            alt=""
-            className="gk-hero-bg-img"
-            decoding="async"
-            fetchPriority="high"
-          />
-          <div className="gk-hero-scrim" />
-          <div className="gk-hero-grid-overlay" />
+    <main className="dk-home" lang={lang}>
+      {/* ══════════════════════════════════════════════════════════════════
+          LAYER 1 · HERO (#111111 Ink + Animated Particle Canvas + Floating Chips)
+          ══════════════════════════════════════════════════════════════════ */}
+      <section className="dk-hero" aria-labelledby="dk-hero-title">
+        <HeroParticleCanvas className="dk-hero-canvas" />
+        <div className="dk-hero-glow" aria-hidden="true" />
+
+        {/* Subtle drifting mono telemetry chips */}
+        <div className="dk-hero-floats" aria-hidden="true">
+          <span className="dk-chip dk-chip--dark dk-float-1">
+            <span className="dk-dot dk-dot--green" /> OWL 2 · HERMIT
+          </span>
+          <span className="dk-chip dk-chip--dark dk-float-2">
+            <span className="dk-dot dk-dot--lavender" /> 75 GENERA · 708 RULES
+          </span>
+          <span className="dk-chip dk-chip--dark dk-float-3">
+            <span className="dk-dot dk-dot--coral" /> LIVE WORMS · v33
+          </span>
         </div>
 
-        <div className="ms-container gk-hero-inner">
-          <div className="gk-hero-top-ledger">
-            <span className="gk-hero-coord">
-              {lang === "tr"
-                ? "MONOGRAFİ ARŞİVİ // PALEOSEN–EOSEN BENTİK FORAMİNİFERA"
-                : "MONOGRAPH ARCHIVE // PALEOCENE–EOCENE BENTHIC FORAMINIFERA"}
-            </span>
-            <div className="gk-hero-top-right">
-              <span className="gk-hero-counter" aria-live="polite">
-                {String(slideIndex + 1).padStart(2, "0")} / {String(heroSlides.length).padStart(2, "0")}
+        <div className="ms-container dk-hero-inner">
+          <div className="dk-hero-announce-row">
+            <Link to="/haberler" className="dk-announce">
+              <span className="dk-announce-new">NEW</span>
+              <span className="dk-announce-text">
+                {lang === "tr"
+                  ? "STONE Eskişehir Digital Geo Academy — Saha ve atölye raporu yayında"
+                  : "STONE Eskişehir Digital Geo Academy — Field & workshop report live"}
               </span>
-              <div className="gk-hero-controls">
-                <button
-                  type="button"
-                  className="gk-hero-ctrl"
-                  onClick={handlePrev}
-                  aria-label={lang === "tr" ? "Önceki slayt" : "Previous slide"}
-                >
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
-                    <path d="m15 18-6-6 6-6" />
-                  </svg>
-                </button>
-                <button
-                  type="button"
-                  className="gk-hero-ctrl"
-                  onClick={handleNext}
-                  aria-label={lang === "tr" ? "Sonraki slayt" : "Next slide"}
-                >
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
-                    <path d="m9 6 6 6-6 6" />
-                  </svg>
-                </button>
-                <button
-                  type="button"
-                  className="gk-hero-ctrl"
-                  onClick={() => setIsUserPaused(p => !p)}
-                  aria-pressed={isUserPaused}
-                  aria-label={isUserPaused ? (lang === "tr" ? "Otomatik geçişi başlat" : "Play slideshow") : (lang === "tr" ? "Otomatik geçişi duraklat" : "Pause slideshow")}
-                >
-                  {isUserPaused ? (
-                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                      <path d="M8 5v14l11-7z" />
-                    </svg>
-                  ) : (
-                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                      <rect x="6" y="5" width="4" height="14" rx="1" />
-                      <rect x="14" y="5" width="4" height="14" rx="1" />
-                    </svg>
-                  )}
-                </button>
-              </div>
-            </div>
+              <span className="dk-announce-arrow" aria-hidden="true">↗</span>
+            </Link>
           </div>
 
-          <div
-            className="gk-hero-stage"
-            id={`gk-slide-panel-${activeSlide.id}`}
-            role="tabpanel"
-            aria-labelledby={`gk-slide-tab-${activeSlide.id}`}
-          >
-            <div className="gk-hero-copy" key={`copy-${activeSlide.id}`}>
-              <p className="ms-eyebrow gk-hero-eyebrow">{activeSlide.eyebrow[lang]}</p>
-              <h1 className="gk-hero-title">
-                <TypewriterText text={activeSlide.title[lang]} />
+          <div className="dk-hero-grid">
+            <div className="dk-hero-headline-col">
+              <h1 id="dk-hero-title" className="dk-hero-h1 dk-two-tone">
+                <span className="dk-stagger-line dk-stagger-1">
+                  {lang === "tr" ? "Dünyanın geçmişini" : "Read Earth's past"}
+                </span>
+                <span className="dk-stagger-line dk-stagger-2 dk-two-tone-muted">
+                  {lang === "tr" ? "mikroskobik yaşamla okuyun." : "through microscopic life."}
+                </span>
               </h1>
-              <p className="gk-hero-lead">{activeSlide.summary[lang]}</p>
-              <div className="gk-hero-actions">
-                <Link className="gk-hero-btn-primary" to={activeSlide.actionPrimary.to}>
-                  <span>{activeSlide.actionPrimary[lang]}</span>
-                  <span className="gk-arrow" aria-hidden="true">→</span>
+            </div>
+
+            <div className="dk-hero-aside-col dk-stagger-line dk-stagger-3">
+              <p className="dk-hero-desc">
+                {lang === "tr"
+                  ? "Paleosen–Eosen bentik foraminiferleri için şeffaf kural tabanlı ontoloji, 21 karakterli puanlama motoru, görsel yapay zekâ ve 3B sanal laboratuvar."
+                  : "Transparent rule-based ontology, 21-character evidence scoring, visual AI extraction, and an interactive 3D lab for Paleocene–Eocene benthic foraminifera."}
+              </p>
+              <div className="dk-hero-cta-row">
+                <Link to="/tani" className="dk-btn dk-btn--lg">
+                  <span>{lang === "tr" ? "Tanılamayı başlat" : "Start identification"}</span>
+                  <span aria-hidden="true">→</span>
                 </Link>
-                <Link className="gk-hero-btn-secondary" to={activeSlide.actionSecondary.to}>
-                  <span>{activeSlide.actionSecondary[lang]}</span>
+                <Link to="/lab" className="dk-btn dk-btn--lg dk-btn--outline-dark">
+                  <span>{lang === "tr" ? "3D Laboratuvar" : "3D Laboratory"}</span>
                   <span aria-hidden="true">↗</span>
                 </Link>
               </div>
             </div>
-
-            <aside
-              className="gk-hero-dossier"
-              aria-label={lang === "tr" ? "Ontoloji kapsam özeti" : "Ontology scope summary"}
-            >
-              <div className="gk-dossier-head">
-                <span>{lang === "tr" ? "ONTOLOJİ SPEC · v33" : "ONTOLOGY SPEC · v33"}</span>
-                <span>OWL 2 / NEO4J</span>
-              </div>
-              <dl className="gk-dossier-stats">
-                <div>
-                  <dt>{lang === "tr" ? "Bentik Cins" : "Benthic Genera"}</dt>
-                  <dd>75</dd>
-                </div>
-                <div>
-                  <dt>{lang === "tr" ? "Kural Kartı" : "Rule Cards"}</dt>
-                  <dd>708</dd>
-                </div>
-                <div>
-                  <dt>{lang === "tr" ? "Karakter" : "Characters"}</dt>
-                  <dd>21</dd>
-                </div>
-              </dl>
-              <p className="gk-dossier-modules">
-                {lang === "tr"
-                  ? "Aglütinat (25) · Porselen (25) · Hiyalin (25) · Canlı WoRMS doğrulaması"
-                  : "Agglutinated (25) · Porcelaneous (25) · Hyaline (25) · Live WoRMS validation"}
-              </p>
-              <div className="gk-dossier-caption">
-                <span className="gk-dossier-fig">FIG. {String(slideIndex + 1).padStart(2, "0")}</span>
-                <span>{activeSlide.photo.caption?.[lang] || activeSlide.tabLabel[lang]}</span>
-              </div>
-            </aside>
           </div>
 
-          {/* Integrated Architectural Chapter Rail inside the Cover */}
-          <div className="gk-hero-rail">
-            <div
-              className="gk-hero-tabs"
-              role="tablist"
-              aria-label={lang === "tr" ? "Öne çıkan başlıklar" : "Featured slides"}
-              onKeyDown={event => navigateTabs(event, slideIds, setSlideIndex)}
+          {/* Monochrome institutional & standards bar */}
+          <div className="dk-hero-logos" aria-label={lang === "tr" ? "Kurumsal standartlar" : "Institutional standards"}>
+            {PARTNER_STANDARDS.map((item) => (
+              <span key={item} className="dk-hero-logo-item">{item}</span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════════════════════════════
+          LAYER 2 · NEDEN BİZ (#FDFCF9 Cream · 48px Rounded Sheet · Bordered 3-Col Grid)
+          ══════════════════════════════════════════════════════════════════ */}
+      <section className="dk-sheet dk-sheet--cream dk-why" id="about" aria-labelledby="dk-why-title">
+        <div className="ms-container">
+          <div className="dk-split-header">
+            <div>
+              <span className="dk-eyebrow">
+                {lang === "tr" ? "BİLİMSEL ÇERÇEVE" : "SCIENTIFIC FRAMEWORK"}
+              </span>
+              <h2 id="dk-why-title" className="dk-section-h2 dk-two-tone">
+                {lang === "tr" ? "Foraminifera ve paleontoloji," : "Foraminifera and paleontology,"}
+                <span className="dk-two-tone-muted">
+                  {lang === "tr" ? "ölçülebilir karar desteğine dönüşür." : "structured into transparent evidence."}
+                </span>
+              </h2>
+            </div>
+            <p className="dk-split-desc">
+              {lang === "tr"
+                ? "Mikroskobik kalkerli ve aglütinat kavkılar, jeolojik yaşlandırma ve paleo-ortam yorumlaması için en hassas biyo-indikatörlerdir."
+                : "Microscopic calcareous and agglutinated tests serve as the highest-resolution bio-indicators for chronostratigraphy and paleoenvironmental analysis."}
+            </p>
+          </div>
+
+          <div className="dk-bordered-grid">
+            <article className="dk-bordered-card dk-why-card">
+              <div className="dk-window-stack" aria-hidden="true">
+                <div className="dk-window-back">
+                  <span>SPECIMEN_PLATE_01.TIF</span>
+                </div>
+                <div className="dk-window-front">
+                  <div className="dk-window-bar">
+                    <span className="dk-win-dots"><i /><i /><i /></span>
+                    <span>FORAMINIFERA · MORPHOLOGY</span>
+                  </div>
+                  <img src={foram1} alt="" loading="lazy" />
+                </div>
+              </div>
+              <div className="dk-why-card-body">
+                <h3>{lang === "tr" ? "Foraminifera Nedir?" : "What are Foraminifera?"}</h3>
+                <p>
+                  {lang === "tr"
+                    ? "Farklı kavkı geometrilerine, loca dizilimlerine ve mineralojik duvar yapılarına sahip tek hücreli denizel organizmalar."
+                    : "Single-celled marine organisms bearing diagnostic chamber arrangements, test geometries, and mineralogical wall structures."}
+                </p>
+                <Link to="/tani" className="dk-mono-link">
+                  {lang === "tr" ? "Tanılamayı keşfedin" : "Explore diagnosis"}
+                </Link>
+              </div>
+            </article>
+
+            <article className="dk-bordered-card dk-why-card">
+              <div className="dk-window-stack" aria-hidden="true">
+                <div className="dk-window-back">
+                  <span>STRATIGRAPHY_59-47MA.LOG</span>
+                </div>
+                <div className="dk-window-front">
+                  <div className="dk-window-bar">
+                    <span className="dk-win-dots"><i /><i /><i /></span>
+                    <span>THANETIAN → CUISIAN</span>
+                  </div>
+                  <img src={carbonateStrataVisual} alt="" loading="lazy" />
+                </div>
+              </div>
+              <div className="dk-why-card-body">
+                <h3>{lang === "tr" ? "Jeolojik Önemi" : "Geological Importance"}</h3>
+                <p>
+                  {lang === "tr"
+                    ? "Kayaç ve tortul kesitlerindeki dağılımları; çökelme derinliği, tuzluluk, karbonat platform fasiyesleri ve paleo-iklimi doğrudan gösterir."
+                    : "Their stratigraphic occurrence reconstructs depositional depth, salinity gradients, carbonate ramp facies, and ancient climate."}
+                </p>
+                <Link to="/jeoloji" className="dk-mono-link">
+                  {lang === "tr" ? "Ortam verilerini inceleyin" : "Review environment data"}
+                </Link>
+              </div>
+            </article>
+
+            <article className="dk-bordered-card dk-why-card">
+              <div className="dk-window-stack" aria-hidden="true">
+                <div className="dk-window-back">
+                  <span>ONTOLOGY_RULES_v33.JSON</span>
+                </div>
+                <div className="dk-window-front">
+                  <div className="dk-window-bar">
+                    <span className="dk-win-dots"><i /><i /><i /></span>
+                    <span>708 GRADED RULES · M/D/S/C</span>
+                  </div>
+                  <img src={decisionSupportVisual} alt="" loading="lazy" className="dk-window-contain" />
+                </div>
+              </div>
+              <div className="dk-why-card-body">
+                <h3>{lang === "tr" ? "Fosil Verileri & Karar Destek" : "Fossil Data & Decision Support"}</h3>
+                <p>
+                  {lang === "tr"
+                    ? "Kara kutu tahminler yerine zorunlu eleme (M), tanısal (D) ve destekleyici (S) kurallarla her adımı kanıtlayan şeffaf karar mimarisi."
+                    : "Instead of black-box guesses, every candidate is scored via explicit mandatory (M), diagnostic (D), and supporting (S) ontological rules."}
+                </p>
+                <Link to="/hakkinda" className="dk-mono-link">
+                  {lang === "tr" ? "Ontoloji detayları" : "Ontology details"}
+                </Link>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════════════════════════════
+          LAYER 3 · STICKY SCROLL (#F5F4F1 Sand · 48px Sheet · Sticky Accordion + Dark Dot-Grid Feature Cards)
+          ══════════════════════════════════════════════════════════════════ */}
+      <section className="dk-sheet dk-sheet--sand dk-sticky-section" aria-labelledby="dk-sticky-title">
+        <div className="ms-container dk-sticky-layout">
+          <div className="dk-sticky-left">
+            <span className="dk-eyebrow">
+              {lang === "tr" ? "PLATFORM İŞ AKIŞI" : "PLATFORM WORKFLOW"}
+            </span>
+            <h2 id="dk-sticky-title" className="dk-section-h2 dk-two-tone">
+              {lang === "tr" ? "Gözlemden doğrulanmış" : "From observation to"}
+              <span className="dk-two-tone-muted">
+                {lang === "tr" ? "taksona kadar her adım." : "verified genus, step by step."}
+              </span>
+            </h2>
+
+            <div className="dk-accordion" role="tablist" aria-orientation="vertical">
+              {stickyFeatures.map((feat, idx) => {
+                const isActive = activeSticky === idx;
+                return (
+                  <div key={feat.id} className={`dk-acc-item${isActive ? " is-active" : ""}`}>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      className="dk-acc-trigger"
+                      onClick={() => handleSelectSticky(idx)}
+                    >
+                      <span className="dk-acc-num">{feat.num}</span>
+                      <span className="dk-acc-title">{feat.title[lang]}</span>
+                    </button>
+                    {isActive && (
+                      <div className="dk-acc-panel">
+                        <p>{feat.desc[lang]}</p>
+                        <Link to={feat.cta.to} className="dk-btn dk-btn--sm">
+                          <span>{feat.cta[lang]}</span>
+                          <span aria-hidden="true">↳</span>
+                        </Link>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="dk-sticky-right">
+            {/* Dark Feature Card 01: Live Rule & Scoring Demo */}
+            <article
+              ref={(el) => { cardRefs.current[0] = el; }}
+              data-sticky-idx="0"
+              className={`dk-dark-card dk-feat-card${activeSticky === 0 ? " is-focused" : " is-dimmed"}`}
             >
-              {heroSlides.map((slide, index) => (
+              <div className="dk-feat-head">
+                <div>
+                  <span className="dk-feat-kicker">01 · DECISION ENGINE</span>
+                  <h3>{stickyFeatures[0].title[lang]}</h3>
+                </div>
+                <Link to="/tani" className="dk-btn dk-btn--sm dk-btn--outline-dark">
+                  {lang === "tr" ? "İncele ↳" : "Learn more ↳"}
+                </Link>
+              </div>
+              <div className="dk-demo-surface">
+                <div className="dk-demo-chips">
+                  <span className="dk-chip dk-chip--dark">CHR_01: AGGLUTINATED</span>
+                  <span className="dk-chip dk-chip--dark">CHR_02: TUBULAR</span>
+                  <span className="dk-chip dk-chip--dark">CHR_06: PLANISPIRAL</span>
+                </div>
+                <div className="dk-demo-log">
+                  <div className="dk-log-row">
+                    <span className="dk-chip dk-tag--green">M · MATCH</span>
+                    <span className="dk-log-name">Ammodiscus_M1</span>
+                    <span className="dk-log-score">+5 pts</span>
+                  </div>
+                  <div className="dk-log-row">
+                    <span className="dk-chip dk-tag--lavender">D · MATCH</span>
+                    <span className="dk-log-name">Ammodiscus_D1 · Planispiral tubular</span>
+                    <span className="dk-log-score">+8 pts</span>
+                  </div>
+                  <div className="dk-log-row">
+                    <span className="dk-chip dk-tag--mint">S · MATCH</span>
+                    <span className="dk-log-name">Ammodiscus_S1 · Fine agglutinated</span>
+                    <span className="dk-log-score">+6 pts</span>
+                  </div>
+                  <div className="dk-log-row">
+                    <span className="dk-chip dk-tag--coral">EXCLUDED</span>
+                    <span className="dk-log-name">18 genera · Mandatory conflict</span>
+                    <span className="dk-log-score">CONFIRMED (19)</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            {/* Dark Feature Card 02: Visual AI Demo */}
+            <article
+              ref={(el) => { cardRefs.current[1] = el; }}
+              data-sticky-idx="1"
+              className={`dk-dark-card dk-feat-card${activeSticky === 1 ? " is-focused" : " is-dimmed"}`}
+            >
+              <div className="dk-feat-head">
+                <div>
+                  <span className="dk-feat-kicker">02 · VISUAL AI STUDIO</span>
+                  <h3>{stickyFeatures[1].title[lang]}</h3>
+                </div>
+                <Link to="/vlm" className="dk-btn dk-btn--sm dk-btn--outline-dark">
+                  {lang === "tr" ? "İncele ↳" : "Learn more ↳"}
+                </Link>
+              </div>
+              <div className="dk-demo-surface dk-demo-split">
+                <div className="dk-demo-thumb">
+                  <img src={thinSectionVisual} alt={lang === "tr" ? "İnce kesit örneği" : "Thin section specimen"} loading="lazy" />
+                  <span className="dk-demo-img-tag">THIN_SECTION_40X.JPG</span>
+                </div>
+                <div className="dk-demo-bars">
+                  <div className="dk-bar-item">
+                    <div className="dk-bar-head"><span>CHR_01 · WALL</span><span className="dk-chip dk-tag--green">PRESENT</span></div>
+                    <div className="dk-bar-track"><span style={{ width: "94%" }} /></div>
+                  </div>
+                  <div className="dk-bar-item">
+                    <div className="dk-bar-head"><span>CHR_03 · COILING</span><span className="dk-chip dk-tag--lavender">PLANISPIRAL</span></div>
+                    <div className="dk-bar-track"><span style={{ width: "86%" }} /></div>
+                  </div>
+                  <div className="dk-bar-item">
+                    <div className="dk-bar-head"><span>CHR_11 · CHAMBERLETS</span><span className="dk-chip dk-tag--mint">OBSERVED</span></div>
+                    <div className="dk-bar-track"><span style={{ width: "78%" }} /></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            {/* Dark Feature Card 03: 3D Virtual Lab */}
+            <article
+              ref={(el) => { cardRefs.current[2] = el; }}
+              data-sticky-idx="2"
+              className={`dk-dark-card dk-feat-card${activeSticky === 2 ? " is-focused" : " is-dimmed"}`}
+            >
+              <div className="dk-feat-head">
+                <div>
+                  <span className="dk-feat-kicker">03 · 3D VIRTUAL MUSEUM</span>
+                  <h3>{stickyFeatures[2].title[lang]}</h3>
+                </div>
+                <Link to="/lab" className="dk-btn dk-btn--sm dk-btn--outline-dark">
+                  {lang === "tr" ? "İncele ↳" : "Learn more ↳"}
+                </Link>
+              </div>
+              <div className="dk-demo-surface dk-demo-split">
+                <div className="dk-demo-thumb dk-demo-thumb--cutaway">
+                  <img src={shellCutawayVisual} alt={lang === "tr" ? "3B kavkı kesit modeli" : "3D shell cutaway model"} loading="lazy" />
+                  <span className="dk-demo-img-tag">GLB · SECTION SLIDER</span>
+                </div>
+                <div className="dk-demo-chart-wrap">
+                  <div className="dk-demo-chips">
+                    <span className="dk-chip dk-chip--dark">HYALINE</span>
+                    <span className="dk-chip dk-chip--dark">PLANISPIRAL</span>
+                    <span className="dk-chip dk-chip--dark">LOG RULER</span>
+                  </div>
+                  <svg className="dk-sparkline" viewBox="0 0 220 76" fill="none" aria-hidden="true">
+                    <path d="M8 62 C 42 58, 64 26, 98 30 C 132 34, 152 14, 212 12" stroke="#5065F6" strokeWidth="2.2" />
+                    <path d="M8 68 C 44 62, 74 44, 114 42 C 154 40, 178 28, 212 24" stroke="#3FCF8E" strokeWidth="1.6" strokeDasharray="3 3" />
+                    <circle cx="98" cy="30" r="3.5" fill="#C7CCFF" />
+                    <circle cx="212" cy="12" r="3.5" fill="#3FCF8E" />
+                  </svg>
+                  <span className="dk-chart-cap">CHAMBER PROGRESSION · 0.2mm → 4.8mm</span>
+                </div>
+              </div>
+            </article>
+
+            {/* Dark Feature Card 04: Live WoRMS + Stratigraphy */}
+            <article
+              ref={(el) => { cardRefs.current[3] = el; }}
+              data-sticky-idx="3"
+              className={`dk-dark-card dk-feat-card${activeSticky === 3 ? " is-focused" : " is-dimmed"}`}
+            >
+              <div className="dk-feat-head">
+                <div>
+                  <span className="dk-feat-kicker">04 · WORMS & STRATIGRAPHY</span>
+                  <h3>{stickyFeatures[3].title[lang]}</h3>
+                </div>
+                <Link to="/jeoloji" className="dk-btn dk-btn--sm dk-btn--outline-dark">
+                  {lang === "tr" ? "İncele ↳" : "Learn more ↳"}
+                </Link>
+              </div>
+              <div className="dk-demo-surface">
+                <div className="dk-demo-chips">
+                  <span className="dk-chip dk-chip--dark">EXTANT_ONLY=FALSE</span>
+                  <span className="dk-chip dk-chip--dark">70 ACCEPTED</span>
+                  <span className="dk-chip dk-chip--dark">3 SYNONYMS</span>
+                </div>
+                <div className="dk-demo-log">
+                  <div className="dk-log-row">
+                    <span className="dk-chip dk-tag--green">ACCEPTED</span>
+                    <span className="dk-log-name">Rhabdammina · AphiaID 112315</span>
+                    <span className="dk-log-score">WORMS OK</span>
+                  </div>
+                  <div className="dk-log-row">
+                    <span className="dk-chip dk-tag--green">ACCEPTED</span>
+                    <span className="dk-log-name">Idalina · AphiaID 520932</span>
+                    <span className="dk-log-score">FOSSIL OK</span>
+                  </div>
+                  <div className="dk-log-row">
+                    <span className="dk-chip dk-tag--lavender">SYNONYM</span>
+                    <span className="dk-log-name">Planocamerinoides → Nummulites</span>
+                    <span className="dk-log-score">RESOLVED</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════════════════════════════
+          LAYER 4 · KANIT & KAPSAM (#5065F6 FULL-WIDTH BLUE · Bento + Badges + Giant Marquee + Ticker)
+          ══════════════════════════════════════════════════════════════════ */}
+      <section className="dk-sheet dk-sheet--blue dk-proof" aria-labelledby="dk-proof-title">
+        <div className="ms-container">
+          <div className="dk-split-header">
+            <div>
+              <span className="dk-eyebrow">
+                {lang === "tr" ? "DOĞRULANMIŞ KAPSAM · v33" : "VERIFIED SCOPE · v33"}
+              </span>
+              <h2 id="dk-proof-title" className="dk-section-h2 dk-two-tone">
+                {lang === "tr" ? "Bilimsel tekrarlanabilirlik için" : "Built for scientific"}
+                <span className="dk-two-tone-muted">
+                  {lang === "tr" ? "kanıt temelli bilgi grafı." : "reproducibility and audit."}
+                </span>
+              </h2>
+            </div>
+            <p className="dk-split-desc">
+              {lang === "tr"
+                ? "Her cins tanımı, 104 karar yolu ve 94 otomatik test ile kara kutu değerlendirmesinden geçirilir; grafik verisi SHA-256 ile mühürlenir."
+                : "Every genus profile, all 104 decision-tree paths, and 94 automated tests are continuously verified with SHA-256 graph checksums."}
+            </p>
+          </div>
+
+          {/* Bento Grid: 2 Testimonials + 3 Thin Oversized Counters + 1 Visual */}
+          <div className="dk-bento-grid">
+            <div className="dk-bento-card dk-bento-quote-1">
+              <blockquote className="dk-quote">
+                {lang === "tr"
+                  ? "Kara kutu tahminler yerine tip kesiti literatürüne, zorunlu karakter kurallarına ve canlı WoRMS kayıtlarına dayanan şeffaf karar desteği."
+                  : "Transparent decision support grounded in type-section literature, mandatory morphological rules, and live WoRMS taxonomy rather than black-box guesses."}
+              </blockquote>
+              <div className="dk-quote-author">
+                <span className="dk-avatar">EG</span>
+                <div>
+                  <strong>{lang === "tr" ? "GeoKnow Araştırma Grubu" : "GeoKnow Research Group"}</strong>
+                  <span>{lang === "tr" ? "ESOGÜ · Jeoloji Mühendisliği Bölümü" : "ESOGÜ · Dept. of Geological Engineering"}</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="dk-bento-card dk-bento-stat">
+              <AnimatedCounter value={75} />
+              <span className="dk-stat-label">
+                {lang === "tr" ? "BENTİK FORAMİNİFER CİNSİ" : "BENTHIC FORAMINIFERA GENERA"}
+              </span>
+            </div>
+
+            <div className="dk-bento-card dk-bento-stat">
+              <AnimatedCounter value={708} />
+              <span className="dk-stat-label">
+                {lang === "tr" ? "DERECELİ KURAL KARTI (M/D/S/C)" : "GRADED RULE CARDS (M/D/S/C)"}
+              </span>
+            </div>
+
+            <div className="dk-bento-card dk-bento-stat">
+              <AnimatedCounter value={21} />
+              <span className="dk-stat-label">
+                {lang === "tr" ? "KONTROLLÜ KARAKTER SÖZLÜĞÜ" : "CONTROLLED MORPHOLOGICAL CHARS"}
+              </span>
+            </div>
+
+            <div className="dk-bento-card dk-bento-photo">
+              <img
+                src={collectionPhoto}
+                alt={lang === "tr" ? "Jeoloji koleksiyonları incelemesi" : "Geological collection inspection"}
+                loading="lazy"
+              />
+              <span className="dk-bento-photo-cap">ESOGÜ · STONE ACADEMY ARCHIVE</span>
+            </div>
+
+            <div className="dk-bento-card dk-bento-quote-2">
+              <blockquote className="dk-quote">
+                {lang === "tr"
+                  ? "Gözlenemeyen veya belirsiz ince kesit özelliklerini hata olarak cezalandırmayan, paleontoloğun sahadaki gerçek belirsizliğine uyumlu bir model."
+                  : "A diagnostic model aligned with real thin-section uncertainty—preserving unobservable and uncertain states neutrally without false exclusions."}
+              </blockquote>
+              <div className="dk-quote-author">
+                <span className="dk-avatar">ST</span>
+                <div>
+                  <strong>STONE Digital Geo Academy</strong>
+                  <span>{lang === "tr" ? "Türkiye & İspanya Akademik İş Birliği" : "Türkiye & Spain Academic Collaboration"}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Standards / Verification Badge Row */}
+          <div className="dk-cert-row" aria-label={lang === "tr" ? "Doğrulama standartları" : "Verification standards"}>
+            {[
+              { code: "OWL 2 DL", sub: "HermiT Consistent" },
+              { code: "NEO4J", sub: "78 Tree Nodes" },
+              { code: "WORMS", sub: "70 Accepted · 3 Syn." },
+              { code: "SHA-256", sub: "Release v33 Sealed" },
+              { code: "94 / 94", sub: "API Tests Passing" },
+            ].map((item) => (
+              <div key={item.code} className="dk-cert-cell">
+                <svg className="dk-cert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                  <path d="M12 2 4 6v6c0 5 3.4 9.3 8 10 4.6-.7 8-5 8-10V6l-8-4Z" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+                <strong>{item.code}</strong>
+                <span>{item.sub}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Giant 900-Weight Infinite Marquee + Mono Stats Ticker */}
+        <div className="dk-marquee-wrap" aria-hidden="true">
+          <div className="dk-marquee-track">
+            <span>PALEOCENE · EOCENE · FORAMINIFERA · ONTOLOGY · GEOKNOW · </span>
+            <span>PALEOCENE · EOCENE · FORAMINIFERA · ONTOLOGY · GEOKNOW · </span>
+          </div>
+        </div>
+        <div className="dk-ticker-bar">
+          <div className="ms-container dk-ticker-inner">
+            <span>AGGLUTINATED: 25 GENERA</span>
+            <span>PORCELANEOUS: 25 GENERA</span>
+            <span>HYALINE: 25 GENERA</span>
+            <span>DECISION PATHS: 104 VERIFIED</span>
+            <span>RELEASE: GEOKNOW v33</span>
+          </div>
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════════════════════════════
+          LAYER 5 · ÜRÜN / KURULUM & API (#111111 Ink · 48px Sheet · Segmented Tabs + Code Snippet + Isometric SVG)
+          ══════════════════════════════════════════════════════════════════ */}
+      <section className="dk-sheet dk-sheet--ink dk-product" aria-labelledby="dk-product-title">
+        <div className="ms-container dk-product-grid">
+          <div className="dk-product-copy">
+            <span className="dk-eyebrow">
+              {lang === "tr" ? "AÇIK API & ENTEGRASYON" : "OPEN API & INTEGRATION"}
+            </span>
+            <h2 id="dk-product-title" className="dk-section-h2 dk-two-tone">
+              {lang === "tr" ? "Web arayüzünden veya" : "Query via web workbench"}
+              <span className="dk-two-tone-muted">
+                {lang === "tr" ? "doğrudan REST API ile sorgulayın." : "or straight from the REST API."}
+              </span>
+            </h2>
+
+            <div className="dk-segmented dk-segmented--dark dk-product-tabs" role="tablist">
+              {Object.entries(apiTabs).map(([key, cfg]) => (
                 <button
-                  key={slide.id}
-                  id={`gk-slide-tab-${slide.id}`}
+                  key={key}
                   type="button"
                   role="tab"
-                  className={`gk-hero-tab${index === slideIndex ? " is-active" : ""}`}
-                  aria-selected={index === slideIndex}
-                  aria-controls={`gk-slide-panel-${slide.id}`}
-                  tabIndex={index === slideIndex ? 0 : -1}
-                  onClick={() => setSlideIndex(index)}
+                  aria-selected={apiTab === key}
+                  className={`dk-segmented-btn${apiTab === key ? " is-active" : ""}`}
+                  onClick={() => setApiTab(key)}
                 >
-                  <span className="gk-hero-tab-num">0{index + 1}</span>
-                  <span className="gk-hero-tab-label">{slide.tabLabel[lang]}</span>
-                  {index === slideIndex && (
-                    <span
-                      key={`progress-${slideIndex}`}
-                      className="gk-hero-tab-progress"
-                      aria-hidden="true"
-                    />
-                  )}
+                  {cfg.label[lang]}
                 </button>
               ))}
             </div>
-          </div>
-        </div>
-      </section>
 
-      {/* ── 2. SWISS BORDER-TO-BORDER EDITORIAL INDEX STRIP ── */}
-      <section className="gk-index-strip" aria-label={lang === "tr" ? "Hızlı Erişim Dizini" : "Quick Access Index"}>
-        <div className="ms-container">
-          <div className="gk-index-grid">
-            {quickItems.map((item) => (
-              <Link key={item.to} to={item.to} className="gk-index-cell">
-                <div className="gk-index-top">
-                  <span className="gk-index-num">{item.num}</span>
-                  <span className="gk-index-icon"><QuickIcon name={item.icon} /></span>
-                </div>
-                <span className="gk-index-title">{item.title}</span>
-                <span className="gk-index-sub">{item.sub}</span>
-                <span className="gk-index-arrow" aria-hidden="true">↗</span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+            <p className="dk-product-desc">{currentApi.desc[lang]}</p>
 
-      {/* ── 3. ASYMMETRIC MONOGRAPH WORKBENCH & AUDIENCE LEDGER ── */}
-      <section className="ms-section gk-workbench" aria-labelledby="home-bento-title">
-        <div className="ms-container">
-          <div className="gk-workbench-grid">
-            <div className="gk-workbench-left">
-              <Reveal>
-                <span className="ms-eyebrow">
-                  {lang === "tr" ? "Platform Mimarisi ve Kapasite" : "Platform Architecture & Capacity"}
-                </span>
-                <h2 id="home-bento-title" className="gk-section-heading">
-                  {lang === "tr"
-                    ? "Ontoloji, Görsel Yapay Zekâ ve 3D Analiz Tek Yapıda"
-                    : "Ontology, Visual AI & 3D Analysis in One Architecture"}
-                </h2>
-                <p className="gk-section-intro">
-                  {lang === "tr"
-                    ? "Kural tabanlı mikro-fosil tanısından 3D morfolojik incelemeye kadar tüm araştırma araçları şeffaf bilimsel kanıt zinciriyle birleşir."
-                    : "From rule-based micro-fossil identification to 3D morphological inspection, every research tool connects through a transparent evidence chain."}
-                </p>
-              </Reveal>
-
-              <div
-                className="gk-ledger-list"
-                role="tablist"
-                aria-orientation="vertical"
-                aria-label={lang === "tr" ? "Kullanıcı çalışma akışları" : "User workflows"}
-                onKeyDown={event => navigateTabs(event, personaKeys, setPersona)}
+            <div className="dk-snippet">
+              <code>
+                <span className="dk-snippet-prompt">$</span>
+                {currentApi.cmd}
+              </code>
+              <button
+                type="button"
+                className="dk-snippet-copy"
+                onClick={() => handleCopy(apiTab, currentApi.cmd)}
               >
-                {personaKeys.map(key => {
-                  const guide = personaGuides[key];
-                  const active = persona === key;
-                  return (
-                    <div key={key} className={`gk-ledger-row${active ? " is-active" : ""}`}>
-                      <button
-                        type="button"
-                        role="tab"
-                        id={`persona-tab-${key}`}
-                        aria-selected={active}
-                        aria-controls={`persona-panel-${key}`}
-                        tabIndex={active ? 0 : -1}
-                        className="gk-ledger-trigger"
-                        onClick={() => setPersona(key)}
-                      >
-                        <span className="gk-ledger-num">{guide.num}</span>
-                        <span className="gk-ledger-label">{guide.label[lang]}</span>
-                        <span className="gk-ledger-indicator" aria-hidden="true">{active ? "−" : "+"}</span>
-                      </button>
-                      {active && (
-                        <div
-                          id={`persona-panel-${key}`}
-                          role="tabpanel"
-                          aria-labelledby={`persona-tab-${key}`}
-                          className="gk-ledger-body"
-                        >
-                          <h3>{guide.title[lang]}</h3>
-                          <p>{guide.desc[lang]}</p>
-                          <Link className="ms-link" to={guide.cta.to}>
-                            {guide.cta[lang]}
-                          </Link>
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
+                {copiedKey === apiTab
+                  ? (lang === "tr" ? "KOPYALANDI ✓" : "COPIED ✓")
+                  : (lang === "tr" ? "KOPYALA" : "COPY")}
+              </button>
             </div>
 
-            <div className="gk-workbench-right">
-              <Reveal className="gk-monograph-plate" delay={80}>
-                <div className="gk-plate-bar">
-                  <span>{lang === "tr" ? "LEVHA A · ETKİLEŞİMLİ LABORATUVAR" : "PLATE A · INTERACTIVE LABORATORY"}</span>
-                  <span>3D / VLM</span>
-                </div>
-                <div className="gk-plate-content">
-                  <div className="gk-plate-visual">
-                    <img
-                      src={shellCutawayVisual}
-                      alt={lang === "tr" ? "İç loca düzenini gösteren temsili üç boyutlu kavkı modeli" : "Illustrative three-dimensional test model showing internal chamber partitions"}
-                      loading="lazy"
-                    />
-                  </div>
-                  <div className="gk-plate-copy">
-                    <h3>
-                      {lang === "tr"
-                        ? "İnce Kesitten 3D Morfolojiye Kesintisiz İş Akışı"
-                        : "Seamless Workflow from Thin Section to 3D Morphology"}
-                    </h3>
-                    <p>
-                      {lang === "tr"
-                        ? "Görsel YZ ince kesit fotoğrafından duvar ve loca niteliklerini çıkarır; 3D Laboratuvar ise kavkı geometrisini her açıdan incelemenizi sağlar."
-                        : "Visual AI extracts wall and chamber traits from thin-section imagery while the 3D Lab lets you inspect shell geometry from every angle."}
-                    </p>
-                    <div className="gk-plate-tags" aria-hidden="true">
-                      <span>{lang === "tr" ? "Hiyalin duvar" : "Hyaline wall"}</span>
-                      <span>Planispiral</span>
-                      <span>Trokoispiral</span>
-                    </div>
-                    <div className="gk-plate-actions">
-                      <Link className="ms-btn" to="/vlm">
-                        <span>{lang === "tr" ? "Görsel YZ Başlat" : "Launch Visual AI"}</span>
-                        <span aria-hidden="true">→</span>
-                      </Link>
-                      <Link className="ms-btn ms-btn--secondary" to="/lab">
-                        {lang === "tr" ? "3D Laboratuvar" : "3D Lab"}
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-                <div className="gk-plate-metrics">
-                  <div className="gk-plate-metric">
-                    <strong>75</strong>
-                    <span>{lang === "tr" ? "Bentik Cins" : "Benthic Genera"}</span>
-                  </div>
-                  <div className="gk-plate-metric">
-                    <strong>708</strong>
-                    <span>{lang === "tr" ? "Kural Kartı" : "Rule Cards"}</span>
-                  </div>
-                  <div className="gk-plate-metric">
-                    <strong>3D</strong>
-                    <span>{lang === "tr" ? "Kavkı Modeli" : "Shell Models"}</span>
-                  </div>
-                  <div className="gk-plate-metric">
-                    <strong>AI</strong>
-                    <span>{lang === "tr" ? "İnce Kesit YZ" : "Thin-Section AI"}</span>
-                  </div>
-                </div>
-              </Reveal>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── 4. OBSIDIAN NATURAL HISTORY SPECIMEN ATLAS (PETROGRAPHIC VITRINE) ── */}
-      <section className="gk-atlas" aria-labelledby="home-taxa-title">
-        <div className="ms-container">
-          <Reveal className="gk-atlas-header">
-            <div>
-              <span className="ms-eyebrow gk-eyebrow-dark">
-                {lang === "tr" ? "Takson Vitrini · Numune Atlası" : "Taxon Showcase · Specimen Atlas"}
-              </span>
-              <h2 id="home-taxa-title" className="gk-atlas-title">
-                {lang === "tr" ? "Öne Çıkan Hiyalin Bentik Cinsler" : "Featured Hyaline Benthic Genera"}
-              </h2>
-              <p className="gk-atlas-lead">
-                {lang === "tr"
-                  ? "Paleosen–Eosen karbonat rampalarını karakterize eden seçili cinslerin stratigrafik ve ortamsal profillerine doğrudan erişin."
-                  : "Jump straight into stratigraphic and paleoenvironmental profiles of index genera across Paleocene–Eocene carbonate ramps."}
-              </p>
-            </div>
-            <Link className="gk-atlas-all" to="/jeoloji">
-              <span>{lang === "tr" ? "Tüm taksonları görüntüle" : "View all taxa"}</span>
-              <span aria-hidden="true">↗</span>
-            </Link>
-          </Reveal>
-
-          <div className="gk-atlas-grid">
-            {featuredTaxa.map((taxon, index) => (
-              <Reveal key={taxon.name} className="gk-atlas-cell-wrap" delay={index * 45}>
-                <Link
-                  to={`/jeoloji?taxon=${encodeURIComponent(taxon.name)}`}
-                  className="gk-atlas-cell"
-                >
-                  <div className="gk-atlas-cell-top">
-                    <span className="gk-atlas-plate-id">{taxon.plate}</span>
-                    <span className="gk-atlas-arrow" aria-hidden="true">↗</span>
-                  </div>
-                  <div className="gk-atlas-lens">
-                    <img src={taxon.img} alt={taxon.name} loading="lazy" />
-                  </div>
-                  <div className="gk-atlas-meta">
-                    <h3 className="gk-atlas-genus">{taxon.name}</h3>
-                    <span className="gk-atlas-age">{taxon.age[lang]}</span>
-                    <span className="gk-atlas-zone">{taxon.zone[lang]}</span>
-                  </div>
-                </Link>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── 5. ASYMMETRIC MAGAZINE FIELD DISPATCH (STONE ACADEMY) ── */}
-      <section className="ms-section gk-dispatch" aria-labelledby="home-event-title">
-        <div className="ms-container">
-          <Reveal className="gk-dispatch-head">
-            <div>
-              <span className="ms-eyebrow">
-                {lang === "tr" ? "Uluslararası Etkinlik ve Saha Mirası" : "International Event & Field Heritage"}
-              </span>
-              <h2 id="home-event-title" className="gk-section-heading">
-                STONE Eskişehir Digital Geo Academy
-              </h2>
-            </div>
-            <Link className="ms-link" to="/haberler">
-              {lang === "tr" ? "Tüm haberler ve fotoğraflar" : "All news & photos"}
-            </Link>
-          </Reveal>
-
-          <div className="gk-dispatch-spread">
-            <div className="gk-dispatch-media">
-              <Reveal as="figure" className="gk-dispatch-lead-fig">
-                <Link to={leadPhoto.href} className="gk-dispatch-lead-link">
-                  <img
-                    src={leadPhoto.src}
-                    alt={leadPhoto.caption[lang]}
-                    width={leadPhoto.width}
-                    height={leadPhoto.height}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <figcaption className="gk-dispatch-lead-cap">
-                    <span className="gk-dispatch-fig-tag">
-                      {lang === "tr" ? "SAHA KAYDI · YAZILIKAYA" : "FIELD RECORD · YAZILIKAYA"}
-                    </span>
-                    <span>{leadPhoto.caption[lang]}</span>
-                  </figcaption>
-                </Link>
-              </Reveal>
-
-              <div className="gk-dispatch-strip">
-                {stripPhotos.map((photo, index) => (
-                  <Reveal as="figure" className="gk-dispatch-thumb" delay={(index + 1) * 60} key={photo.id}>
-                    <Link to={photo.href} className="gk-dispatch-thumb-link">
-                      <img
-                        src={photo.src}
-                        alt={photo.caption[lang]}
-                        width={photo.width}
-                        height={photo.height}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                      <figcaption>{photo.caption[lang]}</figcaption>
-                    </Link>
-                  </Reveal>
-                ))}
-              </div>
-            </div>
-
-            <Reveal as="article" className="gk-dispatch-editorial" delay={100}>
-              <span className="gk-dispatch-stamp">
-                {lang === "tr" ? "22–24 EKİM 2026 · ESOGÜ & YAZILIKAYA" : "22–24 OCT 2026 · ESOGÜ & YAZILIKAYA"}
-              </span>
-              <h3 className="gk-dispatch-title">
-                {lang === "tr" ? "Taş Mirası ve Dijital Jeoloji" : "Stone Heritage & Digital Geology"}
-              </h3>
-              <p className="gk-dispatch-prose">
-                {lang === "tr"
-                  ? "Türkiye ve İspanya'dan akademisyenler, eğitimciler ve öğrenciler ESOGÜ Jeoloji Mühendisliği laboratuvarlarında mikroskop incelemeleri gerçekleştirdi ve Yazılıkaya Frig Vadisi açık hava sahasında jeolojik formasyonları yerinde fotoğrafladı."
-                  : "Academics, educators, and students from Türkiye and Spain conducted microscope sessions at ESOGÜ Geological Engineering laboratories and documented geological formations on-site in Yazılıkaya Phrygian Valley."}
-              </p>
-              <dl className="gk-dispatch-facts">
-                <div>
-                  <dt>{lang === "tr" ? "Program" : "Programme"}</dt>
-                  <dd>Erasmus+ STONE Digital Geo Academy</dd>
-                </div>
-                <div>
-                  <dt>{lang === "tr" ? "Ev Sahibi" : "Host"}</dt>
-                  <dd>{lang === "tr" ? "Eskişehir Osmangazi Üniversitesi" : "Eskişehir Osmangazi University"}</dd>
-                </div>
-              </dl>
-              <Link className="ms-btn" to="/haberler">
-                <span>{lang === "tr" ? "Detaylı Haberi İncele" : "Explore Full Report"}</span>
+            <div className="dk-product-actions">
+              <Link to={currentApi.primary.to} className="dk-btn">
+                <span>{currentApi.primary[lang]}</span>
                 <span aria-hidden="true">→</span>
               </Link>
-            </Reveal>
+              <Link to={currentApi.secondary.to} className="dk-btn dk-btn--outline-dark">
+                <span>{currentApi.secondary[lang]}</span>
+                <span aria-hidden="true">↗</span>
+              </Link>
+            </div>
+          </div>
+
+          {/* Right: Isometric Line Architecture Diagram with Mono Labels */}
+          <div className="dk-iso-stage" aria-hidden="true">
+            <svg viewBox="0 0 460 390" fill="none" className="dk-iso-svg">
+              {/* Top isometric slab: Observation Input */}
+              <g transform="translate(0, 12)">
+                <polygon points="230,24 392,94 230,164 68,94" fill="rgba(80,101,246,0.12)" stroke="#5065F6" strokeWidth="1.2" />
+                <polygon points="68,94 230,164 230,180 68,110" fill="rgba(80,101,246,0.08)" stroke="rgba(255,255,255,0.22)" strokeWidth="1" />
+                <polygon points="392,94 230,164 230,180 392,110" fill="rgba(80,101,246,0.18)" stroke="rgba(255,255,255,0.22)" strokeWidth="1" />
+                <circle cx="230" cy="94" r="4" fill="#C7CCFF" />
+                <text x="230" y="76" textAnchor="middle" fill="#FFFFFF" fontFamily="Geist Mono, monospace" fontSize="10.5" letterSpacing="1.2">01 · OBSERVATIONS</text>
+                <text x="230" y="116" textAnchor="middle" fill="rgba(255,255,255,0.62)" fontFamily="Geist Mono, monospace" fontSize="9.5">21 CHR · PRESENT / NEUTRAL</text>
+              </g>
+
+              {/* Connecting vertical signal rays */}
+              <line x1="230" y1="192" x2="230" y2="216" stroke="#3FCF8E" strokeWidth="1.2" strokeDasharray="3 3" />
+
+              {/* Middle isometric slab: Ontology & Rule Engine */}
+              <g transform="translate(0, 114)">
+                <polygon points="230,24 392,94 230,164 68,94" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.34)" strokeWidth="1.2" />
+                <polygon points="68,94 230,164 230,180 68,110" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.2)" strokeWidth="1" />
+                <polygon points="392,94 230,164 230,180 392,110" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.2)" strokeWidth="1" />
+                <circle cx="158" cy="94" r="3.5" fill="#3FCF8E" />
+                <circle cx="302" cy="94" r="3.5" fill="#E46374" />
+                <text x="230" y="78" textAnchor="middle" fill="#FFFFFF" fontFamily="Geist Mono, monospace" fontSize="10.5" letterSpacing="1.2">02 · NEO4J + OWL 2 ENGINE</text>
+                <text x="230" y="114" textAnchor="middle" fill="rgba(255,255,255,0.62)" fontFamily="Geist Mono, monospace" fontSize="9.5">708 RULES · M / D / S / C</text>
+              </g>
+
+              <line x1="230" y1="294" x2="230" y2="316" stroke="#C7CCFF" strokeWidth="1.2" strokeDasharray="3 3" />
+
+              {/* Bottom output badge plane */}
+              <g transform="translate(0, 212)">
+                <polygon points="230,24 392,94 230,164 68,94" fill="rgba(63,207,142,0.08)" stroke="#3FCF8E" strokeWidth="1.2" />
+                <text x="230" y="88" textAnchor="middle" fill="#3FCF8E" fontFamily="Geist Mono, monospace" fontSize="10.5" letterSpacing="1.2">03 · VERIFIED GENUS + WORMS</text>
+                <text x="230" y="108" textAnchor="middle" fill="rgba(255,255,255,0.68)" fontFamily="Geist Mono, monospace" fontSize="9.5">CONFIRMED_GENUS · APHIAID · SHA-256</text>
+              </g>
+            </svg>
           </div>
         </div>
       </section>
 
-      {/* ── 6. NUMBERED SCIENTIFIC JOURNAL COLUMNS ── */}
-      <section className="ms-section gk-framework" id="about">
+      {/* ══════════════════════════════════════════════════════════════════
+          LAYER 6 · İÇERİK / SAHA & TAKSON KARUSELİ (#FDFCF9 Cream · 48px Sheet)
+          ══════════════════════════════════════════════════════════════════ */}
+      <section className="dk-sheet dk-sheet--cream dk-content" aria-labelledby="dk-content-title">
         <div className="ms-container">
-          <Reveal className="gk-framework-head">
+          <div className="dk-content-header">
             <div>
-              <span className="ms-eyebrow">
-                {lang === "tr" ? "Bilimsel Çerçeve" : "Scientific Framework"}
+              <span className="dk-eyebrow">
+                {lang === "tr" ? "SAHA RAPORLARI & TAKSON VİTRİNİ" : "FIELD DISPATCHES & TAXON SHOWCASE"}
               </span>
-              <h2 className="gk-section-heading">
-                {lang === "tr" ? "Foraminifera ve Paleontoloji" : "Foraminifera and Paleontology"}
+              <h2 id="dk-content-title" className="dk-section-h2 dk-two-tone">
+                {lang === "tr" ? "STONE Eskişehir ve" : "STONE Eskişehir and"}
+                <span className="dk-two-tone-muted">
+                  {lang === "tr" ? "öne çıkan hiyalin cinsler." : "featured hyaline genera."}
+                </span>
               </h2>
             </div>
-            <Link className="ms-link" to="/hakkinda">
-              {lang === "tr" ? "Proje ve ontoloji hakkında" : "About project and ontology"}
+            <Link to="/haberler" className="dk-mono-link">
+              {lang === "tr" ? "Tümünü gör" : "See all"}
             </Link>
-          </Reveal>
+          </div>
 
-          <div className="gk-journal-columns">
-            <Reveal as="article" className="gk-journal-col" delay={0}>
-              <span className="gk-journal-roman" aria-hidden="true">I.</span>
-              <div className="gk-journal-media">
-                <img src={foram1} alt={lang === "tr" ? "Foraminifera Kavkısı" : "Foraminifera Test"} loading="lazy" />
-              </div>
-              <h3>{lang === "tr" ? "Foraminifera Nedir?" : "What are Foraminifera?"}</h3>
-              <p>
-                {lang === "tr"
-                  ? "Foraminiferler, farklı şekillere, loca dizilimlerine ve mineralojik duvar yapılarına sahip kabuklu mikroorganizmalardır. Biyolojik ve jeolojik sınıflandırmada temel referans olarak kabul edilirler."
-                  : "Foraminifera are shelled microorganisms with distinctive shapes, chamber arrangements, and mineral wall structures. They are primary references in geological classification."}
-              </p>
-              <Link className="ms-link" to="/tani">
-                {lang === "tr" ? "Tanılamayı keşfedin" : "Explore diagnosis"}
-              </Link>
-            </Reveal>
+          <div className="dk-post-grid">
+            {visibleCarousel.map((item) => (
+              <article key={item.id} className="dk-post-card">
+                <Link to={item.to} className="dk-post-visual">
+                  <div className={`dk-post-media${item.fit === "contain" ? " is-specimen" : ""}`}>
+                    <img src={item.img} alt={item.title[lang]} loading="lazy" />
+                  </div>
+                  <span className="dk-post-date">{item.date[lang]}</span>
+                </Link>
+                <div className="dk-post-body">
+                  <div className="dk-post-top">
+                    <h3>
+                      <Link to={item.to}>{item.title[lang]}</Link>
+                    </h3>
+                    <Link to={item.to} className="dk-btn dk-btn--sm dk-btn--outline">
+                      {lang === "tr" ? "İncele" : "Read post"}
+                    </Link>
+                  </div>
+                  <div className="dk-post-footer">
+                    <span className="dk-post-avatar" aria-hidden="true">{item.initials}</span>
+                    <span>{item.meta[lang]}</span>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
 
-            <Reveal as="article" className="gk-journal-col" delay={80}>
-              <span className="gk-journal-roman" aria-hidden="true">II.</span>
-              <div className="gk-journal-media">
-                <img src={carbonateStrataVisual} alt={lang === "tr" ? "Jeolojik kaydı temsil eden katmanlı karbonat kayaç illüstrasyonu" : "Illustration of layered carbonate rocks representing the geological record"} loading="lazy" />
-              </div>
-              <h3>{lang === "tr" ? "Jeolojik Önemi" : "Geological Importance"}</h3>
-              <p>
-                {lang === "tr"
-                  ? "Fosil foraminiferler, biyostratigrafi ve paleo-ortamsal yorumlama için kullanılır. Kayaç ve tortul örneklerindeki varlıkları, çökel ortamları, su derinliği ve tuzluluk hakkında kritik bilgiler sağlar."
-                  : "Fossil foraminifera are used for biostratigraphy and paleoenvironmental interpretation. Their occurrence in rock records indicates depositional depth, salinity, and climate."}
-              </p>
-              <Link className="ms-link" to="/jeoloji">
-                {lang === "tr" ? "Ortam verilerini inceleyin" : "Review environment data"}
-              </Link>
-            </Reveal>
-
-            <Reveal as="article" className="gk-journal-col" delay={160}>
-              <span className="gk-journal-roman" aria-hidden="true">III.</span>
-              <div className="gk-journal-media">
-                <img src={decisionSupportVisual} alt={lang === "tr" ? "Fosil gözlemlerini karakter analizi ve aday taksonlarla ilişkilendiren karar ağı" : "Decision network linking fossil observations to character analysis and candidate taxa"} loading="lazy" />
-              </div>
-              <h3>{lang === "tr" ? "Fosil Verileri ve Karar Destek" : "Fossil Data & Decision Support"}</h3>
-              <p>
-                {lang === "tr"
-                  ? "Sistemimiz taksonomi, jeolojik yaş, derinlik, morfoloji, loca sayısı ve kabuk yapısını ontolojik kurallarla işleyerek araştırmacının kesin tür teşhisini destekler."
-                  : "Our system processes taxonomy, geological age, depth, morphology, chamber counts, and shell structure through ontological rules to support researcher diagnosis."}
-              </p>
-              <Link className="ms-link" to="/hakkinda">
-                {lang === "tr" ? "Ontoloji detayları" : "Ontology details"}
-              </Link>
-            </Reveal>
+          {/* Left bordered progress box (active line + dots), right square ← → buttons */}
+          <div className="dk-carousel-controls">
+            <div className="dk-carousel-indicator" role="tablist" aria-label={lang === "tr" ? "Karusel konumu" : "Carousel position"}>
+              {CAROUSEL_ITEMS.map((item, idx) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={carouselIndex === idx}
+                  aria-label={`${idx + 1} / ${CAROUSEL_ITEMS.length}`}
+                  className={`dk-carousel-dot${carouselIndex === idx ? " is-active" : ""}`}
+                  onClick={() => setCarouselIndex(idx)}
+                />
+              ))}
+            </div>
+            <div className="dk-carousel-arrows">
+              <button
+                type="button"
+                className="dk-carousel-arrow-btn"
+                onClick={prevSlide}
+                aria-label={lang === "tr" ? "Önceki kart" : "Previous card"}
+              >
+                ←
+              </button>
+              <button
+                type="button"
+                className="dk-carousel-arrow-btn"
+                onClick={nextSlide}
+                aria-label={lang === "tr" ? "Sonraki kart" : "Next card"}
+              >
+                →
+              </button>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* ── 7. FULL-BLEED ARCHITECTURAL CLOSING BAND ── */}
-      <section className="gk-closing">
-        <div className="ms-container gk-closing-inner">
-          <div className="gk-closing-copy">
-            <span className="ms-eyebrow gk-eyebrow-dark">
-              {lang === "tr" ? "Araştırma Çalışma Alanı" : "Research Workspace"}
+      {/* ══════════════════════════════════════════════════════════════════
+          LAYER 7 · KAPANIŞ CTA (#F5F4F1 Sand · 48px Sheet · flows into #1D1D1D Footer)
+          ══════════════════════════════════════════════════════════════════ */}
+      <section className="dk-sheet dk-sheet--sand dk-closing-cta" aria-labelledby="dk-cta-title">
+        <div className="ms-container dk-closing-grid">
+          <h2 id="dk-cta-title" className="dk-closing-h2 dk-two-tone">
+            {lang === "tr" ? "Mikro-fosil tanı sürecinizi" : "Accelerate your micro-fossil"}
+            <span className="dk-two-tone-muted">
+              {lang === "tr" ? "bilimsel karar desteğiyle hızlandırın." : "diagnosis with open ontology."}
             </span>
-            <h2>
-              {lang === "tr"
-                ? "Mikro-fosil tanı sürecinizi bilimsel karar desteğiyle hızlandırın."
-                : "Accelerate your micro-fossil diagnosis with scientific decision support."}
-            </h2>
+          </h2>
+          <div className="dk-closing-right">
             <p>
               {lang === "tr"
-                ? "Numunelerinizi kural tabanlı tanı sihirbazıyla inceleyin veya görsel yapay zekâ modelimize ince kesit görseli yükleyin."
-                : "Examine specimens using the rule-based wizard or upload thin-section imagery to our Visual AI model."}
+                ? "Numunelerinizi 78 soruluk karar ağacıyla adım adım değerlendirin veya 21 kontrollü karakteri puanlama motorunda çalıştırın."
+                : "Walk through the 78-question dichotomous key or evaluate specimens across all 21 controlled morphological characters."}
             </p>
-          </div>
-          <div className="gk-closing-actions">
-            <Link className="gk-hero-btn-primary" to="/tani">
-              <span>{lang === "tr" ? "Tanı Yapmaya Başla" : "Start Identification"}</span>
-              <span className="gk-arrow" aria-hidden="true">→</span>
-            </Link>
-            <Link className="gk-hero-btn-secondary" to="/vlm">
-              <span>{lang === "tr" ? "Görsel YZ Analizi" : "Visual AI Analysis"}</span>
-              <span aria-hidden="true">↗</span>
-            </Link>
+            <div className="dk-closing-btns">
+              <Link to="/tani" className="dk-btn dk-btn--lg">
+                <span>{lang === "tr" ? "Tanı Yapmaya Başla" : "Start Identification"}</span>
+                <span aria-hidden="true">→</span>
+              </Link>
+              <Link to="/vlm" className="dk-btn dk-btn--lg dk-btn--outline">
+                <span>{lang === "tr" ? "Görsel YZ Analizi" : "Visual AI Analysis"}</span>
+                <span aria-hidden="true">↗</span>
+              </Link>
+            </div>
           </div>
         </div>
       </section>

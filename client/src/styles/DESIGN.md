@@ -1,28 +1,24 @@
-# GeoKnow Monograph & Observatory Design System
+# GeoKnow Design System — Layered Grotesk & Paper Architecture
 
-GeoKnow uses an architectural, editorial museum-and-observatory design system built in plain React + CSS custom properties (no external CSS frameworks or runtime animation libraries).
+GeoKnow adopts a clean, modern grotesk design language built with plain React + CSS custom properties (no external CSS frameworks or runtime animation libraries). All existing routes, API integrations, Three.js scenes, bilingual copy, and v33 test contracts remain intact.
 
-## Architectural Structure
+## Core Tokens (`variables.css`)
 
-- **Two-Tier Masthead (`Navbar.js` + `navbar.css`)**:
-  - Tier 1 obsidian utility strip (`#08121b`) carrying the ESOGÜ archive tag, dismissible STONE notice, search (`Ctrl K`), language (`TR/EN`), theme toggle, and tabular monospace clock.
-  - Tier 2 architectural bar featuring logo + `GEOKNOW | MİKROPALEONTOLOJİ` wordmark, centered navigation links, directory drawer (`Dizin`), and a persistent primary `Tanı Başlat ↗` CTA.
-- **Full-Bleed Editorial Home (`Home.js` + `home.css`)**:
-  1. Full-bleed dark geological cover with slide telemetry dossier (`75` genera, `708` rules, `21` characters) and integrated chapter rail.
-  2. Seamless 5-column Swiss hairline index strip (`01`–`05`).
-  3. Asymmetric monograph workbench: vertical ruled audience accordion ledger + framed `PLATE A` studio showcase and 4-column metric bar.
-  4. Full-bleed obsidian Specimen Atlas (`PL. I`–`PL. VI`) presenting benthic genera inside circular petrographic microscope eyepiece apertures.
-  5. Asymmetric magazine field dispatch (`1 + 3` mosaic + vertical bronze editorial column).
-  6. Three Swiss-ruled journal columns (`I.`, `II.`, `III.`).
-  7. Full-bleed closing band flowing into the monumental dark institutional footer.
-- **Laboratory Instrument Diagnosis Console (`Fossils.js` + `fossils.css`)**:
-  - Compact dark masthead header + two console instrument cards (`ARAÇ 01 · DİKOTOMİK ANAHTAR`, `ARAÇ 02 · KANIT AĞIRLIKLI MATRİS`), 4-column taxonomic scope ledger, alphabetical key badges (`A`, `B`, `C`) on decision-tree answers, and distinct visual styling for `NOT_OBSERVABLE` and `UNCERTAIN`.
-- **Monumental Dark Subpage Mastheads (`enterprise.css` + `news.css`) & Colophon Footer (`footer.css`)**:
-  - Unified deep marine slate (`#09141f`) masthead banners across `/tani`, `/jeoloji`, `/vlm`, `/hakkinda`, `/iletisim`, `/haberler`, and `/arama`.
+- **Surfaces**: `--bg-cream (#FDFCF9)`, `--bg-sand (#F5F4F1)`, `--bg-ink (#111111)`, `--bg-graphite (#1D1D1D)`, dark feature cards `#2A2929 → #3A3A3A` with dot-grid overlay.
+- **Accent**: `--primary (#5065F6)` for primary CTAs and the full-width proof section (`--primary-tint: rgba(255,255,255,0.12)`).
+- **Micro-Accents (small tags only)**: green `#3FCF8E`, lavender `#C7CCFF`, mint `#BFEBD9`, coral `#E46374`.
+- **Typography**: `Geist` (`300–900`, display headings `400–500` thin & tight `-0.025em` to `-0.03em`, marquee `900`) + `Geist Mono` (`11–13px` UPPERCASE, `0.08–0.12em` tracking).
+- **Geometry**: `max-width: 1200px`, buttons `4px` radius (`36–40px` height), tags `4px`, cards `14px`, overlapping sheet top corners `48px`. Depth comes from `1px` hairlines and tonal shifts; large soft shadows are reserved for dark elevated cards.
 
-## Typography & Tokens (`variables.css`)
+## Page Composition & Interactions
 
-- **Display & italic genus names (`--font-display`)**: `Newsreader` (serif fallback `Georgia`).
-- **UI & prose (`--font-base`)**: `IBM Plex Sans` + bundled local `Poppins` WOFF2 (`fonts.css`).
-- **Scientific metadata & tabular figures (`--font-mono`)**: `IBM Plex Mono` / `Cascadia Code`.
-- **Palette**: Warm archival limestone `#f8f7f3`, specimen white `#ffffff`, deep Oxford maritime blue `#173f5f`, stratigraphic bronze `#8c5e34` / `#cba26c`, and pelagic dark slate `#0a1118`.
+- **Floating Translucent Navbar (`Navbar.js`)**: Inset dark glass bar (`12px` radius, `backdrop-blur`), mega-menus with title + description rows and coral `NEW` badges, `Ctrl/Cmd+K` search, TR/EN & theme toggles, mobile drawer.
+- **Overlapping 48px Paper Stack (`Home.js`)**:
+  1. Dark Ink Hero (`#111111`) + `<HeroParticleCanvas />` + drifting chips + coral announcement badge + staggered two-tone headline + monochrome standards strip.
+  2. Cream Why Us (`#FDFCF9`) + zero-gap 3-column bordered card grid with fading layered window mockups.
+  3. Sand Sticky Scroll (`#F5F4F1`) + scroll-synced sticky accordion + stacking dark dot-grid feature cards with live UI demos and background card depth blur.
+  4. Full-Width Blue Proof (`#5065F6`) + bento grid (2 hanging-punctuation quotes, 3 `<AnimatedCounter />` stats, 1 archive photo) + certification badges + infinite 900-weight marquee (slows on hover) + mono stats ticker.
+  5. Dark Ink Product/API (`#111111`) + mono segmented tabs + copyable `$ curl` snippet + isometric architecture SVG.
+  6. Cream Content Carousel (`#FDFCF9`) + gradient visual cards with black mono date badges + bordered progress indicator & square arrows.
+  7. Sand Closing CTA (`#F5F4F1`) flowing into the `48px` rounded Graphite 5-column Footer (`#1D1D1D`) with `[data-testid="release-version"]`.
+- **Accessibility**: WCAG AA contrast across light/dark/blue surfaces, visible `:focus-visible` states, and full `prefers-reduced-motion: reduce` support.

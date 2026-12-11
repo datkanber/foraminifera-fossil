@@ -19,7 +19,7 @@ export function ThemeProvider({ children }) {
     document.documentElement.setAttribute("data-theme", theme);
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute("content", theme === "dark" ? "#0a1118" : "#f8f7f3");
+      metaTheme.setAttribute("content", theme === "dark" ? "#111111" : "#FDFCF9");
     }
     try {
       localStorage.setItem("geoknow_theme", theme);

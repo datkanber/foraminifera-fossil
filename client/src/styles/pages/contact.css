@@ -117,16 +117,14 @@
 /* Institutional card */
 .ms-contact-inst-section {
   padding-block: var(--section-space);
-  background: var(--geo-band-gradient);
-  border-top: 1px solid var(--color-border-subtle);
+  background: var(--color-surface-subtle);
+  border-top: 1px solid var(--color-border);
 }
 
 .ms-contact-inst-card {
-  border: 1px solid var(--color-border-subtle);
-  border-top: 2px solid var(--color-primary);
-  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
   background: var(--color-surface);
-  box-shadow: var(--shadow-4);
 }
 
 .ms-contact-inst-body {

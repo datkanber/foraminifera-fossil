@@ -1,143 +1,110 @@
-/* GeoKnow Institutional & Academic Design Tokens
- * Editorial scientific palette inspired by natural history museums, university
- * presses, and Earth-science archives (ETH Zurich, Smithsonian NMNH, BGS).
- * Legacy ms-* aliases preserve existing component contracts.
+/* GeoKnow Design Tokens — Modern Editorial Grotesk & Layered Paper Architecture
+ * Inspired by high-craft developer/research platform systems (warm cream/sand
+ * paper sheets stacking over deep ink & graphite surfaces with #5065F6 accent).
+ * Legacy --ms-* and --color-* aliases preserve all existing route & component contracts.
  */
 :root {
   color-scheme: light;
 
-  /* Archival limestone & specimen-plate surfaces */
-  --color-background: #f8f7f3;
-  --color-surface: #ffffff;
-  --color-surface-alt: #f3f1ea;
-  --color-surface-subtle: #ece9df;
+  /* ── Core Surface Palette ── */
+  --bg-cream: #FDFCF9;
+  --bg-sand: #F5F4F1;
+  --bg-ink: #111111;
+  --bg-graphite: #1D1D1D;
+  --card-dark: #2A2929;
+  --card-dark-end: #3A3A3A;
 
-  /* Scholarly ink hierarchy (WCAG AAA on light & parchment surfaces) */
-  --color-text: #12202d;
-  --color-text-muted: #4a5968;
-  --color-border: #cfc9bc;
-  --color-border-subtle: #e2ded4;
+  /* ── Brand Accent ── */
+  --primary: #5065F6;
+  --primary-hover: #3F54E8;
+  --primary-active: #3245CF;
+  --primary-soft: rgba(80, 101, 246, 0.1);
+  --primary-soft-strong: rgba(80, 101, 246, 0.22);
+  --primary-tint: rgba(255, 255, 255, 0.12);
 
-  /* Primary institutional accent: Deep Academic Maritime / Oxford Blue */
-  --color-primary: #173f5f;
-  --color-primary-hover: #0f2d45;
-  --color-primary-soft: #e9f0f5;
-  --color-accent-text: #154060;
-  --color-announcement: #0e1c28;
+  /* ── Ink & Border Hierarchy ── */
+  --text-strong: #111111;
+  --text-muted: #787474;
+  --text-on-dark: #FFFFFF;
+  --text-on-dark-muted: rgba(255, 255, 255, 0.55);
+  --border: rgba(0, 0, 0, 0.12);
+  --border-subtle: rgba(0, 0, 0, 0.08);
+  --border-dark: rgba(255, 255, 255, 0.14);
+  --border-dark-strong: rgba(255, 255, 255, 0.24);
 
-  /* Secondary Earth-science accent: Stratigraphic Bronze / Ochre */
-  --geo-bronze: #8c5e34;
-  --geo-bronze-hover: #704926;
-  --geo-bronze-soft: #f5eee4;
-  --geo-bronze-border: #dfcfb9;
-  --geo-grid-line: rgb(23 63 95 / 3.8%);
-  --geo-grid-line-dark: rgb(255 255 255 / 4.5%);
-  --geo-hero-glow: radial-gradient(ellipse 68% 62% at 88% 14%, rgb(23 63 95 / 7%), transparent 70%),
-    radial-gradient(ellipse 46% 52% at 10% 92%, rgb(140 94 52 / 6.5%), transparent 68%);
-  --geo-band-gradient: linear-gradient(180deg, #f1efe8 0%, #eae6dc 100%);
-  --geo-navy-gradient: linear-gradient(135deg, #0c1925 0%, #14293b 58%, #19364c 100%);
+  /* ── Micro-Label Status Accents (tags/chips only) ── */
+  --accent-green: #3FCF8E;
+  --accent-lavender: #C7CCFF;
+  --accent-mint: #BFEBD9;
+  --accent-coral: #E46374;
 
-  --color-sap-bg: var(--color-surface-alt);
-  --color-light-text: #12202d;
-  --color-light-muted: #4a5968;
-  --color-icon-surface: #eaf0f5;
-  --color-icon-border: #c8d8e4;
-  --color-on-dark: #f5f7fa;
-  --color-on-dark-muted: #c8d5e1;
+  /* ── Visual Gradients & Patterns ── */
+  --grad-editorial: linear-gradient(135deg, #5065F6 0%, #F9845F 52%, #F59791 78%, #D49CCC 100%);
+  --grad-warm: linear-gradient(135deg, #F9845F 0%, #F59791 56%, #D49CCC 100%);
+  --grad-dark-card: linear-gradient(160deg, #2A2929 0%, #3A3A3A 100%);
+  --dot-grid-dark: radial-gradient(rgba(255, 255, 255, 0.15) 1px, transparent 1px);
+  --dot-grid-light: radial-gradient(rgba(17, 17, 17, 0.12) 1px, transparent 1px);
 
-  /* Legacy ms-* token bindings */
-  --ms-blue: var(--color-primary);
-  --ms-blue-hover: var(--color-primary-hover);
-  --ms-blue-pressed: #0a1f31;
-  --ms-blue-tint: var(--color-primary-soft);
-  --ms-blue-tint-strong: #c4d5e2;
-  --ms-blue-bright: #90c5e4;
-  --ms-navy: #0e1c28;
-  --ms-navy-2: #162a3b;
-  --ms-red: #9e2534;
-  --ms-green: #1a6343;
-  --ms-azure: #1f5a85;
-  --ms-yellow: #855210;
+  /* ── Typography ── */
+  --font-base: "Geist", "Hanken Grotesk", "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: var(--font-base);
+  --font-mono: "Geist Mono", "JetBrains Mono", "IBM Plex Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
 
-  --ms-gray-10: #faf9f6;
-  --ms-gray-20: var(--color-surface-alt);
-  --ms-gray-30: var(--color-surface-subtle);
-  --ms-gray-40: #e5e1d7;
-  --ms-gray-50: #dad5c9;
-  --ms-gray-60: #c8c2b4;
-  --ms-gray-80: #9da4aa;
-  --ms-gray-110: #667482;
-  --ms-gray-130: var(--color-text-muted);
-  --ms-gray-150: #303f4e;
-  --ms-gray-170: var(--color-text);
-  --ms-gray-190: #0c1722;
-
-  /* Desaturated scholarly status semantics */
-  --ms-success: #1a6343;
-  --ms-success-bg: #e5f3ec;
-  --ms-success-border: #a6d4be;
-  --ms-warning: #855210;
-  --ms-warning-bg: #fbf2df;
-  --ms-warning-border: #e5cc99;
-  --ms-warning-hover: #f5e6c5;
-  --ms-danger: #9e2534;
-  --ms-danger-bg: #fae8ea;
-  --ms-danger-border: #e4b2b8;
-  --ms-info-bg: #edf3f8;
-
-  /* Editorial dual-font typography + monospace scientific notation */
-  --font-base: "IBM Plex Sans", "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-display: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, "Times New Roman", serif;
-  --font-mono: "IBM Plex Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
-
-  --type-display: clamp(36px, 4.1vw, 58px);
-  --type-h1: clamp(32px, 3.6vw, 48px);
-  --type-h2: clamp(27px, 2.9vw, 38px);
-  --type-h3: 23px;
+  --type-display: clamp(40px, 5.2vw, 76px);
+  --type-h1: clamp(36px, 4.4vw, 64px);
+  --type-h2: clamp(30px, 3vw, 44px);
+  --type-h3: clamp(22px, 2vw, 28px);
   --type-h4: 19px;
-  --type-subtitle: 17.5px;
-  --type-body: 15.5px;
+  --type-subtitle: 17px;
+  --type-body: 16px;
   --type-small: 14px;
   --type-caption: 13px;
-  --type-tiny: 12px;
+  --type-mono: 12px;
+  --type-tiny: 11px;
+  --type-stat: clamp(54px, 6vw, 92px);
 
-  /* Spatial architecture */
-  --wide-max-width: 1440px;
-  --page-max-width: 1300px;
-  --content-max-width: 1300px;
-  --reading-width: 68ch;
-  --content-gutter: clamp(20px, 4vw, 64px);
-  --section-space: clamp(52px, 6.2vw, 92px);
-  --header-height: 112px;
-  --control-height: 46px;
+  /* ── Layout, Spacing & Architectural Radii ── */
+  --wide-max-width: 1360px;
+  --page-max-width: 1200px;
+  --content-max-width: 1200px;
+  --reading-width: 64ch;
+  --content-gutter: clamp(16px, 3.2vw, 40px);
+  --section-space: clamp(88px, 9.5vw, 144px);
+  --header-height: 84px;
+  --control-height: 40px;
   --spacing-small: 8px;
   --spacing-medium: 24px;
   --spacing-large: 48px;
 
-  /* Architectural precision radii */
-  --radius-sm: 3px;
+  --radius-btn: 4px;
+  --radius-tag: 4px;
+  --radius-card: 14px;
+  --radius-section: 48px;
+  --radius-sm: 4px;
   --radius-md: 4px;
-  --radius-lg: 6px;
-  --radius-xl: 8px;
+  --radius-lg: 14px;
+  --radius-xl: 16px;
 
-  /* Layered ambient academic shadows (tinted with slate ink, not flat black) */
-  --shadow-2: 0 1px 2px rgb(14 28 40 / 5%), 0 2px 6px rgb(14 28 40 / 4%);
-  --shadow-4: 0 2px 6px rgb(14 28 40 / 6%), 0 6px 16px rgb(14 28 40 / 5%);
-  --shadow-8: 0 6px 18px rgb(14 28 40 / 8%), 0 14px 32px rgb(14 28 40 / 6%);
-  --shadow-16: 0 12px 32px rgb(14 28 40 / 14%), 0 4px 12px rgb(14 28 40 / 8%);
-  --shadow-28: 0 20px 52px rgb(14 28 40 / 18%), 0 8px 20px rgb(14 28 40 / 10%);
-  --shadow-64: 0 28px 72px rgb(14 28 40 / 26%), 0 10px 26px rgb(14 28 40 / 14%);
+  /* ── Minimal Light Elevation + Soft Large Dark-Card Shadow ── */
+  --shadow-2: none;
+  --shadow-4: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-8: 0 10px 30px rgba(0, 0, 0, 0.07);
+  --shadow-16: 0 18px 44px rgba(0, 0, 0, 0.14);
+  --shadow-28: 0 24px 60px rgba(0, 0, 0, 0.24);
+  --shadow-64: 0 32px 84px rgba(0, 0, 0, 0.34);
+  --shadow-dark-card: 0 28px 72px rgba(0, 0, 0, 0.44), 0 8px 20px rgba(0, 0, 0, 0.24);
   --shadow-card: var(--shadow-2);
 
-  /* Deliberate, dignified editorial motion */
-  --motion-page: 300ms;
+  /* ── Motion System ── */
+  --motion-btn: 150ms;
+  --motion-page: 260ms;
   --motion-enter: 520ms;
-  --motion-hover: 260ms;
-  --duration-ultra-fast: 70ms;
-  --duration-faster: 160ms;
-  --duration-fast: 220ms;
-  --duration-normal: 280ms;
-  --duration-gentle: 360ms;
+  --motion-hover: 180ms;
+  --duration-ultra-fast: 80ms;
+  --duration-faster: 150ms;
+  --duration-fast: 180ms;
+  --duration-normal: 240ms;
+  --duration-gentle: 320ms;
   --duration-slow: 420ms;
   --duration-slower: 520ms;
   --duration-ultra-slow: 640ms;
@@ -145,87 +112,130 @@
   --ease-decelerate-mid: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-accelerate-mid: cubic-bezier(0.4, 0, 1, 1);
   --ease-accelerate-max: cubic-bezier(0.7, 0, 1, 0.5);
-  --ease-easy: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-easy: ease-out;
   --ease-standard: cubic-bezier(0.2, 0, 0.2, 1);
-  --focus-ring: 0 0 0 2px var(--color-background), 0 0 0 4px var(--color-primary);
+  --focus-ring: 0 0 0 2px var(--bg-cream), 0 0 0 4px var(--primary);
+
+  /* ── Semantic & Legacy Alias Bindings (backward compatibility) ── */
+  --color-background: var(--bg-cream);
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: var(--bg-sand);
+  --color-surface-alt: var(--bg-sand);
+  --color-text: var(--text-strong);
+  --color-text-muted: var(--text-muted);
+  --color-border: var(--border);
+  --color-border-subtle: var(--border-subtle);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+  --color-accent-text: #3B4FE0;
+  --color-announcement: var(--bg-ink);
+  --color-sap-bg: var(--bg-sand);
+  --color-light-text: var(--text-strong);
+  --color-light-muted: var(--text-muted);
+  --color-icon-surface: var(--bg-sand);
+  --color-icon-border: var(--border);
+  --color-on-dark: var(--text-on-dark);
+  --color-on-dark-muted: var(--text-on-dark-muted);
+
+  --ms-blue: var(--primary);
+  --ms-blue-hover: var(--primary-hover);
+  --ms-blue-pressed: var(--primary-active);
+  --ms-blue-tint: var(--primary-soft);
+  --ms-blue-tint-strong: var(--primary-soft-strong);
+  --ms-blue-bright: var(--accent-lavender);
+  --ms-navy: var(--bg-ink);
+  --ms-navy-2: var(--bg-graphite);
+  --ms-red: #C82338;
+  --ms-green: #147A52;
+  --ms-azure: var(--primary);
+  --ms-yellow: #8A5200;
+
+  --ms-gray-10: #FAF9F6;
+  --ms-gray-20: var(--bg-sand);
+  --ms-gray-30: #ECEAE5;
+  --ms-gray-40: #E4E2DC;
+  --ms-gray-50: #D8D5CE;
+  --ms-gray-60: rgba(0, 0, 0, 0.16);
+  --ms-gray-80: rgba(0, 0, 0, 0.3);
+  --ms-gray-110: #787474;
+  --ms-gray-130: #5E5B5B;
+  --ms-gray-150: #333232;
+  --ms-gray-170: var(--text-strong);
+  --ms-gray-190: #0A0A0A;
+
+  --ms-success: #147A52;
+  --ms-success-bg: #E6F8F0;
+  --ms-success-border: #A8E2C8;
+  --ms-warning: #8A5200;
+  --ms-warning-bg: #FDF3DF;
+  --ms-warning-border: #ECD19A;
+  --ms-warning-hover: #F8E8C7;
+  --ms-danger: #C82338;
+  --ms-danger-bg: #FDECEF;
+  --ms-danger-border: #F2B8C1;
+  --ms-info-bg: rgba(80, 101, 246, 0.08);
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  /* Deep pelagic / observatory slate canvas */
-  --color-background: #0a1118;
-  --color-surface: #101a24;
-  --color-surface-alt: #14212e;
-  --color-surface-subtle: #121e2a;
+  --color-background: #111111;
+  --color-surface: #1A1A1A;
+  --color-surface-subtle: #1D1D1D;
+  --color-surface-alt: #242323;
+  --color-text: #FFFFFF;
+  --color-text-muted: rgba(255, 255, 255, 0.6);
+  --color-border: rgba(255, 255, 255, 0.14);
+  --color-border-subtle: rgba(255, 255, 255, 0.1);
+  --color-primary: #5065F6;
+  --color-primary-hover: #6477F8;
+  --color-primary-soft: rgba(80, 101, 246, 0.18);
+  --color-accent-text: #B4BEFF;
+  --color-announcement: #111111;
+  --color-sap-bg: #222121;
+  --color-light-text: #FFFFFF;
+  --color-light-muted: rgba(255, 255, 255, 0.6);
+  --color-icon-surface: rgba(255, 255, 255, 0.06);
+  --color-icon-border: rgba(255, 255, 255, 0.14);
 
-  /* Alabaster text hierarchy */
-  --color-text: #edf1f5;
-  --color-text-muted: #98a9ba;
-  --color-border: #2a3c4f;
-  --color-border-subtle: #1d2d3d;
+  --ms-blue-pressed: #3A4DD6;
+  --ms-blue-tint-strong: rgba(199, 204, 255, 0.28);
+  --ms-blue-bright: #C7CCFF;
+  --ms-navy: #111111;
+  --ms-navy-2: #1D1D1D;
+  --ms-azure: #6477F8;
 
-  /* Oceanic steel primary + warm pale ochre secondary */
-  --color-primary: #276791;
-  --color-primary-hover: #337ba9;
-  --color-primary-soft: rgb(69 148 199 / 15%);
-  --color-accent-text: #7cc0e8;
-  --color-announcement: #070e15;
+  --ms-gray-10: #161616;
+  --ms-gray-20: #1D1D1D;
+  --ms-gray-30: #232222;
+  --ms-gray-40: #2A2929;
+  --ms-gray-50: #353434;
+  --ms-gray-60: rgba(255, 255, 255, 0.18);
+  --ms-gray-80: rgba(255, 255, 255, 0.34);
+  --ms-gray-110: rgba(255, 255, 255, 0.55);
+  --ms-gray-130: rgba(255, 255, 255, 0.66);
+  --ms-gray-150: rgba(255, 255, 255, 0.82);
+  --ms-gray-170: #FFFFFF;
+  --ms-gray-190: #FFFFFF;
 
-  --geo-bronze: #cba26c;
-  --geo-bronze-hover: #dcb887;
-  --geo-bronze-soft: rgb(203 162 108 / 14%);
-  --geo-bronze-border: rgb(203 162 108 / 32%);
-  --geo-grid-line: rgb(124 192 232 / 4.2%);
-  --geo-grid-line-dark: rgb(255 255 255 / 4%);
-  --geo-hero-glow: radial-gradient(ellipse 68% 62% at 88% 14%, rgb(51 123 169 / 14%), transparent 70%),
-    radial-gradient(ellipse 46% 52% at 10% 92%, rgb(203 162 108 / 8%), transparent 68%);
-  --geo-band-gradient: linear-gradient(180deg, #0f1924 0%, #13202d 100%);
-  --geo-navy-gradient: linear-gradient(135deg, #071018 0%, #0f2030 58%, #152b40 100%);
+  --ms-success: #3FCF8E;
+  --ms-success-bg: rgba(63, 207, 142, 0.16);
+  --ms-success-border: rgba(63, 207, 142, 0.34);
+  --ms-warning: #F5C36B;
+  --ms-warning-bg: rgba(245, 195, 107, 0.16);
+  --ms-warning-border: rgba(245, 195, 107, 0.34);
+  --ms-warning-hover: rgba(245, 195, 107, 0.24);
+  --ms-danger: #F28594;
+  --ms-danger-bg: rgba(228, 99, 116, 0.2);
+  --ms-danger-border: rgba(228, 99, 116, 0.38);
+  --ms-info-bg: rgba(80, 101, 246, 0.16);
 
-  --color-sap-bg: var(--color-surface-alt);
-  --color-light-text: #edf1f5;
-  --color-light-muted: #98a9ba;
-  --color-icon-surface: rgb(69 148 199 / 14%);
-  --color-icon-border: rgb(124 192 232 / 26%);
-
-  --ms-blue-pressed: #1d5174;
-  --ms-blue-tint-strong: rgb(124 192 232 / 28%);
-  --ms-blue-bright: #9ad1f0;
-  --ms-navy: #070f17;
-  --ms-navy-2: #111f2e;
-  --ms-azure: #3f8ec0;
-
-  --ms-gray-10: #111c27;
-  --ms-gray-20: #14212e;
-  --ms-gray-30: #121e2a;
-  --ms-gray-40: #1d2d3d;
-  --ms-gray-50: #26384a;
-  --ms-gray-60: #33485d;
-  --ms-gray-80: #546b82;
-  --ms-gray-110: #8799ac;
-  --ms-gray-130: #98a9ba;
-  --ms-gray-150: #c4d0dc;
-  --ms-gray-170: #edf1f5;
-  --ms-gray-190: #f6f9fc;
-
-  --ms-success: #68c995;
-  --ms-success-bg: rgb(26 99 67 / 24%);
-  --ms-success-border: rgb(104 201 149 / 34%);
-  --ms-warning: #e6b86a;
-  --ms-warning-bg: rgb(166 112 24 / 24%);
-  --ms-warning-border: rgb(230 184 106 / 36%);
-  --ms-warning-hover: rgb(166 112 24 / 36%);
-  --ms-danger: #f08a94;
-  --ms-danger-bg: rgb(158 37 52 / 26%);
-  --ms-danger-border: rgb(240 138 148 / 38%);
-  --ms-info-bg: rgb(69 148 199 / 14%);
-
-  --shadow-2: 0 1px 3px rgb(0 0 0 / 38%), 0 2px 6px rgb(0 0 0 / 28%);
-  --shadow-4: 0 4px 14px rgb(0 0 0 / 44%);
-  --shadow-8: 0 10px 28px rgb(0 0 0 / 54%);
-  --shadow-16: 0 18px 44px rgb(0 0 0 / 64%);
-  --shadow-28: 0 24px 58px rgb(0 0 0 / 72%);
-  --shadow-64: 0 32px 80px rgb(0 0 0 / 82%);
-  --focus-ring: 0 0 0 2px var(--color-background), 0 0 0 4px #7cc0e8;
+  --shadow-2: none;
+  --shadow-4: 0 2px 10px rgba(0, 0, 0, 0.35);
+  --shadow-8: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --shadow-16: 0 20px 52px rgba(0, 0, 0, 0.56);
+  --shadow-28: 0 28px 68px rgba(0, 0, 0, 0.66);
+  --shadow-64: 0 36px 88px rgba(0, 0, 0, 0.78);
+  --focus-ring: 0 0 0 2px #111111, 0 0 0 4px #C7CCFF;
 }

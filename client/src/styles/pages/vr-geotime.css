@@ -42,9 +42,10 @@
   align-items: center;
   gap: 48px;
   width: min(100% - 2 * var(--content-gutter), var(--page-max-width));
-  min-height: 390px;
+  min-height: 420px;
   margin-inline: auto;
-  padding-block: 70px;
+  padding-top: calc(var(--header-height) + 56px);
+  padding-bottom: 72px;
 }
 
 .vr-geotime-hero-copy { max-width: 760px; }

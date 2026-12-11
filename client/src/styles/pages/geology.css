@@ -200,19 +200,17 @@
   overflow: hidden;
   margin-top: 22px;
   padding: 32px;
-  border-radius: var(--radius-lg);
-  border: 1px solid rgb(203 162 108 / 28%);
-  border-top: 2px solid rgb(203 162 108 / 65%);
-  background-color: var(--ms-navy);
-  background-image:
-    radial-gradient(ellipse 65% 80% at 90% 10%, rgb(203 162 108 / 12%), transparent 66%),
-    var(--geo-navy-gradient);
-  color: #ffffff;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background-color: var(--card-dark);
+  background-image: var(--dot-grid-dark), var(--grad-dark-card);
+  background-size: 18px 18px, 100% 100%;
+  color: #FFFFFF;
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
   align-items: stretch;
   gap: 24px;
-  box-shadow: var(--shadow-16);
+  box-shadow: var(--shadow-dark-card);
 }
 
 .ms-geo-spotlight-stage {
@@ -315,11 +313,12 @@
 }
 
 .ms-geo-spotlight-fact dt {
+  font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #dfbe8f;
+  color: var(--accent-lavender);
 }
 
 .ms-geo-spotlight-fact dd {
@@ -349,29 +348,25 @@
 }
 
 :root[data-theme="dark"] .ms-geo-stage-spotlight {
-  background-color: #0b1622;
-  background-image:
-    radial-gradient(ellipse 65% 80% at 90% 10%, rgb(203 162 108 / 12%), transparent 66%),
-    var(--geo-navy-gradient);
-  border: 1px solid rgb(203 162 108 / 26%);
-  border-top: 2px solid rgb(203 162 108 / 55%);
+  background-color: var(--card-dark);
+  background-image: var(--dot-grid-dark), var(--grad-dark-card);
+  border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 /* Depositional Depth Spectrum Filter */
 .ms-geo-depth-spectrum {
   margin-bottom: 18px;
   padding: 16px;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-border);
   background: var(--color-surface);
-  box-shadow: var(--shadow-2);
 }
 
 .ms-geo-depth-bar {
   height: 4px;
   border-radius: 999px;
   margin-bottom: 12px;
-  background: linear-gradient(90deg, #b8cedb, var(--color-primary) 58%, var(--ms-navy));
+  background: linear-gradient(90deg, var(--accent-lavender), var(--primary) 58%, #111111);
 }
 
 .ms-geo-depth-tabs {

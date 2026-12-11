@@ -1,12 +1,10 @@
-/* ─── TAXON PROFILE CARD ────────────────────────────────────────────────── */
+/* ─── TAXON PROFILE CARD (1px Border Depth + Mono Micro-Badges) ─────────── */
 
 .taxon-card {
   margin-top: 18px;
-  border: 1px solid var(--color-border-subtle);
-  border-top: 2px solid var(--geo-bronze);
-  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
   background: var(--color-surface);
-  box-shadow: var(--shadow-2);
   overflow: hidden;
 }
 
@@ -16,20 +14,19 @@
   justify-content: space-between;
   gap: 12px;
   padding: 14px 18px;
-  background: var(--color-surface-alt);
-  border-bottom: 1px solid var(--color-border-subtle);
+  background: var(--color-surface-subtle);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .taxon-card-title {
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--color-text);
 }
 
 .taxon-card-title em {
-  font-family: var(--font-display);
-  font-size: 17px;
   font-style: italic;
+  font-weight: 600;
   color: var(--color-accent-text);
 }
 
@@ -37,6 +34,7 @@
 
 .taxon-availability {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
   flex-shrink: 0;
 }
@@ -44,33 +42,35 @@
 .avail-badge {
   display: inline-block;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 600;
-  padding: 2px 9px;
-  border-radius: var(--radius-sm);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: var(--radius-tag);
   white-space: nowrap;
 }
 
 .avail-ok {
-  background: var(--ms-success-bg);
-  color: var(--ms-success);
+  background: var(--accent-mint);
+  color: #111111;
 }
 
 .avail-warn {
-  background: var(--ms-warning-bg);
-  color: var(--ms-warning);
+  background: var(--accent-lavender);
+  color: #111111;
 }
 
 .avail-off {
   background: var(--ms-gray-30);
-  color: var(--ms-gray-150);
+  color: var(--color-text-muted);
 }
 
 /* ─── Warnings ─────────────────────────────────────────────────────────── */
 
 .taxon-warnings {
   padding: 10px 16px;
-  border-bottom: 1px solid var(--color-border-subtle);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .taxon-warning-item {
@@ -79,8 +79,8 @@
   background: var(--ms-warning-bg);
   border: 1px solid var(--ms-warning-border);
   padding: 6px 10px;
-  border-radius: var(--radius-md);
-  margin-bottom: 4px;
+  border-radius: var(--radius-btn);
+  margin-bottom: 6px;
   line-height: 1.5;
 }
 
@@ -91,7 +91,7 @@
 /* ─── Section (collapsible) ────────────────────────────────────────────── */
 
 .taxon-section {
-  border-bottom: 1px solid var(--color-border-subtle);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .taxon-section:last-child {
@@ -103,15 +103,18 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 11px 16px;
-  font-size: 13px;
+  padding: 12px 18px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
   font-weight: 600;
-  color: var(--ms-gray-170);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text);
   cursor: pointer;
   user-select: none;
   list-style: none;
   background: var(--color-surface);
-  transition: background var(--duration-faster) var(--ease-easy);
+  transition: background-color var(--motion-btn) ease;
   min-height: 44px;
 }
 
@@ -123,8 +126,8 @@
   content: "";
   width: 7px;
   height: 7px;
-  border-right: 1.75px solid var(--ms-gray-130);
-  border-bottom: 1.75px solid var(--ms-gray-130);
+  border-right: 1.5px solid var(--color-text-muted);
+  border-bottom: 1.5px solid var(--color-text-muted);
   transform: rotate(45deg);
   transition: transform var(--duration-fast) var(--ease-decelerate-max);
   flex-shrink: 0;
@@ -135,16 +138,16 @@
 }
 
 .taxon-section-title:hover {
-  background: var(--ms-gray-20);
+  background: var(--color-surface-subtle);
 }
 
 .taxon-section-title:focus-visible {
   outline: none;
-  box-shadow: inset 0 0 0 2px var(--ms-blue);
+  box-shadow: inset 0 0 0 2px var(--primary);
 }
 
 .taxon-section-body {
-  padding: 0 16px 12px;
+  padding: 4px 18px 16px;
 }
 
 /* ─── Table ────────────────────────────────────────────────────────────── */
@@ -152,12 +155,12 @@
 .taxon-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 13.5px;
   font-variant-numeric: tabular-nums;
 }
 
 .taxon-table td {
-  padding: 6px 0;
+  padding: 7px 0;
   vertical-align: top;
   border-bottom: 1px solid var(--color-border-subtle);
 }
@@ -167,11 +170,14 @@
 }
 
 .taxon-field-label {
-  width: 140px;
+  width: 150px;
   color: var(--color-text-muted);
-  font-weight: 500;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   white-space: nowrap;
-  padding-right: 12px;
+  padding-right: 14px;
 }
 
 .taxon-field-value {
@@ -179,40 +185,42 @@
 }
 
 .taxon-no-data {
-  color: var(--ms-gray-110);
+  color: var(--color-text-muted);
   font-style: italic;
 }
 
 .taxon-link {
-  color: var(--color-primary);
-  text-decoration: none;
+  color: var(--color-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
   font-weight: 500;
 }
 
 .taxon-link:hover {
-  text-decoration: underline;
-  color: var(--color-primary-hover);
+  color: var(--primary-hover);
 }
 
 /* ─── Status badge ─────────────────────────────────────────────────────── */
 
 .status-badge {
   display: inline-block;
-  font-size: 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
   padding: 2px 8px;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-tag);
   font-weight: 600;
-  text-transform: capitalize;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
 
 .status-accepted {
-  background: var(--ms-success-bg);
-  color: var(--ms-success);
+  background: var(--accent-mint);
+  color: #111111;
 }
 
 .status-unaccepted {
-  background: var(--ms-warning-bg);
-  color: var(--ms-warning);
+  background: var(--accent-coral);
+  color: #111111;
 }
 
 /* ─── Boolean values ───────────────────────────────────────────────────── */
@@ -233,13 +241,13 @@
   font-size: 13px;
   color: var(--color-text-muted);
   padding: 8px 0;
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
 /* ─── Skeleton loading ─────────────────────────────────────────────────── */
 
 .taxon-skeleton {
-  padding: 16px;
+  padding: 18px;
 }
 
 .skeleton-line {
@@ -247,7 +255,7 @@
   background: linear-gradient(90deg, var(--ms-gray-40) 25%, var(--ms-gray-20) 50%, var(--ms-gray-40) 75%);
   background-size: 200% 100%;
   animation: skeleton-shimmer 1.5s ease-in-out infinite;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-tag);
   margin-bottom: 10px;
 }
 
@@ -256,15 +264,15 @@
 }
 
 @keyframes skeleton-shimmer {
-  0%   { background-position: 200% 0; }
+  0% { background-position: 200% 0; }
   100% { background-position: -200% 0; }
 }
 
 /* ─── Local profile items ──────────────────────────────────────────────── */
 
 .local-profile-item {
-  padding: 10px 0;
-  border-bottom: 1px solid var(--ms-gray-30);
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-border-subtle);
 }
 
 .local-profile-item:last-child {
@@ -280,35 +288,39 @@
 }
 
 .local-profile-name {
-  font-size: 14px;
+  font-size: 14.5px;
   font-weight: 600;
   color: var(--color-text);
 }
 
 .rank-badge {
   display: inline-block;
-  font-size: 11px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
   font-weight: 600;
-  padding: 2px 8px;
-  border-radius: var(--radius-md);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: var(--radius-tag);
 }
 
 .rank-species {
-  background: var(--ms-blue-tint);
-  color: var(--color-accent-text);
+  background: var(--accent-lavender);
+  color: #111111;
 }
 
 .rank-genus {
-  background: var(--ms-info-bg);
+  background: var(--ms-gray-30);
   color: var(--color-text);
 }
 
 .review-badge {
   display: inline-block;
-  font-size: 11px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
   font-weight: 600;
-  padding: 2px 8px;
-  border-radius: var(--radius-md);
+  padding: 2px 7px;
+  border-radius: var(--radius-tag);
   background: var(--ms-warning-bg);
   color: var(--ms-warning);
 }
@@ -318,7 +330,7 @@
 }
 
 .local-field {
-  font-size: 13px;
+  font-size: 13.5px;
   line-height: 1.6;
   color: var(--color-text);
 }
@@ -340,32 +352,30 @@
 }
 
 .species-generalization-warning {
-  margin-top: 6px;
-  font-size: 12px;
+  margin-top: 8px;
+  font-size: 12.5px;
   color: var(--ms-warning);
   background: var(--ms-warning-bg);
-  padding: 6px 10px;
-  border-radius: var(--radius-md);
-  border-left: 3px solid var(--ms-yellow);
+  padding: 7px 10px;
+  border-radius: var(--radius-btn);
+  border-left: 3px solid var(--ms-warning);
   line-height: 1.5;
 }
-
-/* ─── Responsive ───────────────────────────────────────────────────────── */
 
 @media (max-width: 600px) {
   .taxon-card-header {
     flex-direction: column;
     align-items: flex-start;
-    gap: 6px;
+    gap: 8px;
   }
 
   .taxon-field-label {
-    width: 110px;
-    font-size: 12px;
+    width: 112px;
+    font-size: 10.5px;
   }
 
   .taxon-field-value {
-    font-size: 12px;
+    font-size: 12.5px;
   }
 
   .local-profile-header {
