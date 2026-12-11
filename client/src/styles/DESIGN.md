@@ -1,42 +1,28 @@
-# GeoKnow Institutional & Academic Design System
+# GeoKnow Monograph & Observatory Design System
 
-GeoKnow uses a serious, editorial, museum-grade design language inspired by academic and natural history digital archives (ETH Zurich, Smithsonian NMNH, British Geological Survey). No external CSS frameworks or runtime animation libraries are added; legacy `ms-*` class names and CSS variables are retained for compatibility across all pages and tests.
+GeoKnow uses an architectural, editorial museum-and-observatory design system built in plain React + CSS custom properties (no external CSS frameworks or runtime animation libraries).
 
-## Typography
+## Architectural Structure
 
-- **Display / Editorial Headings (`--font-display`)**: `Newsreader`, with system serif fallbacks (`Iowan Old Style`, `Palatino Linotype`, `Georgia`, serif). Used for page titles, section headings, metric numerals, and italicized taxonomic genus names.
-- **Interface & Body (`--font-base`)**: `IBM Plex Sans`, backed by bundled local `Poppins` WOFF2 weights (`400/500/600/700`, SIL OFL in `assets/fonts/OFL.txt`) and system sans-serif fallbacks.
-- **Scientific Metadata & Codes (`--font-mono`)**: `IBM Plex Mono` / `Cascadia Code` / `Consolas` with tabular numerals for character identifiers (`CHR_01`), AphiaIDs, release tags (`GeoKnow v33`), step indices, and live timestamps.
+- **Two-Tier Masthead (`Navbar.js` + `navbar.css`)**:
+  - Tier 1 obsidian utility strip (`#08121b`) carrying the ESOGÜ archive tag, dismissible STONE notice, search (`Ctrl K`), language (`TR/EN`), theme toggle, and tabular monospace clock.
+  - Tier 2 architectural bar featuring logo + `GEOKNOW | MİKROPALEONTOLOJİ` wordmark, centered navigation links, directory drawer (`Dizin`), and a persistent primary `Tanı Başlat ↗` CTA.
+- **Full-Bleed Editorial Home (`Home.js` + `home.css`)**:
+  1. Full-bleed dark geological cover with slide telemetry dossier (`75` genera, `708` rules, `21` characters) and integrated chapter rail.
+  2. Seamless 5-column Swiss hairline index strip (`01`–`05`).
+  3. Asymmetric monograph workbench: vertical ruled audience accordion ledger + framed `PLATE A` studio showcase and 4-column metric bar.
+  4. Full-bleed obsidian Specimen Atlas (`PL. I`–`PL. VI`) presenting benthic genera inside circular petrographic microscope eyepiece apertures.
+  5. Asymmetric magazine field dispatch (`1 + 3` mosaic + vertical bronze editorial column).
+  6. Three Swiss-ruled journal columns (`I.`, `II.`, `III.`).
+  7. Full-bleed closing band flowing into the monumental dark institutional footer.
+- **Laboratory Instrument Diagnosis Console (`Fossils.js` + `fossils.css`)**:
+  - Compact dark masthead header + two console instrument cards (`ARAÇ 01 · DİKOTOMİK ANAHTAR`, `ARAÇ 02 · KANIT AĞIRLIKLI MATRİS`), 4-column taxonomic scope ledger, alphabetical key badges (`A`, `B`, `C`) on decision-tree answers, and distinct visual styling for `NOT_OBSERVABLE` and `UNCERTAIN`.
+- **Monumental Dark Subpage Mastheads (`enterprise.css` + `news.css`) & Colophon Footer (`footer.css`)**:
+  - Unified deep marine slate (`#09141f`) masthead banners across `/tani`, `/jeoloji`, `/vlm`, `/hakkinda`, `/iletisim`, `/haberler`, and `/arama`.
 
-## Color Palette
+## Typography & Tokens (`variables.css`)
 
-- **Light theme (Archival Limestone & Oxford Marine)**:
-  - Canvas `#f8f7f3`, elevated specimen surfaces `#ffffff`, parchment `#f3f1ea`, travertine section bands `#ece9df`.
-  - Primary ink `#12202d`, muted scholarly slate `#4a5968`, hairline borders `#e2ded4` / `#cfc9bc`.
-  - Primary accent: Deep Academic Maritime / Oxford Blue (`#173f5f`, hover `#0f2d45`, soft `#e9f0f5`).
-  - Secondary accent: Stratigraphic Bronze (`--geo-bronze: #8c5e34`, soft `#f5eee4`) reserved for eyebrow rules, card hover trim, step indices, and archival dividers.
-  - Deep marine obsidian (`--ms-navy: #0e1c28`) for the institutional announcement bar, dark spotlight bands, and CTA panel.
-- **Dark theme (Pelagic Observatory Slate)**:
-  - Canvas `#0a1118`, cards `#101a24`, subtle bands `#121e2a`, alabaster text `#edf1f5`, muted slate `#98a9ba`.
-  - Oceanic steel primary `#276791` (accent text `#7cc0e8`) paired with pale stratigraphic ochre `#cba26c`.
-
-## Surfaces, Transitions & Motion
-
-- **Atmospheric Hero Surfaces**: Home and subpage heroes layer a soft mineral radial wash over a faint `36–40px` cartographic hairline grid with subtle gradient seams.
-- **Sticky Glassmorphic Header**: Transitions smoothly on scroll to a frosted alabaster/slate surface (`backdrop-filter: blur(14px)`) beneath an obsidian institutional announcement ribbon.
-- **Editorial Motion**: Headlines render immediately with a calm `480ms` editorial fade (no distracting typewriter cursor). Home hero slides advance on a relaxed `7000ms` cadence with subtle image drift (`scale 1.0 → 1.045`), pausing on hover, focus, or reduced motion.
-- **Interactive Cards**: `1px` architectural borders, `2px` top bronze-to-navy accent bar expanding on hover, `-2px/-3px` lift, layered slate shadows, and `scale(1.035)` media zoom.
-- **Accessibility**: `prefers-reduced-motion: reduce` disables non-essential motion, hero drift, and card transforms. All focus states retain high-contrast `:focus-visible` outlines.
-
-## Tokens and File Layout
-
-- `fonts.css`: bundled local `Poppins` WOFF2 declarations.
-- `variables.css`: light & dark institutional color tokens, typography scale, architectural radii (`3px / 4px / 6px`), layered slate shadows, and easing curves.
-- `global.css`: core layout, grids, buttons, badges, cards, forms, and tabs.
-- `enterprise.css`: institutional editorial refinements, atmospheric hero layers, eyebrow rules, and dark-band gradients.
-- `components/` & `pages/`: scoped styles per component and route.
-
-## Verification
-
-- From `client/`: `node scripts/check-syntax.cjs` and `npm run build`.
-- From root: `npm --prefix api test` (94/94) and `python -m unittest discover -s eval -p test_revision.py` (7/7).
+- **Display & italic genus names (`--font-display`)**: `Newsreader` (serif fallback `Georgia`).
+- **UI & prose (`--font-base`)**: `IBM Plex Sans` + bundled local `Poppins` WOFF2 (`fonts.css`).
+- **Scientific metadata & tabular figures (`--font-mono`)**: `IBM Plex Mono` / `Cascadia Code`.
+- **Palette**: Warm archival limestone `#f8f7f3`, specimen white `#ffffff`, deep Oxford maritime blue `#173f5f`, stratigraphic bronze `#8c5e34` / `#cba26c`, and pelagic dark slate `#0a1118`.

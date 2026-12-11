@@ -1,10 +1,7 @@
-/* Institutional Academic Presentation Layer
- * Refines typography, surface transitions, atmospheric hero layers, and calm
- * editorial micro-interactions across all GeoKnow routes.
- */
+/* GeoKnow Monograph & Observatory — Global Architectural Presentation Layer */
 
 body {
-  line-height: 1.64;
+  line-height: 1.65;
   background-color: var(--color-background);
   color: var(--color-text);
   transition: background-color var(--duration-normal) var(--ease-easy),
@@ -16,7 +13,7 @@ h2,
 h3 {
   font-family: var(--font-display);
   font-optical-sizing: auto;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.022em;
 }
 
 h4,
@@ -36,7 +33,7 @@ h6 {
   outline-offset: 3px;
 }
 
-/* ── Editorial Headline Reveal (replaces jarring typewriter cursor) ── */
+/* ── Editorial Headline Reveal ── */
 .ms-editorial-headline {
   display: inline;
   animation: ms-editorial-in 480ms var(--ease-decelerate-max) both;
@@ -54,7 +51,7 @@ h6 {
   }
 }
 
-/* ── Page Entrance & Scroll Reveal Refinement ── */
+/* ── Page Entrance & Scroll Reveal ── */
 @keyframes ms-page-enter {
   from {
     opacity: 0;
@@ -72,16 +69,16 @@ h6 {
   transform: translate3d(0, 16px, 0);
 }
 
-/* ── Institutional Eyebrow Signature (stratigraphic hairline + uppercase tracking) ── */
+/* ── Institutional Eyebrow Signature ── */
 .ms-eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 10px;
   color: var(--geo-bronze);
-  font-family: var(--font-base);
-  font-size: 11.5px;
+  font-family: var(--font-mono);
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.11em;
+  letter-spacing: 0.13em;
   line-height: 1.4;
   text-transform: uppercase;
 }
@@ -89,17 +86,18 @@ h6 {
 .ms-eyebrow::before {
   content: "";
   display: inline-block;
-  width: 18px;
+  width: 22px;
   height: 1.5px;
   background: currentColor;
   flex-shrink: 0;
-  opacity: 0.85;
+  opacity: 0.9;
 }
 
-/* ── Buttons ── */
+/* ── Precision Buttons ── */
 .ms-btn {
-  letter-spacing: 0.005em;
-  box-shadow: 0 1px 2px rgb(14 28 40 / 12%);
+  border-radius: var(--radius-sm);
+  letter-spacing: 0.01em;
+  box-shadow: 0 1px 2px rgb(9 19 29 / 14%);
   transition: background-color var(--motion-hover) var(--ease-easy),
     border-color var(--motion-hover) var(--ease-easy),
     color var(--motion-hover) var(--ease-easy),
@@ -132,7 +130,7 @@ h6 {
 
 .ms-btn--secondary:hover,
 .ms-btn--light:hover {
-  border-color: var(--ms-gray-80);
+  border-color: var(--color-primary);
   background: var(--color-surface-alt);
 }
 
@@ -147,15 +145,16 @@ h6 {
 }
 
 .ms-btn--ghost-light {
-  border-color: rgb(255 255 255 / 45%);
+  border-color: rgb(255 255 255 / 42%);
   background: rgb(255 255 255 / 6%);
   color: #f5f7fa;
   box-shadow: none;
 }
 
 .ms-btn--ghost-light:hover {
-  border-color: rgb(255 255 255 / 80%);
-  background: rgb(255 255 255 / 14%);
+  border-color: #dfbe8f;
+  background: rgb(255 255 255 / 12%);
+  color: #ffffff;
 }
 
 /* ── Links & Badges ── */
@@ -165,8 +164,9 @@ h6 {
 }
 
 .ms-link {
-  font-size: 14.5px;
-  letter-spacing: 0.005em;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
 }
 
 .ms-link::after {
@@ -184,8 +184,9 @@ h6 {
   border-radius: var(--radius-sm);
   padding: 2px 9px;
   white-space: normal;
-  font-size: 11.5px;
-  letter-spacing: 0.02em;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.03em;
 }
 
 .ms-badge--accent {
@@ -195,6 +196,7 @@ h6 {
 /* ── Architectural Cards ── */
 .ms-card {
   border-color: var(--color-border-subtle);
+  border-radius: var(--radius-md);
   background: var(--color-surface);
   box-shadow: var(--shadow-2);
   transition: opacity var(--motion-enter) var(--ease-decelerate-mid),
@@ -222,7 +224,7 @@ a.ms-card::before {
 a.ms-card:hover,
 .ms-card--interactive:hover {
   border-color: var(--color-border);
-  transform: translateY(-3px);
+  transform: translateY(-2px);
   box-shadow: var(--shadow-8);
 }
 
@@ -247,7 +249,7 @@ a.ms-card:hover .ms-card-media img {
 .ms-card-title {
   font-family: var(--font-display);
   font-size: 21px;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.28;
   color: var(--color-text);
 }
@@ -276,7 +278,7 @@ a.ms-card:hover .ms-card-media img {
 
 .ms-section--dark .ms-eyebrow,
 .ms-on-dark .ms-eyebrow {
-  color: #d6b17c;
+  color: #dfbe8f;
 }
 
 .ms-section-header {
@@ -286,87 +288,126 @@ a.ms-card:hover .ms-card-media img {
 .ms-section-header h2,
 .ms-section-title {
   font-weight: 500;
-  letter-spacing: -0.022em;
+  letter-spacing: -0.024em;
 }
 
 .ms-section-header p,
 .ms-section-lead {
-  font-size: 16.5px;
-  line-height: 1.65;
+  font-size: 16px;
+  line-height: 1.66;
 }
 
-/* ── Subpage Atmospheric Hero (Cartographic Hairline Grid + Soft Mineral Glow) ── */
+/* ── MONUMENTAL DARK EDITORIAL SUBPAGE MASTHEAD (PageHero) ── */
 .ms-page-hero {
   position: relative;
   overflow: hidden;
-  background-color: var(--color-surface-alt);
+  color-scheme: dark;
+  background-color: #09141f;
+  background-image:
+    radial-gradient(ellipse 64% 72% at 88% 12%, rgb(203 162 108 / 14%), transparent 66%),
+    radial-gradient(ellipse 52% 60% at 6% 96%, rgb(51 123 169 / 18%), transparent 64%),
+    linear-gradient(to right, rgb(255 255 255 / 4%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 4%) 1px, transparent 1px),
+    linear-gradient(135deg, #071019 0%, #0e2030 56%, #142d42 100%);
+  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px, 100% 100%;
+  background-repeat: no-repeat, no-repeat, repeat, repeat, no-repeat;
+  border-bottom: 2px solid rgb(203 162 108 / 45%);
+  color: #f3f6f9;
+}
+
+.ms-page-hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 3px;
+  background: linear-gradient(180deg, #cba26c, transparent 85%);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.ms-page-hero--light {
+  color-scheme: light;
+  background-color: var(--color-background);
   background-image:
     var(--geo-hero-glow),
     linear-gradient(to right, var(--geo-grid-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--geo-grid-line) 1px, transparent 1px);
   background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
-  background-repeat: no-repeat, no-repeat, repeat, repeat;
-  border-bottom: 1px solid var(--color-border-subtle);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text);
 }
 
-.ms-page-hero::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--geo-bronze-border) 30%, var(--ms-blue-tint-strong) 70%, transparent);
-  pointer-events: none;
+.ms-page-hero:not(.ms-page-hero--light) .ms-eyebrow {
+  color: #e4c191;
 }
 
-.ms-page-hero--light {
-  background-color: var(--color-background);
+.ms-page-hero:not(.ms-page-hero--light) .ms-page-hero-title {
+  color: #f7f5ef;
 }
 
-.ms-page-hero--brand {
-  background-color: var(--color-primary);
-  background-image:
-    radial-gradient(ellipse 70% 70% at 85% 20%, rgb(203 162 108 / 14%), transparent 68%),
-    linear-gradient(135deg, #0f2d45 0%, #173f5f 56%, #1f4f73 100%);
-  border-bottom-color: rgb(255 255 255 / 12%);
+.ms-page-hero:not(.ms-page-hero--light) .ms-page-hero-text {
+  color: #c2d1df;
 }
 
-.ms-page-hero--dark {
-  background-color: var(--ms-navy);
-  background-image:
-    radial-gradient(ellipse 68% 68% at 86% 18%, rgb(144 197 228 / 12%), transparent 65%),
-    linear-gradient(to right, var(--geo-grid-line-dark) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--geo-grid-line-dark) 1px, transparent 1px),
-    var(--geo-navy-gradient);
-  background-size: 100% 100%, 36px 36px, 36px 36px, 100% 100%;
-  border-bottom-color: rgb(255 255 255 / 12%);
+.ms-page-hero:not(.ms-page-hero--light) .ms-page-hero-highlight,
+.ms-page-hero:not(.ms-page-hero--light) .ms-page-hero-highlight + .ms-page-hero-highlight {
+  padding: 5px 11px;
+  border: 1px solid rgb(203 162 108 / 34%);
+  border-radius: var(--radius-sm);
+  background: rgb(255 255 255 / 5%);
+  color: #e9d9be;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
 }
 
-.ms-page-hero--brand .ms-eyebrow,
-.ms-page-hero--dark .ms-eyebrow {
-  color: #dfbe8f;
+.ms-page-hero:not(.ms-page-hero--light) .ms-btn {
+  background: #f5f2ea;
+  border-color: #f5f2ea;
+  color: #09141f;
+}
+
+.ms-page-hero:not(.ms-page-hero--light) .ms-btn:hover {
+  background: #ffffff;
+  color: #060e16;
+}
+
+.ms-page-hero:not(.ms-page-hero--light) .ms-btn--secondary {
+  background: rgb(255 255 255 / 7%);
+  border-color: rgb(255 255 255 / 34%);
+  color: #f3f6f9;
+  box-shadow: none;
+}
+
+.ms-page-hero:not(.ms-page-hero--light) .ms-btn--secondary:hover {
+  background: rgb(255 255 255 / 14%);
+  border-color: #e4c191;
+  color: #ffffff;
 }
 
 .ms-page-hero-inner {
   position: relative;
   z-index: 1;
-  min-height: 248px;
-  padding-block: clamp(32px, 4vw, 56px);
+  min-height: 268px;
+  padding-block: clamp(36px, 4.4vw, 60px);
 }
 
 .ms-page-hero--compact .ms-page-hero-inner {
   min-height: 0;
-  padding-block: clamp(20px, 2.4vw, 30px);
+  padding-block: clamp(20px, 2.2vw, 28px);
 }
 
 .ms-page-hero-title {
   font-family: var(--font-display);
   font-weight: 500;
-  line-height: 1.13;
-  letter-spacing: -0.025em;
+  line-height: 1.09;
+  letter-spacing: -0.028em;
 }
 
 .ms-page-hero-text {
-  font-size: 16.5px;
+  font-size: 16px;
   line-height: 1.68;
 }
 
@@ -374,46 +415,37 @@ a.ms-card:hover .ms-card-media img {
   gap: 8px;
 }
 
-.ms-page-hero-highlight,
-.ms-page-hero-highlight + .ms-page-hero-highlight {
-  padding: 5px 11px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  background: rgb(255 255 255 / 62%);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.01em;
-}
-
-:root[data-theme="dark"] .ms-page-hero-highlight,
-:root[data-theme="dark"] .ms-page-hero-highlight + .ms-page-hero-highlight {
-  background: rgb(16 26 36 / 70%);
-}
-
-.ms-page-hero--dark .ms-page-hero-highlight,
-.ms-page-hero--brand .ms-page-hero-highlight {
-  background: rgb(255 255 255 / 8%);
-  border-color: rgb(255 255 255 / 24%);
-}
-
 .ms-page-hero-media-frame {
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-16);
+  padding: 5px;
+  border: 1px solid rgb(203 162 108 / 32%);
+  border-radius: var(--radius-md);
+  background: rgb(255 255 255 / 5%);
+  box-shadow: 0 20px 50px rgb(0 0 0 / 42%);
+}
+
+.ms-page-hero-media-frame img {
+  border-radius: calc(var(--radius-md) - 2px);
 }
 
 .ms-page-hero-media--cutout .ms-page-hero-media-frame {
+  padding: 0;
   border: 0;
+  background: transparent;
   box-shadow: none;
+}
+
+.ms-page-hero:not(.ms-page-hero--light) .ms-page-hero-media--cutout img {
+  filter: invert(0.94) hue-rotate(180deg) brightness(1.1) drop-shadow(0 12px 28px rgb(0 0 0 / 55%));
 }
 
 .ms-page-hero-media-tag {
   font-family: var(--font-mono);
-  font-size: 11.5px;
-  letter-spacing: 0.02em;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: #a9bece;
 }
 
-/* ── Institutional CTA Band (Home & About) ── */
+/* ── Institutional CTA Band (About & Secondary Routes) ── */
 .ms-home-cta-section {
   background: var(--color-background);
 }
@@ -421,8 +453,8 @@ a.ms-card:hover .ms-card-media img {
 .ms-home-cta-box {
   position: relative;
   overflow: hidden;
-  border: 1px solid rgb(203 162 108 / 28%);
-  border-radius: var(--radius-lg);
+  border: 1px solid rgb(203 162 108 / 32%);
+  border-radius: var(--radius-md);
   background-color: var(--ms-navy);
   background-image:
     radial-gradient(ellipse 60% 80% at 92% 10%, rgb(203 162 108 / 15%), transparent 66%),
@@ -443,11 +475,11 @@ a.ms-card:hover .ms-card-media img {
   left: 0;
   height: 2px;
   background: linear-gradient(90deg, transparent 5%, #cba26c 35%, #7cc0e8 65%, transparent 95%);
-  opacity: 0.7;
+  opacity: 0.72;
 }
 
 .ms-home-cta-box .ms-home-cta-eyebrow {
-  color: #dfbe8f;
+  color: #e4c191;
 }
 
 .ms-home-cta-title {
@@ -457,24 +489,24 @@ a.ms-card:hover .ms-card-media img {
 }
 
 .ms-btn.ms-home-cta-btn-white {
-  background: #f8f7f3;
-  color: #0e1c28;
-  border-color: #f8f7f3;
+  background: #f6f4ee;
+  color: #09141f;
+  border-color: #f6f4ee;
 }
 
 .ms-btn.ms-home-cta-btn-white:hover {
   background: #ffffff;
-  color: #0a1620;
+  color: #060e16;
 }
 
 .ms-btn.ms-home-cta-btn-ghost {
-  border-color: rgb(255 255 255 / 48%);
+  border-color: rgb(255 255 255 / 44%);
   background: rgb(255 255 255 / 6%);
   color: #f5f7fa;
 }
 
 .ms-btn.ms-home-cta-btn-ghost:hover {
-  border-color: #ffffff;
+  border-color: #e4c191;
   background: rgb(255 255 255 / 14%);
 }
 

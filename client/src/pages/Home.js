@@ -21,36 +21,42 @@ import "../styles/pages/home.css";
 
 const featuredTaxa = [
   {
+    plate: "PL. I",
     name: "Amphistegina",
     img: amphisteginaImg,
     age: { tr: "İlerdiyen – Küiziyen", en: "Ilerdian – Cuisian" },
     zone: { tr: "Sığ Karbonat Rampası", en: "Shallow Carbonate Ramp" },
   },
   {
+    plate: "PL. II",
     name: "Heterostegina",
     img: heterosteginaImg,
     age: { tr: "Küiziyen – Orta Eosen", en: "Cuisian – Middle Eocene" },
     zone: { tr: "İç / Orta Şelf", en: "Inner / Middle Shelf" },
   },
   {
+    plate: "PL. III",
     name: "Discocyclina",
     img: discocyclinaImg,
     age: { tr: "Tanesiyen – Küiziyen", en: "Thanetian – Cuisian" },
     zone: { tr: "Orta – Dış Şelf", en: "Middle – Outer Shelf" },
   },
   {
+    plate: "PL. IV",
     name: "Orbitoclypeus",
     img: orbitoclypeusImg,
     age: { tr: "Tanesiyen – İlerdiyen", en: "Thanetian – Ilerdian" },
     zone: { tr: "Düşük Enerjili Rampa", en: "Low-Energy Ramp" },
   },
   {
+    plate: "PL. V",
     name: "Asterocyclina",
     img: asterocyclinaImg,
     age: { tr: "İlerdiyen – Küiziyen", en: "Ilerdian – Cuisian" },
     zone: { tr: "Orta Rampa Fasiyesi", en: "Mid-Ramp Facies" },
   },
   {
+    plate: "PL. VI",
     name: "Lepidocyclina",
     img: lepidocyclinaImg,
     age: { tr: "Eosen Geçiş Zonu", en: "Eocene Transition Zone" },
@@ -160,7 +166,7 @@ const heroSlides = [
 
 const galleryPhotos = [
   ...dayTwoPhotos
-    .filter(photo => ["20261023_145547", "20261023_150127"].includes(photo.id))
+    .filter(photo => ["20261023_150127", "20261023_145547"].includes(photo.id))
     .map(photo => ({ ...photo, href: "/haberler#day-2" })),
   {
     id: "workshop",
@@ -183,7 +189,7 @@ const galleryPhotos = [
 function QuickIcon({ name }) {
   if (name === "diagnose") {
     return (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
         <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z" />
         <path d="M12 6a6 6 0 1 0 6 6 6 6 0 0 0-6-6zm0 10a4 4 0 1 1 4-4 4 4 0 0 1-4 4z" />
         <circle cx="12" cy="12" r="1.5" />
@@ -192,8 +198,8 @@ function QuickIcon({ name }) {
   }
   if (name === "vlm") {
     return (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-        <rect x="3" y="3" width="18" height="18" rx="3" />
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="2" />
         <circle cx="8.5" cy="8.5" r="1.5" />
         <path d="m21 15-5-5L5 21" />
         <path d="m15 11 2-2 4 4" />
@@ -202,7 +208,7 @@ function QuickIcon({ name }) {
   }
   if (name === "lab") {
     return (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
         <path d="m12 2 9 5v10l-9 5-9-5V7l9-5z" />
         <path d="m12 12 9-5" />
         <path d="M12 12v10" />
@@ -212,7 +218,7 @@ function QuickIcon({ name }) {
   }
   if (name === "geology") {
     return (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
         <path d="M2 18h20" />
         <path d="M2 12h20" />
         <path d="M2 6h20" />
@@ -223,7 +229,7 @@ function QuickIcon({ name }) {
   }
   if (name === "news") {
     return (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
         <rect x="3" y="4" width="18" height="16" rx="2" />
         <line x1="7" y1="8" x2="17" y2="8" />
         <line x1="7" y1="12" x2="17" y2="12" />
@@ -279,19 +285,21 @@ export default function Home() {
   }, []);
 
   function navigateTabs(event, keys, select) {
-    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+    if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(event.key)) return;
     const tabs = Array.from(event.currentTarget.querySelectorAll('[role="tab"]'));
     const current = tabs.indexOf(document.activeElement);
     if (current < 0) return;
     event.preventDefault();
+    const isNext = event.key === "ArrowRight" || event.key === "ArrowDown";
     const index = event.key === "Home" ? 0 : event.key === "End" ? tabs.length - 1
-      : (current + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+      : (current + (isNext ? 1 : -1) + tabs.length) % tabs.length;
     select(keys[index]);
     tabs[index].focus();
   }
 
   const personaGuides = {
     researchers: {
+      num: "01",
       label: { tr: "Araştırmacılar için", en: "For Researchers" },
       title: { tr: "Şeffaf Karakter Kuralları ve WoRMS Entegrasyonu", en: "Transparent Character Rules & WoRMS Integration" },
       desc: {
@@ -301,6 +309,7 @@ export default function Home() {
       cta: { to: "/vlm", tr: "Görsel YZ Stüdyosunu Aç", en: "Open Visual AI Studio" },
     },
     students: {
+      num: "02",
       label: { tr: "Öğrenciler ve Eğitim", en: "For Students & Education" },
       title: { tr: "3D Sanal Laboratuvarda Etkileşimli Kavkı İnceleme", en: "Interactive Shell Inspection in the 3D Virtual Lab" },
       desc: {
@@ -310,6 +319,7 @@ export default function Home() {
       cta: { to: "/lab", tr: "3D Laboratuvara Gir", en: "Enter 3D Lab" },
     },
     fieldwork: {
+      num: "03",
       label: { tr: "Saha ve Taş Mirası", en: "Fieldwork & Heritage" },
       title: { tr: "Paleosen–Eosen Zaman Çizelgesi ve STONE Raporları", en: "Paleocene–Eocene Timeline & STONE Field Reports" },
       desc: {
@@ -319,452 +329,443 @@ export default function Home() {
       cta: { to: "/jeoloji", tr: "Jeolojik Bağlamı Keşfet", en: "Explore Geological Context" },
     },
   };
-  const activePersona = personaGuides[persona] || personaGuides.researchers;
+  const personaKeys = Object.keys(personaGuides);
+  const slideIds = heroSlides.map((_, index) => index);
 
-  function prevSlide() {
-    setSlideIndex(prev => (prev - 1 + heroSlides.length) % heroSlides.length);
-  }
-
-  function nextSlide() {
-    setSlideIndex(prev => (prev + 1) % heroSlides.length);
-  }
-
-  const quickLinks = [
+  const quickItems = [
     {
+      num: "01",
       to: "/tani",
       icon: "diagnose",
       title: lang === "tr" ? "Tanı Yap" : "Diagnose",
-      subtitle: lang === "tr" ? "Ontolojik karar destek" : "Ontological decision support",
+      sub: lang === "tr" ? "Karar ağacı ve puanlama" : "Decision tree & scoring",
     },
     {
+      num: "02",
       to: "/vlm",
       icon: "vlm",
       title: lang === "tr" ? "Görsel YZ" : "Visual AI",
-      subtitle: lang === "tr" ? "Otomatik karakter çıkarımı" : "Automated character extraction",
+      sub: lang === "tr" ? "İnce kesit karakter çıkarımı" : "Thin-section extraction",
     },
     {
+      num: "03",
       to: "/lab",
       icon: "lab",
-      title: lang === "tr" ? "3D Lab" : "3D Lab",
-      subtitle: lang === "tr" ? "İnteraktif mikroskop ve kavkılar" : "Interactive microscope & shells",
+      title: lang === "tr" ? "3D Laboratuvar" : "3D Lab",
+      sub: lang === "tr" ? "Etkileşimli kavkı modelleri" : "Interactive shell models",
     },
     {
+      num: "04",
       to: "/jeoloji",
       icon: "geology",
       title: lang === "tr" ? "Jeoloji" : "Geology",
-      subtitle: lang === "tr" ? "Paleosen–Eosen ortamları" : "Paleocene–Eocene environments",
+      sub: lang === "tr" ? "Paleosen–Eosen ortamları" : "Paleocene–Eocene zones",
     },
     {
+      num: "05",
       to: "/haberler",
       icon: "news",
-      title: lang === "tr" ? "Haberler" : "News & Events",
-      subtitle: lang === "tr" ? "STONE Geo Academy" : "STONE Geo Academy",
+      title: lang === "tr" ? "Haberler" : "News",
+      sub: lang === "tr" ? "STONE Geo Academy arşivi" : "STONE Geo Academy archive",
     },
   ];
 
+  const [leadPhoto, ...stripPhotos] = galleryPhotos;
+
+  const handlePrev = () => {
+    setSlideIndex(prev => (prev - 1 + heroSlides.length) % heroSlides.length);
+  };
+
+  const handleNext = () => {
+    setSlideIndex(prev => (prev + 1) % heroSlides.length);
+  };
+
+  const handleSwipeStart = event => {
+    if (event.pointerType === "mouse") return;
+    swipeStart.current = { x: event.clientX, y: event.clientY };
+  };
+
+  const handleSwipeEnd = event => {
+    if (!swipeStart.current || event.pointerType === "mouse") return;
+    const dx = event.clientX - swipeStart.current.x;
+    const dy = event.clientY - swipeStart.current.y;
+    swipeStart.current = null;
+    if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+    if (dx < 0) handleNext();
+    else handlePrev();
+  };
+
   return (
-    <main className="ms-home" lang={lang}>
-      {/* Featured research and fieldwork */}
+    <main className="gk-home" lang={lang}>
+      {/* ── 1. FULL-BLEED CINEMATIC GEOLOGICAL COVER ── */}
       <section
-        className={`ms-home-hero${isPaused ? " is-paused" : ""}`}
-        aria-label={lang === "tr" ? "Öne Çıkan Başlıklar" : "Featured Highlights"}
+        className={`gk-hero${isPaused ? " is-paused" : ""}`}
+        aria-roledescription="carousel"
+        aria-label={lang === "tr" ? "Öne Çıkanlar" : "Featured Highlights"}
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
         onFocusCapture={() => setHasFocus(true)}
-        onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setHasFocus(false); }}
+        onBlurCapture={event => {
+          if (!event.currentTarget.contains(event.relatedTarget)) {
+            setHasFocus(false);
+          }
+        }}
+        onPointerDown={handleSwipeStart}
+        onPointerUp={handleSwipeEnd}
+        onPointerCancel={() => { swipeStart.current = null; }}
       >
-        <div className="ms-home-hero-stage">
-        <div className="ms-container ms-home-banner" role="tabpanel" id={`home-panel-${activeSlide.id}`} aria-labelledby={`home-tab-${activeSlide.id}`}>
-            <div className="ms-home-banner-copy" key={activeSlide.id} aria-live={isUserPaused ? "polite" : "off"}>
-              <p className="ms-eyebrow ms-home-kicker">{activeSlide.eyebrow[lang]}</p>
-              <h1 className="ms-home-hero-title">
-                <TypewriterText text={activeSlide.title[lang]} />
-              </h1>
-              <p className="ms-home-hero-text">
-                {activeSlide.summary[lang]}
-              </p>
-
-              <div
-                className="ms-home-hero-actions"
-                onMouseEnter={() => setIsHovered(true)}
-                onMouseLeave={() => setIsHovered(false)}
-              >
-                <Link className="ms-btn ms-btn--lg ms-home-btn-primary" to={activeSlide.actionPrimary.to}>
-                  <span>{activeSlide.actionPrimary[lang]}</span>
-                  <span className="ms-home-arrow" aria-hidden="true">→</span>
-                </Link>
-                <Link className="ms-link" to={activeSlide.actionSecondary.to}>
-                  {activeSlide.actionSecondary[lang]}
-                </Link>
-              </div>
-            </div>
-          <figure
-            className="ms-home-banner-media"
-            key={activeSlide.photo.id || activeSlide.id}
-            onTouchStart={event => {
-              const touch = event.touches.length === 1 ? event.touches[0] : null;
-              swipeStart.current = touch ? { x: touch.clientX, y: touch.clientY } : null;
-            }}
-            onTouchCancel={() => { swipeStart.current = null; }}
-            onTouchEnd={event => {
-              const start = swipeStart.current;
-              swipeStart.current = null;
-              const end = event.changedTouches[0];
-              if (!start || !end) return;
-              const deltaX = end.clientX - start.x;
-              const deltaY = end.clientY - start.y;
-              if (Math.abs(deltaX) >= 60 && Math.abs(deltaX) > Math.abs(deltaY) * 1.4) {
-                if (deltaX < 0) nextSlide(); else prevSlide();
-              }
-            }}
-          >
-            <div className="ms-home-banner-image-frame">
-              <img
-                src={activeSlide.photo.src}
-                srcSet={activeSlide.photo.srcSet}
-                sizes="(max-width: 859px) 100vw, 52vw"
-                alt={activeSlide.photo.caption ? activeSlide.photo.caption[lang] : activeSlide.title[lang]}
-                className="ms-home-banner-img"
-                fetchPriority="high"
-              />
-            </div>
-          </figure>
-        </div>
+        <div className="gk-hero-backdrop" key={`bg-${activeSlide.id}`} aria-hidden="true">
+          <img
+            src={activeSlide.photo.src}
+            alt=""
+            className="gk-hero-bg-img"
+            decoding="async"
+            fetchPriority="high"
+          />
+          <div className="gk-hero-scrim" />
+          <div className="gk-hero-grid-overlay" />
         </div>
 
-          <div
-            className="ms-home-carousel-dock"
-            onMouseEnter={() => setIsHovered(true)}
-            onMouseLeave={() => setIsHovered(false)}
-          >
-            <div className="ms-container ms-home-carousel-dock-inner">
-              <div className="ms-home-slide-tabs" role="tablist" aria-label={lang === "tr" ? "Vitrindeki Başlıklar" : "Featured slides"} onKeyDown={event => navigateTabs(event, heroSlides.map((_, i) => i), setSlideIndex)}>
-                {heroSlides.map((slide, idx) => (
-                  <button
-                    key={slide.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={idx === slideIndex}
-                    id={`home-tab-${slide.id}`}
-                    aria-controls={idx === slideIndex ? `home-panel-${slide.id}` : undefined}
-                    tabIndex={idx === slideIndex ? 0 : -1}
-                    className={`ms-home-slide-tab${idx === slideIndex ? " is-active" : ""}`}
-                    onClick={() => setSlideIndex(idx)}
-                  >
-                    <span className="ms-home-slide-tab-num">0{idx + 1}</span>
-                    <span className="ms-home-slide-tab-label">{slide.tabLabel[lang]}</span>
-                    {idx === slideIndex && <span key={`p-${slideIndex}`} className="ms-home-slide-progress" aria-hidden="true" />}
-                  </button>
-                ))}
-              </div>
-
-              <div className="ms-home-dock-right">
-                <div className="ms-home-carousel-controls">
-                  <button
-                    type="button"
-                    className="ms-home-control-btn"
-                    onClick={prevSlide}
-                    aria-label={lang === "tr" ? "Önceki slayt" : "Previous slide"}
-                  >
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="m14 6-6 6 6 6" /></svg>
-                  </button>
-                  <button
-                    type="button"
-                    className="ms-home-control-btn"
-                    onClick={nextSlide}
-                    aria-label={lang === "tr" ? "Sonraki slayt" : "Next slide"}
-                  >
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="m10 6 6 6-6 6" /></svg>
-                  </button>
-                  <button
-                    type="button"
-                    className="ms-home-control-btn"
-                    onClick={() => setIsUserPaused((p) => !p)}
-                    aria-pressed={isUserPaused}
-                    aria-label={isUserPaused ? (lang === "tr" ? "Slaytı oynat" : "Play slideshow") : (lang === "tr" ? "Slaytı duraklat" : "Pause slideshow")}
-                  >
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">{isUserPaused ? <path d="m9 5 10 7-10 7Z" /> : <path d="M9 5v14M15 5v14" />}</svg>
-                  </button>
-                </div>
+        <div className="ms-container gk-hero-inner">
+          <div className="gk-hero-top-ledger">
+            <span className="gk-hero-coord">
+              {lang === "tr"
+                ? "MONOGRAFİ ARŞİVİ // PALEOSEN–EOSEN BENTİK FORAMİNİFERA"
+                : "MONOGRAPH ARCHIVE // PALEOCENE–EOCENE BENTHIC FORAMINIFERA"}
+            </span>
+            <div className="gk-hero-top-right">
+              <span className="gk-hero-counter" aria-live="polite">
+                {String(slideIndex + 1).padStart(2, "0")} / {String(heroSlides.length).padStart(2, "0")}
+              </span>
+              <div className="gk-hero-controls">
+                <button
+                  type="button"
+                  className="gk-hero-ctrl"
+                  onClick={handlePrev}
+                  aria-label={lang === "tr" ? "Önceki slayt" : "Previous slide"}
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+                    <path d="m15 18-6-6 6-6" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  className="gk-hero-ctrl"
+                  onClick={handleNext}
+                  aria-label={lang === "tr" ? "Sonraki slayt" : "Next slide"}
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+                    <path d="m9 6 6 6-6 6" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  className="gk-hero-ctrl"
+                  onClick={() => setIsUserPaused(p => !p)}
+                  aria-pressed={isUserPaused}
+                  aria-label={isUserPaused ? (lang === "tr" ? "Otomatik geçişi başlat" : "Play slideshow") : (lang === "tr" ? "Otomatik geçişi duraklat" : "Pause slideshow")}
+                >
+                  {isUserPaused ? (
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  ) : (
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <rect x="6" y="5" width="4" height="14" rx="1" />
+                      <rect x="14" y="5" width="4" height="14" rx="1" />
+                    </svg>
+                  )}
+                </button>
               </div>
             </div>
           </div>
+
+          <div
+            className="gk-hero-stage"
+            id={`gk-slide-panel-${activeSlide.id}`}
+            role="tabpanel"
+            aria-labelledby={`gk-slide-tab-${activeSlide.id}`}
+          >
+            <div className="gk-hero-copy" key={`copy-${activeSlide.id}`}>
+              <p className="ms-eyebrow gk-hero-eyebrow">{activeSlide.eyebrow[lang]}</p>
+              <h1 className="gk-hero-title">
+                <TypewriterText text={activeSlide.title[lang]} />
+              </h1>
+              <p className="gk-hero-lead">{activeSlide.summary[lang]}</p>
+              <div className="gk-hero-actions">
+                <Link className="gk-hero-btn-primary" to={activeSlide.actionPrimary.to}>
+                  <span>{activeSlide.actionPrimary[lang]}</span>
+                  <span className="gk-arrow" aria-hidden="true">→</span>
+                </Link>
+                <Link className="gk-hero-btn-secondary" to={activeSlide.actionSecondary.to}>
+                  <span>{activeSlide.actionSecondary[lang]}</span>
+                  <span aria-hidden="true">↗</span>
+                </Link>
+              </div>
+            </div>
+
+            <aside
+              className="gk-hero-dossier"
+              aria-label={lang === "tr" ? "Ontoloji kapsam özeti" : "Ontology scope summary"}
+            >
+              <div className="gk-dossier-head">
+                <span>{lang === "tr" ? "ONTOLOJİ SPEC · v33" : "ONTOLOGY SPEC · v33"}</span>
+                <span>OWL 2 / NEO4J</span>
+              </div>
+              <dl className="gk-dossier-stats">
+                <div>
+                  <dt>{lang === "tr" ? "Bentik Cins" : "Benthic Genera"}</dt>
+                  <dd>75</dd>
+                </div>
+                <div>
+                  <dt>{lang === "tr" ? "Kural Kartı" : "Rule Cards"}</dt>
+                  <dd>708</dd>
+                </div>
+                <div>
+                  <dt>{lang === "tr" ? "Karakter" : "Characters"}</dt>
+                  <dd>21</dd>
+                </div>
+              </dl>
+              <p className="gk-dossier-modules">
+                {lang === "tr"
+                  ? "Aglütinat (25) · Porselen (25) · Hiyalin (25) · Canlı WoRMS doğrulaması"
+                  : "Agglutinated (25) · Porcelaneous (25) · Hyaline (25) · Live WoRMS validation"}
+              </p>
+              <div className="gk-dossier-caption">
+                <span className="gk-dossier-fig">FIG. {String(slideIndex + 1).padStart(2, "0")}</span>
+                <span>{activeSlide.photo.caption?.[lang] || activeSlide.tabLabel[lang]}</span>
+              </div>
+            </aside>
+          </div>
+
+          {/* Integrated Architectural Chapter Rail inside the Cover */}
+          <div className="gk-hero-rail">
+            <div
+              className="gk-hero-tabs"
+              role="tablist"
+              aria-label={lang === "tr" ? "Öne çıkan başlıklar" : "Featured slides"}
+              onKeyDown={event => navigateTabs(event, slideIds, setSlideIndex)}
+            >
+              {heroSlides.map((slide, index) => (
+                <button
+                  key={slide.id}
+                  id={`gk-slide-tab-${slide.id}`}
+                  type="button"
+                  role="tab"
+                  className={`gk-hero-tab${index === slideIndex ? " is-active" : ""}`}
+                  aria-selected={index === slideIndex}
+                  aria-controls={`gk-slide-panel-${slide.id}`}
+                  tabIndex={index === slideIndex ? 0 : -1}
+                  onClick={() => setSlideIndex(index)}
+                >
+                  <span className="gk-hero-tab-num">0{index + 1}</span>
+                  <span className="gk-hero-tab-label">{slide.tabLabel[lang]}</span>
+                  {index === slideIndex && (
+                    <span
+                      key={`progress-${slideIndex}`}
+                      className="gk-hero-tab-progress"
+                      aria-hidden="true"
+                    />
+                  )}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
       </section>
 
-      {/* Quick access to the research tools */}
-      <section className="ms-section ms-home-quick-section" aria-label={lang === "tr" ? "Hızlı Erişim" : "Quick Access"}>
+      {/* ── 2. SWISS BORDER-TO-BORDER EDITORIAL INDEX STRIP ── */}
+      <section className="gk-index-strip" aria-label={lang === "tr" ? "Hızlı Erişim Dizini" : "Quick Access Index"}>
         <div className="ms-container">
-          <div className="ms-home-quick-grid">
-            {quickLinks.map((item) => (
-              <Link key={item.to} to={item.to} className="ms-home-quick-card">
-                <div className="ms-home-quick-top">
-                  <div className="ms-home-quick-icon">
-                    <QuickIcon name={item.icon} />
-                  </div>
-                  <span className="ms-home-quick-arrow" aria-hidden="true">↗</span>
+          <div className="gk-index-grid">
+            {quickItems.map((item) => (
+              <Link key={item.to} to={item.to} className="gk-index-cell">
+                <div className="gk-index-top">
+                  <span className="gk-index-num">{item.num}</span>
+                  <span className="gk-index-icon"><QuickIcon name={item.icon} /></span>
                 </div>
-                <div className="ms-home-quick-text">
-                  <span className="ms-home-quick-title">{item.title}</span>
-                  <span className="ms-home-quick-sub">{item.subtitle}</span>
-                </div>
+                <span className="gk-index-title">{item.title}</span>
+                <span className="gk-index-sub">{item.sub}</span>
+                <span className="gk-index-arrow" aria-hidden="true">↗</span>
               </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ── 3. FEATURED EVENT: STONE ESKİŞEHİR DIGITAL GEO ACADEMY ── */}
-      <section className="ms-section ms-section--gray ms-home-event-section" aria-labelledby="home-event-title">
+      {/* ── 3. ASYMMETRIC MONOGRAPH WORKBENCH & AUDIENCE LEDGER ── */}
+      <section className="ms-section gk-workbench" aria-labelledby="home-bento-title">
         <div className="ms-container">
-          <Reveal className="ms-section-header ms-home-event-header">
-            <div className="ms-home-event-heading">
-              <span className="ms-eyebrow">
-                {lang === "tr" ? "Uluslararası Etkinlik ve Saha Mirası" : "International Event & Field Heritage"}
-              </span>
-              <h2 id="home-event-title" className="ms-section-title">
-                STONE Eskişehir Digital Geo Academy
-              </h2>
-            </div>
-            <Link className="ms-link ms-home-event-all-news" to="/haberler">
-              {lang === "tr" ? "Tüm haberler ve fotoğraflar" : "All news and photographs"}
-            </Link>
-            <p className="ms-section-lead ms-home-event-summary">
-              {lang === "tr"
-                ? "Taş mirası ve dijital jeolojinin buluştuğu Erasmus+ STONE projesinde Eskişehir Osmangazi Üniversitesi ve İspanya ortaklığıyla gerçekleştirilen saha ve laboratuvar çalışmaları."
-                : "Field and laboratory studies conducted through the Erasmus+ STONE project connecting stone heritage and digital geology, hosted at Eskişehir Osmangazi University."}
-            </p>
-          </Reveal>
+          <div className="gk-workbench-grid">
+            <div className="gk-workbench-left">
+              <Reveal>
+                <span className="ms-eyebrow">
+                  {lang === "tr" ? "Platform Mimarisi ve Kapasite" : "Platform Architecture & Capacity"}
+                </span>
+                <h2 id="home-bento-title" className="gk-section-heading">
+                  {lang === "tr"
+                    ? "Ontoloji, Görsel Yapay Zekâ ve 3D Analiz Tek Yapıda"
+                    : "Ontology, Visual AI & 3D Analysis in One Architecture"}
+                </h2>
+                <p className="gk-section-intro">
+                  {lang === "tr"
+                    ? "Kural tabanlı mikro-fosil tanısından 3D morfolojik incelemeye kadar tüm araştırma araçları şeffaf bilimsel kanıt zinciriyle birleşir."
+                    : "From rule-based micro-fossil identification to 3D morphological inspection, every research tool connects through a transparent evidence chain."}
+                </p>
+              </Reveal>
 
-          <div className="ms-home-event-layout">
-            <div className="ms-home-event-gallery">
-              {galleryPhotos.map((photo, index) => (
-                <Reveal
-                  as="figure"
-                  key={photo.id}
-                  className="ms-home-gallery-item"
-                  delay={index * 60}
-                >
-                  <Link to={photo.href} className="ms-home-gallery-link">
+              <div
+                className="gk-ledger-list"
+                role="tablist"
+                aria-orientation="vertical"
+                aria-label={lang === "tr" ? "Kullanıcı çalışma akışları" : "User workflows"}
+                onKeyDown={event => navigateTabs(event, personaKeys, setPersona)}
+              >
+                {personaKeys.map(key => {
+                  const guide = personaGuides[key];
+                  const active = persona === key;
+                  return (
+                    <div key={key} className={`gk-ledger-row${active ? " is-active" : ""}`}>
+                      <button
+                        type="button"
+                        role="tab"
+                        id={`persona-tab-${key}`}
+                        aria-selected={active}
+                        aria-controls={`persona-panel-${key}`}
+                        tabIndex={active ? 0 : -1}
+                        className="gk-ledger-trigger"
+                        onClick={() => setPersona(key)}
+                      >
+                        <span className="gk-ledger-num">{guide.num}</span>
+                        <span className="gk-ledger-label">{guide.label[lang]}</span>
+                        <span className="gk-ledger-indicator" aria-hidden="true">{active ? "−" : "+"}</span>
+                      </button>
+                      {active && (
+                        <div
+                          id={`persona-panel-${key}`}
+                          role="tabpanel"
+                          aria-labelledby={`persona-tab-${key}`}
+                          className="gk-ledger-body"
+                        >
+                          <h3>{guide.title[lang]}</h3>
+                          <p>{guide.desc[lang]}</p>
+                          <Link className="ms-link" to={guide.cta.to}>
+                            {guide.cta[lang]}
+                          </Link>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="gk-workbench-right">
+              <Reveal className="gk-monograph-plate" delay={80}>
+                <div className="gk-plate-bar">
+                  <span>{lang === "tr" ? "LEVHA A · ETKİLEŞİMLİ LABORATUVAR" : "PLATE A · INTERACTIVE LABORATORY"}</span>
+                  <span>3D / VLM</span>
+                </div>
+                <div className="gk-plate-content">
+                  <div className="gk-plate-visual">
                     <img
-                      src={photo.src}
-                      srcSet={photo.srcSet}
-                      sizes="(max-width: 768px) 50vw, 25vw"
-                      alt={photo.caption[lang]}
-                      width={photo.width}
-                      height={photo.height}
+                      src={shellCutawayVisual}
+                      alt={lang === "tr" ? "İç loca düzenini gösteren temsili üç boyutlu kavkı modeli" : "Illustrative three-dimensional test model showing internal chamber partitions"}
                       loading="lazy"
                     />
-                    <div className="ms-home-gallery-overlay">
-                      <span className="ms-home-gallery-caption">{photo.caption[lang]}</span>
+                  </div>
+                  <div className="gk-plate-copy">
+                    <h3>
+                      {lang === "tr"
+                        ? "İnce Kesitten 3D Morfolojiye Kesintisiz İş Akışı"
+                        : "Seamless Workflow from Thin Section to 3D Morphology"}
+                    </h3>
+                    <p>
+                      {lang === "tr"
+                        ? "Görsel YZ ince kesit fotoğrafından duvar ve loca niteliklerini çıkarır; 3D Laboratuvar ise kavkı geometrisini her açıdan incelemenizi sağlar."
+                        : "Visual AI extracts wall and chamber traits from thin-section imagery while the 3D Lab lets you inspect shell geometry from every angle."}
+                    </p>
+                    <div className="gk-plate-tags" aria-hidden="true">
+                      <span>{lang === "tr" ? "Hiyalin duvar" : "Hyaline wall"}</span>
+                      <span>Planispiral</span>
+                      <span>Trokoispiral</span>
                     </div>
-                  </Link>
-                </Reveal>
-              ))}
-            </div>
-
-            <Reveal className="ms-card ms-home-event-card">
-              <div className="ms-card-body">
-                <span className="ms-badge ms-badge--neutral">
-                  {lang === "tr" ? "22–24 Ekim 2026 · ESOGÜ & Yazılıkaya" : "22–24 October 2026 · ESOGÜ & Yazılıkaya"}
-                </span>
-                <h3 className="ms-card-title">
-                  {lang === "tr" ? "Taş Mirası ve Dijital Jeoloji" : "Stone Heritage & Digital Geology"}
-                </h3>
-                <p className="ms-card-text">
-                  {lang === "tr"
-                    ? "Türkiye ve İspanya’dan akademisyenler, eğitimciler ve öğrenciler ESOGÜ Jeoloji Mühendisliği laboratuvarlarında mikroskop incelemeleri gerçekleştirdi ve Yazılıkaya Frig Vadisi açık hava sahasında jeolojik formasyonları yerinde fotoğrafladı."
-                    : "Academicians, educators, and students from Türkiye and Spain carried out microscopy studies in ESOGÜ Geological Engineering laboratories and investigated geological rock formations on-site in Yazılıkaya."}
-                </p>
-                <div className="ms-card-footer">
-                  <Link className="ms-btn ms-btn--secondary" to="/haberler">
-                    <span>{lang === "tr" ? "Detaylı Haberi İncele" : "Explore Full Story"}</span>
-                    <span aria-hidden="true">→</span>
-                  </Link>
+                    <div className="gk-plate-actions">
+                      <Link className="ms-btn" to="/vlm">
+                        <span>{lang === "tr" ? "Görsel YZ Başlat" : "Launch Visual AI"}</span>
+                        <span aria-hidden="true">→</span>
+                      </Link>
+                      <Link className="ms-btn ms-btn--secondary" to="/lab">
+                        {lang === "tr" ? "3D Laboratuvar" : "3D Lab"}
+                      </Link>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* Workflows and platform capabilities */}
-      <section className="ms-section ms-home-metrics-section">
-        <div className="ms-container">
-          <Reveal className="ms-section-header">
-            <div>
-              <span className="ms-eyebrow">
-                {lang === "tr" ? "Platform Mimarisi ve Kapasite" : "Platform Architecture & Capabilities"}
-              </span>
-              <h2 className="ms-section-title">
-                {lang === "tr" ? "Ontoloji, Görsel Yapay Zekâ ve 3D Analiz Tek Yapıda" : "Ontology, Visual AI, and 3D Analysis in One Platform"}
-              </h2>
-            </div>
-            <Link className="ms-link" to="/tani">
-              {lang === "tr" ? "Karar destek aracını aç" : "Open decision support"}
-            </Link>
-          </Reveal>
-
-          {/* Microsoft Persona / Workflow Pivot */}
-          <div className="ms-home-persona-wrap">
-            <div className="ms-pivot" role="tablist" aria-label={lang === "tr" ? "Kullanım senaryoları" : "Workflow scenarios"} onKeyDown={event => navigateTabs(event, Object.keys(personaGuides), setPersona)}>
-              {Object.entries(personaGuides).map(([key, item]) => (
-                <button
-                  key={key}
-                  type="button"
-                  role="tab"
-                  aria-selected={persona === key}
-                  id={`persona-tab-${key}`}
-                  aria-controls={persona === key ? `persona-panel-${key}` : undefined}
-                  tabIndex={persona === key ? 0 : -1}
-                  className={`ms-pivot-item${persona === key ? " is-active" : ""}`}
-                  onClick={() => setPersona(key)}
-                >
-                  {item.label[lang]}
-                </button>
-              ))}
-            </div>
-            <div className="ms-home-persona-panel" role="tabpanel" id={`persona-panel-${persona}`} aria-labelledby={`persona-tab-${persona}`} tabIndex={0} key={persona}>
-              <div>
-                <h3>{activePersona.title[lang]}</h3>
-                <p>{activePersona.desc[lang]}</p>
-              </div>
-              <Link className="ms-btn ms-btn--secondary" to={activePersona.cta.to}>
-                <span>{activePersona.cta[lang]}</span>
-                <span aria-hidden="true">→</span>
-              </Link>
-            </div>
-          </div>
-
-          <div className="ms-home-bento">
-            <Reveal className="ms-home-bento-feature" delay={0}>
-              <div className="ms-home-bento-feature-copy">
-                <span className="ms-badge ms-badge--accent">
-                  {lang === "tr" ? "Etkileşimli Laboratuvar" : "Interactive Lab"}
-                </span>
-                <h3>
-                  {lang === "tr"
-                    ? "İnce Kesitten 3D Morfolojiye Kesintisiz İş Akışı"
-                    : "Seamless Workflow from Thin Section to 3D Morphology"}
-                </h3>
-                <p>
-                  {lang === "tr"
-                    ? "Görsel YZ ince kesit fotoğrafından duvar ve loca niteliklerini çıkarır; 3D Laboratuvar ise kavkı geometrisini her açıdan incelemenizi sağlar."
-                    : "Visual AI extracts wall and chamber traits from thin-section imagery while the 3D Lab lets you inspect shell geometry from every angle."}
-                </p>
-                <div className="ms-home-bento-tags" aria-hidden="true">
-                  <span>{lang === "tr" ? "Hiyalin duvar" : "Hyaline wall"}</span>
-                  <span>Planispiral</span>
-                  <span>Trokoispiral</span>
+                <div className="gk-plate-metrics">
+                  <div className="gk-plate-metric">
+                    <strong>75</strong>
+                    <span>{lang === "tr" ? "Bentik Cins" : "Benthic Genera"}</span>
+                  </div>
+                  <div className="gk-plate-metric">
+                    <strong>708</strong>
+                    <span>{lang === "tr" ? "Kural Kartı" : "Rule Cards"}</span>
+                  </div>
+                  <div className="gk-plate-metric">
+                    <strong>3D</strong>
+                    <span>{lang === "tr" ? "Kavkı Modeli" : "Shell Models"}</span>
+                  </div>
+                  <div className="gk-plate-metric">
+                    <strong>AI</strong>
+                    <span>{lang === "tr" ? "İnce Kesit YZ" : "Thin-Section AI"}</span>
+                  </div>
                 </div>
-                <div className="ms-home-bento-actions">
-                  <Link className="ms-btn ms-home-btn-primary" to="/vlm">
-                    <span>{lang === "tr" ? "Görsel YZ Başlat" : "Launch Visual AI"}</span>
-                    <span className="ms-home-arrow" aria-hidden="true">→</span>
-                  </Link>
-                  <Link className="ms-btn ms-home-btn-secondary" to="/lab">
-                    {lang === "tr" ? "3D Laboratuvar" : "3D Lab"}
-                  </Link>
-                </div>
-              </div>
-              <div className="ms-home-bento-feature-visual">
-                <img
-                  src={shellCutawayVisual}
-                  alt={lang === "tr" ? "İç loca düzenini gösteren temsili üç boyutlu kavkı modeli" : "Illustrative three-dimensional test model showing internal chamber partitions"}
-                  loading="lazy"
-                />
-              </div>
-            </Reveal>
-
-            <div className="ms-home-bento-stats">
-              <Reveal className="ms-home-metric-card" delay={60}>
-                <span className="ms-home-metric-number">7</span>
-                <span className="ms-home-metric-label">
-                  {lang === "tr" ? "Pilot Takson" : "Pilot Taxa"}
-                </span>
-                <p className="ms-home-metric-desc">
-                  {lang === "tr"
-                    ? "Paleosen–Eosen dönemlerine ait özgün ontolojik karakter analizi"
-                    : "Original ontological character analysis for Paleocene–Eocene"}
-                </p>
-              </Reveal>
-
-              <Reveal className="ms-home-metric-card" delay={120}>
-                <span className="ms-home-metric-number">30+</span>
-                <span className="ms-home-metric-label">
-                  {lang === "tr" ? "Kural Tabanlı Eşleşme" : "Rule-Based Matches"}
-                </span>
-                <p className="ms-home-metric-desc">
-                  {lang === "tr"
-                    ? "Morfolojik niteliklerle aday türleri daraltan karar desteği"
-                    : "Decision support narrowing candidate species via traits"}
-                </p>
-              </Reveal>
-
-              <Reveal className="ms-home-metric-card" delay={180}>
-                <span className="ms-home-metric-number">3D</span>
-                <span className="ms-home-metric-label">
-                  {lang === "tr" ? "İnteraktif Kavkı Modelleri" : "Interactive Shell Models"}
-                </span>
-                <p className="ms-home-metric-desc">
-                  {lang === "tr"
-                    ? "Web tabanlı sanal laboratuvarda üç boyutlu numune inceleme"
-                    : "Three-dimensional specimen inspection in a web-based virtual lab"}
-                </p>
-              </Reveal>
-
-              <Reveal className="ms-home-metric-card" delay={240}>
-                <span className="ms-home-metric-number">AI</span>
-                <span className="ms-home-metric-label">
-                  {lang === "tr" ? "Görsel Model Desteği" : "Visual Model Support"}
-                </span>
-                <p className="ms-home-metric-desc">
-                  {lang === "tr"
-                    ? "İnce kesitlerden otomatik loca ve duvar karakter çıkarımı"
-                    : "Automated chamber and wall extraction from thin sections"}
-                </p>
               </Reveal>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ── 4.5. INTERACTIVE TAXON & SPECIMEN SHOWCASE STRIP ── */}
-      <section className="ms-section ms-section--gray ms-home-taxa-section" aria-labelledby="home-taxa-title">
+      {/* ── 4. OBSIDIAN NATURAL HISTORY SPECIMEN ATLAS (PETROGRAPHIC VITRINE) ── */}
+      <section className="gk-atlas" aria-labelledby="home-taxa-title">
         <div className="ms-container">
-          <Reveal className="ms-section-header">
+          <Reveal className="gk-atlas-header">
             <div>
-              <span className="ms-eyebrow">
-                {lang === "tr" ? "Takson Vitrini" : "Taxon Showcase"}
+              <span className="ms-eyebrow gk-eyebrow-dark">
+                {lang === "tr" ? "Takson Vitrini · Numune Atlası" : "Taxon Showcase · Specimen Atlas"}
               </span>
-              <h2 id="home-taxa-title" className="ms-section-title">
+              <h2 id="home-taxa-title" className="gk-atlas-title">
                 {lang === "tr" ? "Öne Çıkan Hiyalin Bentik Cinsler" : "Featured Hyaline Benthic Genera"}
               </h2>
-              <p className="ms-section-lead">
+              <p className="gk-atlas-lead">
                 {lang === "tr"
                   ? "Paleosen–Eosen karbonat rampalarını karakterize eden seçili cinslerin stratigrafik ve ortamsal profillerine doğrudan erişin."
                   : "Jump straight into stratigraphic and paleoenvironmental profiles of index genera across Paleocene–Eocene carbonate ramps."}
               </p>
             </div>
-            <Link className="ms-link" to="/jeoloji">
-              {lang === "tr" ? "Tüm taksonları görüntüle" : "View all taxa"}
+            <Link className="gk-atlas-all" to="/jeoloji">
+              <span>{lang === "tr" ? "Tüm taksonları görüntüle" : "View all taxa"}</span>
+              <span aria-hidden="true">↗</span>
             </Link>
           </Reveal>
 
-          <div className="ms-home-taxa-grid">
+          <div className="gk-atlas-grid">
             {featuredTaxa.map((taxon, index) => (
-              <Reveal key={taxon.name} className="ms-home-taxon-wrap" delay={index * 50}>
+              <Reveal key={taxon.name} className="gk-atlas-cell-wrap" delay={index * 45}>
                 <Link
                   to={`/jeoloji?taxon=${encodeURIComponent(taxon.name)}`}
-                  className="ms-card ms-home-taxon-card"
+                  className="gk-atlas-cell"
                 >
-                  <div className="ms-home-taxon-frame">
+                  <div className="gk-atlas-cell-top">
+                    <span className="gk-atlas-plate-id">{taxon.plate}</span>
+                    <span className="gk-atlas-arrow" aria-hidden="true">↗</span>
+                  </div>
+                  <div className="gk-atlas-lens">
                     <img src={taxon.img} alt={taxon.name} loading="lazy" />
                   </div>
-                  <div className="ms-home-taxon-meta">
-                    <div className="ms-home-taxon-head">
-                      <span className="ms-home-taxon-name">{taxon.name}</span>
-                      <span className="ms-home-taxon-arrow" aria-hidden="true">↗</span>
-                    </div>
-                    <span className="ms-home-taxon-age">{taxon.age[lang]}</span>
-                    <span className="ms-home-taxon-zone">{taxon.zone[lang]}</span>
+                  <div className="gk-atlas-meta">
+                    <h3 className="gk-atlas-genus">{taxon.name}</h3>
+                    <span className="gk-atlas-age">{taxon.age[lang]}</span>
+                    <span className="gk-atlas-zone">{taxon.zone[lang]}</span>
                   </div>
                 </Link>
               </Reveal>
@@ -773,123 +774,190 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── 5. EDUCATIONAL CARDS: WHAT ARE FORAMINIFERA? ── */}
-      <section className="ms-section ms-home-edu-section" id="about">
+      {/* ── 5. ASYMMETRIC MAGAZINE FIELD DISPATCH (STONE ACADEMY) ── */}
+      <section className="ms-section gk-dispatch" aria-labelledby="home-event-title">
         <div className="ms-container">
-          <Reveal className="ms-section-header">
+          <Reveal className="gk-dispatch-head">
+            <div>
+              <span className="ms-eyebrow">
+                {lang === "tr" ? "Uluslararası Etkinlik ve Saha Mirası" : "International Event & Field Heritage"}
+              </span>
+              <h2 id="home-event-title" className="gk-section-heading">
+                STONE Eskişehir Digital Geo Academy
+              </h2>
+            </div>
+            <Link className="ms-link" to="/haberler">
+              {lang === "tr" ? "Tüm haberler ve fotoğraflar" : "All news & photos"}
+            </Link>
+          </Reveal>
+
+          <div className="gk-dispatch-spread">
+            <div className="gk-dispatch-media">
+              <Reveal as="figure" className="gk-dispatch-lead-fig">
+                <Link to={leadPhoto.href} className="gk-dispatch-lead-link">
+                  <img
+                    src={leadPhoto.src}
+                    alt={leadPhoto.caption[lang]}
+                    width={leadPhoto.width}
+                    height={leadPhoto.height}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <figcaption className="gk-dispatch-lead-cap">
+                    <span className="gk-dispatch-fig-tag">
+                      {lang === "tr" ? "SAHA KAYDI · YAZILIKAYA" : "FIELD RECORD · YAZILIKAYA"}
+                    </span>
+                    <span>{leadPhoto.caption[lang]}</span>
+                  </figcaption>
+                </Link>
+              </Reveal>
+
+              <div className="gk-dispatch-strip">
+                {stripPhotos.map((photo, index) => (
+                  <Reveal as="figure" className="gk-dispatch-thumb" delay={(index + 1) * 60} key={photo.id}>
+                    <Link to={photo.href} className="gk-dispatch-thumb-link">
+                      <img
+                        src={photo.src}
+                        alt={photo.caption[lang]}
+                        width={photo.width}
+                        height={photo.height}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <figcaption>{photo.caption[lang]}</figcaption>
+                    </Link>
+                  </Reveal>
+                ))}
+              </div>
+            </div>
+
+            <Reveal as="article" className="gk-dispatch-editorial" delay={100}>
+              <span className="gk-dispatch-stamp">
+                {lang === "tr" ? "22–24 EKİM 2026 · ESOGÜ & YAZILIKAYA" : "22–24 OCT 2026 · ESOGÜ & YAZILIKAYA"}
+              </span>
+              <h3 className="gk-dispatch-title">
+                {lang === "tr" ? "Taş Mirası ve Dijital Jeoloji" : "Stone Heritage & Digital Geology"}
+              </h3>
+              <p className="gk-dispatch-prose">
+                {lang === "tr"
+                  ? "Türkiye ve İspanya'dan akademisyenler, eğitimciler ve öğrenciler ESOGÜ Jeoloji Mühendisliği laboratuvarlarında mikroskop incelemeleri gerçekleştirdi ve Yazılıkaya Frig Vadisi açık hava sahasında jeolojik formasyonları yerinde fotoğrafladı."
+                  : "Academics, educators, and students from Türkiye and Spain conducted microscope sessions at ESOGÜ Geological Engineering laboratories and documented geological formations on-site in Yazılıkaya Phrygian Valley."}
+              </p>
+              <dl className="gk-dispatch-facts">
+                <div>
+                  <dt>{lang === "tr" ? "Program" : "Programme"}</dt>
+                  <dd>Erasmus+ STONE Digital Geo Academy</dd>
+                </div>
+                <div>
+                  <dt>{lang === "tr" ? "Ev Sahibi" : "Host"}</dt>
+                  <dd>{lang === "tr" ? "Eskişehir Osmangazi Üniversitesi" : "Eskişehir Osmangazi University"}</dd>
+                </div>
+              </dl>
+              <Link className="ms-btn" to="/haberler">
+                <span>{lang === "tr" ? "Detaylı Haberi İncele" : "Explore Full Report"}</span>
+                <span aria-hidden="true">→</span>
+              </Link>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* ── 6. NUMBERED SCIENTIFIC JOURNAL COLUMNS ── */}
+      <section className="ms-section gk-framework" id="about">
+        <div className="ms-container">
+          <Reveal className="gk-framework-head">
             <div>
               <span className="ms-eyebrow">
                 {lang === "tr" ? "Bilimsel Çerçeve" : "Scientific Framework"}
               </span>
-              <h2 className="ms-section-title">
+              <h2 className="gk-section-heading">
                 {lang === "tr" ? "Foraminifera ve Paleontoloji" : "Foraminifera and Paleontology"}
               </h2>
-              <p className="ms-section-lead">
-                {lang === "tr"
-                  ? "Mikroskobik tek hücreli organizmaların kalkerli kavkıları, jeolojik zaman ve paleo-iklim araştırmalarının en güvenilir anahtarlarındandır."
-                  : "The calcareous tests of microscopic single-celled organisms are among the most reliable keys to geological time and paleo-climate research."}
-              </p>
             </div>
             <Link className="ms-link" to="/hakkinda">
               {lang === "tr" ? "Proje ve ontoloji hakkında" : "About project and ontology"}
             </Link>
           </Reveal>
 
-          <div className="ms-grid ms-grid--3">
-            <Reveal as="article" className="ms-card ms-card--interactive" delay={0}>
-              <div className="ms-card-media ms-home-edu-media">
-                <img src={foram1} alt={lang === "tr" ? "Foraminifera Kavkısı" : "Foraminifera Test"} />
+          <div className="gk-journal-columns">
+            <Reveal as="article" className="gk-journal-col" delay={0}>
+              <span className="gk-journal-roman" aria-hidden="true">I.</span>
+              <div className="gk-journal-media">
+                <img src={foram1} alt={lang === "tr" ? "Foraminifera Kavkısı" : "Foraminifera Test"} loading="lazy" />
               </div>
-              <div className="ms-card-body">
-                <h3 className="ms-card-title">
-                  {lang === "tr" ? "Foraminifera Nedir?" : "What are Foraminifera?"}
-                </h3>
-                <p className="ms-card-text">
-                  {lang === "tr"
-                    ? "Foraminiferler, farklı şekillere, loca dizilimlerine ve mineralojik duvar yapılarına sahip kabuklu mikroorganizmalardır. Biyolojik ve jeolojik sınıflandırmada temel referans olarak kabul edilirler."
-                    : "Foraminifera are shelled microorganisms with distinctive shapes, chamber arrangements, and mineral wall structures. They are primary references in geological classification."}
-                </p>
-                <div className="ms-card-footer">
-                  <Link className="ms-link" to="/tani">
-                    {lang === "tr" ? "Tanılamayı keşfedin" : "Explore diagnosis"}
-                  </Link>
-                </div>
-              </div>
+              <h3>{lang === "tr" ? "Foraminifera Nedir?" : "What are Foraminifera?"}</h3>
+              <p>
+                {lang === "tr"
+                  ? "Foraminiferler, farklı şekillere, loca dizilimlerine ve mineralojik duvar yapılarına sahip kabuklu mikroorganizmalardır. Biyolojik ve jeolojik sınıflandırmada temel referans olarak kabul edilirler."
+                  : "Foraminifera are shelled microorganisms with distinctive shapes, chamber arrangements, and mineral wall structures. They are primary references in geological classification."}
+              </p>
+              <Link className="ms-link" to="/tani">
+                {lang === "tr" ? "Tanılamayı keşfedin" : "Explore diagnosis"}
+              </Link>
             </Reveal>
 
-            <Reveal as="article" className="ms-card ms-card--interactive" delay={80}>
-              <div className="ms-card-media ms-home-edu-media">
+            <Reveal as="article" className="gk-journal-col" delay={80}>
+              <span className="gk-journal-roman" aria-hidden="true">II.</span>
+              <div className="gk-journal-media">
                 <img src={carbonateStrataVisual} alt={lang === "tr" ? "Jeolojik kaydı temsil eden katmanlı karbonat kayaç illüstrasyonu" : "Illustration of layered carbonate rocks representing the geological record"} loading="lazy" />
               </div>
-              <div className="ms-card-body">
-                <h3 className="ms-card-title">
-                  {lang === "tr" ? "Jeolojik Önemi" : "Geological Importance"}
-                </h3>
-                <p className="ms-card-text">
-                  {lang === "tr"
-                    ? "Fosil foraminiferler, biyostratigrafi ve paleo-ortamsal yorumlama için kullanılır. Kayaç ve tortul örneklerindeki varlıkları, çökel ortamları, su derinliği ve tuzluluk hakkında kritik bilgiler sağlar."
-                    : "Fossil foraminifera are used for biostratigraphy and paleoenvironmental interpretation. Their occurrence in rock records indicates depositional depth, salinity, and climate."}
-                </p>
-                <div className="ms-card-footer">
-                  <Link className="ms-link" to="/jeoloji">
-                    {lang === "tr" ? "Ortam verilerini inceleyin" : "Review environment data"}
-                  </Link>
-                </div>
-              </div>
+              <h3>{lang === "tr" ? "Jeolojik Önemi" : "Geological Importance"}</h3>
+              <p>
+                {lang === "tr"
+                  ? "Fosil foraminiferler, biyostratigrafi ve paleo-ortamsal yorumlama için kullanılır. Kayaç ve tortul örneklerindeki varlıkları, çökel ortamları, su derinliği ve tuzluluk hakkında kritik bilgiler sağlar."
+                  : "Fossil foraminifera are used for biostratigraphy and paleoenvironmental interpretation. Their occurrence in rock records indicates depositional depth, salinity, and climate."}
+              </p>
+              <Link className="ms-link" to="/jeoloji">
+                {lang === "tr" ? "Ortam verilerini inceleyin" : "Review environment data"}
+              </Link>
             </Reveal>
 
-            <Reveal as="article" className="ms-card ms-card--interactive" delay={160}>
-              <div className="ms-card-media ms-home-edu-media">
+            <Reveal as="article" className="gk-journal-col" delay={160}>
+              <span className="gk-journal-roman" aria-hidden="true">III.</span>
+              <div className="gk-journal-media">
                 <img src={decisionSupportVisual} alt={lang === "tr" ? "Fosil gözlemlerini karakter analizi ve aday taksonlarla ilişkilendiren karar ağı" : "Decision network linking fossil observations to character analysis and candidate taxa"} loading="lazy" />
               </div>
-              <div className="ms-card-body">
-                <h3 className="ms-card-title">
-                  {lang === "tr" ? "Fosil Verileri ve Karar Destek" : "Fossil Data & Decision Support"}
-                </h3>
-                <p className="ms-card-text">
-                  {lang === "tr"
-                    ? "Sistemimiz taksonomi, jeolojik yaş, derinlik, morfoloji, loca sayısı ve kabuk yapısını ontolojik kurallarla işleyerek araştırmacının kesin tür teşhisini destekler."
-                    : "Our system processes taxonomy, geological age, depth, morphology, chamber counts, and shell structure through ontological rules to support researcher diagnosis."}
-                </p>
-                <div className="ms-card-footer">
-                  <Link className="ms-link" to="/hakkinda">
-                    {lang === "tr" ? "Ontoloji detayları" : "Ontology details"}
-                  </Link>
-                </div>
-              </div>
+              <h3>{lang === "tr" ? "Fosil Verileri ve Karar Destek" : "Fossil Data & Decision Support"}</h3>
+              <p>
+                {lang === "tr"
+                  ? "Sistemimiz taksonomi, jeolojik yaş, derinlik, morfoloji, loca sayısı ve kabuk yapısını ontolojik kurallarla işleyerek araştırmacının kesin tür teşhisini destekler."
+                  : "Our system processes taxonomy, geological age, depth, morphology, chamber counts, and shell structure through ontological rules to support researcher diagnosis."}
+              </p>
+              <Link className="ms-link" to="/hakkinda">
+                {lang === "tr" ? "Ontoloji detayları" : "Ontology details"}
+              </Link>
             </Reveal>
           </div>
         </div>
       </section>
 
-      {/* ── 6. CALLOUT CALL-TO-ACTION (MICROSOFT BLUE BAND) ── */}
-      <section className="ms-section ms-home-cta-section">
-        <div className="ms-container">
-          <div className="ms-home-cta-box">
-            <div className="ms-home-cta-copy">
-              <span className="ms-eyebrow ms-home-cta-eyebrow">
-                {lang === "tr" ? "Hemen Başlayın" : "Get Started"}
-              </span>
-              <h2 className="ms-home-cta-title">
-                {lang === "tr"
-                  ? "Mikro-fosil tanı sürecinizi bilimsel karar desteğiyle hızlandırın."
-                  : "Accelerate your micro-fossil diagnosis with scientific decision support."}
-              </h2>
-              <p className="ms-home-cta-desc">
-                {lang === "tr"
-                  ? "Numunelerinizi kural tabanlı tanı sihirbazıyla inceleyin veya görsel yapay zekâ modelimize ince kesit görseli yükleyin."
-                  : "Examine specimens using the rule-based wizard or upload thin-section imagery to our Visual AI model."}
-              </p>
-            </div>
-            <div className="ms-home-cta-buttons">
-              <Link className="ms-btn ms-btn--lg ms-home-cta-btn-white" to="/tani">
-                <span>{lang === "tr" ? "Tanı Yapmaya Başla" : "Start Identification"}</span>
-                <span aria-hidden="true">→</span>
-              </Link>
-              <Link className="ms-btn ms-btn--lg ms-home-cta-btn-ghost" to="/vlm">
-                <span>{lang === "tr" ? "Görsel YZ Analizi" : "Visual AI Analysis"}</span>
-              </Link>
-            </div>
+      {/* ── 7. FULL-BLEED ARCHITECTURAL CLOSING BAND ── */}
+      <section className="gk-closing">
+        <div className="ms-container gk-closing-inner">
+          <div className="gk-closing-copy">
+            <span className="ms-eyebrow gk-eyebrow-dark">
+              {lang === "tr" ? "Araştırma Çalışma Alanı" : "Research Workspace"}
+            </span>
+            <h2>
+              {lang === "tr"
+                ? "Mikro-fosil tanı sürecinizi bilimsel karar desteğiyle hızlandırın."
+                : "Accelerate your micro-fossil diagnosis with scientific decision support."}
+            </h2>
+            <p>
+              {lang === "tr"
+                ? "Numunelerinizi kural tabanlı tanı sihirbazıyla inceleyin veya görsel yapay zekâ modelimize ince kesit görseli yükleyin."
+                : "Examine specimens using the rule-based wizard or upload thin-section imagery to our Visual AI model."}
+            </p>
+          </div>
+          <div className="gk-closing-actions">
+            <Link className="gk-hero-btn-primary" to="/tani">
+              <span>{lang === "tr" ? "Tanı Yapmaya Başla" : "Start Identification"}</span>
+              <span className="gk-arrow" aria-hidden="true">→</span>
+            </Link>
+            <Link className="gk-hero-btn-secondary" to="/vlm">
+              <span>{lang === "tr" ? "Görsel YZ Analizi" : "Visual AI Analysis"}</span>
+              <span aria-hidden="true">↗</span>
+            </Link>
           </div>
         </div>
       </section>

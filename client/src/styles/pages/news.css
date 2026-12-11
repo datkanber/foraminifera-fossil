@@ -10,14 +10,67 @@
 .ms-news-hero {
   position: relative;
   overflow: hidden;
-  background-color: var(--color-surface-alt);
+  color-scheme: dark;
+  background-color: #09141f;
   background-image:
-    var(--geo-hero-glow),
-    linear-gradient(to right, var(--geo-grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--geo-grid-line) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
-  background-repeat: no-repeat, no-repeat, repeat, repeat;
-  border-bottom: 1px solid var(--color-border-subtle);
+    radial-gradient(ellipse 64% 72% at 88% 12%, rgb(203 162 108 / 14%), transparent 66%),
+    radial-gradient(ellipse 52% 60% at 6% 96%, rgb(51 123 169 / 18%), transparent 64%),
+    linear-gradient(to right, rgb(255 255 255 / 4%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 4%) 1px, transparent 1px),
+    linear-gradient(135deg, #071019 0%, #0e2030 56%, #142d42 100%);
+  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px, 100% 100%;
+  background-repeat: no-repeat, no-repeat, repeat, repeat, no-repeat;
+  border-bottom: 2px solid rgb(203 162 108 / 45%);
+  color: #f3f6f9;
+}
+
+.ms-news-hero .stone-event-date {
+  color: #e4c191;
+}
+
+.ms-news-hero .stone-intro h1 {
+  color: #f8f6f0;
+}
+
+.ms-news-hero .stone-intro h1 .stone-intro-subtitle {
+  color: #b7cadb;
+}
+
+.ms-news-hero .stone-intro-summary {
+  color: #c9d8e5;
+}
+
+.ms-news-hero .stone-event-details {
+  border-top-color: rgb(255 255 255 / 14%);
+}
+
+.ms-news-hero .stone-event-details dt {
+  color: #93a9bd;
+}
+
+.ms-news-hero .stone-event-details dd {
+  color: #eef3f8;
+}
+
+.ms-news-hero .stone-photograph figcaption {
+  color: #9db2c4;
+}
+
+.ms-news-hero .ms-news-day-filter {
+  border-bottom-color: rgb(255 255 255 / 14%);
+}
+
+.ms-news-hero .ms-pivot-item {
+  color: #a9bece;
+}
+
+.ms-news-hero .ms-pivot-item:hover,
+.ms-news-hero .ms-pivot-item.is-active {
+  color: #ffffff;
+}
+
+.ms-news-hero .ms-pivot-item::after {
+  background: #e4c191;
 }
 
 .ms-news-hero .ms-news-hero-inner {

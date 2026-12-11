@@ -113,37 +113,93 @@ function Fossils() {
 function ModeSelector({ onSelect }) {
   const { lang, t } = useLanguage();
   return (
-    <div className="mode-selector">
-      <button className="mode-card" onClick={() => onSelect("wizard")}>
-        <span className="mode-card-step" aria-hidden="true">01</span>
-        <span className="mode-icon-frame" aria-hidden="true">
-          <img
-            src={ceratiteIcon}
-            alt=""
-            className="mode-icon-svg"
-            width="48"
-            height="48"
-          />
-        </span>
-        <strong>{t("mode.wizard.title")}</strong>
-        <span className="mode-card-description">{t("mode.wizard.desc")}</span>
-        <span className="mode-card-action">{lang === "tr" ? "Adım adım başla" : "Start step by step"}<span aria-hidden="true">→</span></span>
-      </button>
-      <button className="mode-card" onClick={() => onSelect("scoring")}>
-        <span className="mode-card-step" aria-hidden="true">02</span>
-        <span className="mode-icon-frame" aria-hidden="true">
-          <img
-            src={foraminiferaIcon}
-            alt=""
-            className="mode-icon-svg"
-            width="48"
-            height="48"
-          />
-        </span>
-        <strong>{t("mode.scoring.title")}</strong>
-        <span className="mode-card-description">{t("mode.scoring.desc")}</span>
-        <span className="mode-card-action">{lang === "tr" ? "Karakterleri değerlendir" : "Evaluate characters"}<span aria-hidden="true">→</span></span>
-      </button>
+    <div className="mode-workbench">
+      <div className="mode-selector">
+        <button className="mode-card" onClick={() => onSelect("wizard")}>
+          <span className="mode-card-bar" aria-hidden="true">
+            <span className="mode-card-kicker">
+              {lang === "tr" ? "ARAÇ 01 · DİKOTOMİK ANAHTAR" : "INSTRUMENT 01 · DICHOTOMOUS KEY"}
+            </span>
+            <span className="mode-card-step">01</span>
+          </span>
+          <span className="mode-card-body">
+            <span className="mode-icon-frame" aria-hidden="true">
+              <img
+                src={ceratiteIcon}
+                alt=""
+                className="mode-icon-svg"
+                width="48"
+                height="48"
+              />
+            </span>
+            <strong>{t("mode.wizard.title")}</strong>
+            <span className="mode-card-description">{t("mode.wizard.desc")}</span>
+            <span className="mode-card-steps-preview" aria-hidden="true">
+              <span>{lang === "tr" ? "Duvar Bileşimi" : "Wall Composition"}</span>
+              <span>→</span>
+              <span>{lang === "tr" ? "Sarılım & Loca" : "Coiling & Chambers"}</span>
+              <span>→</span>
+              <span>{lang === "tr" ? "Kural Kartları & WoRMS" : "Rule Cards & WoRMS"}</span>
+            </span>
+          </span>
+          <span className="mode-card-action">
+            <span>{lang === "tr" ? "Adım adım başla" : "Start step by step"}</span>
+            <span aria-hidden="true">→</span>
+          </span>
+        </button>
+
+        <button className="mode-card" onClick={() => onSelect("scoring")}>
+          <span className="mode-card-bar" aria-hidden="true">
+            <span className="mode-card-kicker">
+              {lang === "tr" ? "ARAÇ 02 · KANIT AĞIRLIKLI MATRİS" : "INSTRUMENT 02 · EVIDENCE MATRIX"}
+            </span>
+            <span className="mode-card-step">02</span>
+          </span>
+          <span className="mode-card-body">
+            <span className="mode-icon-frame" aria-hidden="true">
+              <img
+                src={foraminiferaIcon}
+                alt=""
+                className="mode-icon-svg"
+                width="48"
+                height="48"
+              />
+            </span>
+            <strong>{t("mode.scoring.title")}</strong>
+            <span className="mode-card-description">{t("mode.scoring.desc")}</span>
+            <span className="mode-card-steps-preview" aria-hidden="true">
+              <span>{lang === "tr" ? "21 Karakter" : "21 Characters"}</span>
+              <span>→</span>
+              <span>{lang === "tr" ? "Zorunlu Eleme (M)" : "Mandatory Filter (M)"}</span>
+              <span>→</span>
+              <span>{lang === "tr" ? "Aday Sıralaması" : "Candidate Ranking"}</span>
+            </span>
+          </span>
+          <span className="mode-card-action">
+            <span>{lang === "tr" ? "Karakterleri değerlendir" : "Evaluate characters"}</span>
+            <span aria-hidden="true">→</span>
+          </span>
+        </button>
+      </div>
+
+      <dl className="mode-scope-ledger" aria-label={lang === "tr" ? "Tanı ontolojisi kapsamı" : "Diagnostic ontology scope"}>
+        <div>
+          <dt>{lang === "tr" ? "Aglütinat Modülü" : "Agglutinated Module"}</dt>
+          <dd>25 {lang === "tr" ? "Cins" : "Genera"}</dd>
+        </div>
+        <div>
+          <dt>{lang === "tr" ? "Porselen Modülü" : "Porcelaneous Module"}</dt>
+          <dd>25 {lang === "tr" ? "Cins" : "Genera"}</dd>
+        </div>
+        <div>
+          <dt>{lang === "tr" ? "Hiyalin Modülü" : "Hyaline Module"}</dt>
+          <dd>25 {lang === "tr" ? "Cins" : "Genera"}</dd>
+        </div>
+        <div>
+          <dt>{lang === "tr" ? "Kural & Sözlük" : "Rules & Vocabulary"}</dt>
+          <dd>708 {lang === "tr" ? "Kural · 21 CHR" : "Rules · 21 CHR"}</dd>
+        </div>
+      </dl>
     </div>
   );
 }
