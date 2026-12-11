@@ -4,13 +4,19 @@
 
 .ms-news-shell {
   width: 100%;
-  background: var(--color-surface);
+  background: var(--color-background);
 }
 
 .ms-news-hero {
   position: relative;
   overflow: hidden;
-  background: var(--color-surface-subtle);
+  background-color: var(--color-surface-alt);
+  background-image:
+    var(--geo-hero-glow),
+    linear-gradient(to right, var(--geo-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--geo-grid-line) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+  background-repeat: no-repeat, no-repeat, repeat, repeat;
   border-bottom: 1px solid var(--color-border-subtle);
 }
 
@@ -62,11 +68,12 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: var(--color-accent-text);
-  font-size: 14px;
+  color: var(--geo-bronze);
+  font-family: var(--font-mono);
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0;
-  text-transform: none;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .stone-intro h1 {
@@ -453,8 +460,8 @@
   font-family: var(--font-base);
 }
 .stone-photo-viewer::backdrop {
-  background: rgb(0 0 0 / 85%);
-  backdrop-filter: none;
+  background: rgb(7 14 21 / 86%);
+  backdrop-filter: blur(8px);
 }
 .stone-photo-viewer[open] {
   display: flex;

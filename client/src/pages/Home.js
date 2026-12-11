@@ -234,7 +234,7 @@ function QuickIcon({ name }) {
   return null;
 }
 
-const SLIDE_DURATION_MS = 3500;
+const SLIDE_DURATION_MS = 7000;
 
 export default function Home() {
   const { lang } = useLanguage();

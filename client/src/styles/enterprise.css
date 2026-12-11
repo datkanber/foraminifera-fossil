@@ -1,74 +1,575 @@
-/* Enterprise presentation shared by the existing pages. Application logic,
-   scientific media and WebGL lifecycles remain in their original components. */
-body { line-height: 1.6; }
-h1, h2, h3 { letter-spacing: -0.02em; }
-::selection { background: var(--ms-blue-tint-strong); color: var(--color-text); }
-:focus-visible { outline-color: var(--color-primary); outline-offset: 3px; }
-.ms-btn:focus-visible { outline-color: var(--color-primary); }
-.ms-btn:active { background: var(--ms-blue-pressed); }
-.ms-btn--secondary, .ms-btn--light { border-color: var(--color-border); background: var(--color-surface); color: var(--color-text); }
-.ms-btn--outline { color: var(--color-primary); border-color: var(--color-primary); }
-.ms-btn--outline:hover { background: var(--color-primary-soft); }
-.ms-link, .ms-text-link { color: var(--color-accent-text); }
-.ms-link::after { flex: 0 0 auto; }
-.ms-eyebrow { color: var(--color-text-muted); font-size: 14px; font-weight: 600; letter-spacing: 0; text-transform: none; }
-.ms-badge { border: 1px solid var(--ms-blue-tint-strong); border-radius: var(--radius-sm); padding: 2px 8px; white-space: normal; }
-.ms-badge--accent { border-color: var(--color-primary); }
-.ms-card {
-  box-shadow: var(--shadow-2);
-  transition: opacity var(--motion-enter) ease-out, border-color var(--motion-hover) ease-out, transform var(--motion-hover) ease-out, box-shadow var(--motion-hover) ease-out;
+/* Institutional Academic Presentation Layer
+ * Refines typography, surface transitions, atmospheric hero layers, and calm
+ * editorial micro-interactions across all GeoKnow routes.
+ */
+
+body {
+  line-height: 1.64;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  transition: background-color var(--duration-normal) var(--ease-easy),
+    color var(--duration-normal) var(--ease-easy);
 }
-a.ms-card:hover, .ms-card--interactive:hover { border-color: var(--color-border); transform: translateY(-2px); box-shadow: var(--shadow-8); }
-.ms-card--flat { box-shadow: none; }
-.ms-card--interactive:hover .ms-card-media img, a.ms-card:hover .ms-card-media img { transform: scale(1.02); }
-.ms-page-hero { background: var(--color-surface-subtle); }
-.ms-page-hero--light { background: var(--color-surface); }
-.ms-page-hero--brand { background: var(--color-primary); }
-.ms-page-hero--dark { background: #171717; }
-.ms-page-hero-inner { min-height: 240px; padding-block: clamp(28px, 3.6vw, 48px); }
-.ms-page-hero--compact .ms-page-hero-inner { min-height: 0; padding-block: clamp(18px, 2.2vw, 26px); }
-.ms-page-hero-title { font-weight: 600; line-height: 1.14; }
-.ms-page-hero-highlights { gap: 8px; }
-.ms-page-hero-highlight, .ms-page-hero-highlight + .ms-page-hero-highlight {
-  padding: 4px 10px;
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  letter-spacing: -0.02em;
+}
+
+h4,
+h5,
+h6 {
+  font-family: var(--font-base);
+  letter-spacing: -0.01em;
+}
+
+::selection {
+  background: var(--ms-blue-tint-strong);
+  color: var(--color-text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* ── Editorial Headline Reveal (replaces jarring typewriter cursor) ── */
+.ms-editorial-headline {
+  display: inline;
+  animation: ms-editorial-in 480ms var(--ease-decelerate-max) both;
+}
+
+@keyframes ms-editorial-in {
+  from {
+    opacity: 0;
+    filter: blur(1px);
+  }
+
+  to {
+    opacity: 1;
+    filter: none;
+  }
+}
+
+/* ── Page Entrance & Scroll Reveal Refinement ── */
+@keyframes ms-page-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.ms-reveal.is-pending {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+}
+
+/* ── Institutional Eyebrow Signature (stratigraphic hairline + uppercase tracking) ── */
+.ms-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--geo-bronze);
+  font-family: var(--font-base);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.ms-eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 18px;
+  height: 1.5px;
+  background: currentColor;
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+/* ── Buttons ── */
+.ms-btn {
+  letter-spacing: 0.005em;
+  box-shadow: 0 1px 2px rgb(14 28 40 / 12%);
+  transition: background-color var(--motion-hover) var(--ease-easy),
+    border-color var(--motion-hover) var(--ease-easy),
+    color var(--motion-hover) var(--ease-easy),
+    transform var(--duration-fast) var(--ease-decelerate-max),
+    box-shadow var(--motion-hover) var(--ease-decelerate-max);
+}
+
+.ms-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-4);
+}
+
+.ms-btn:active {
+  background: var(--ms-blue-pressed);
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.ms-btn:focus-visible {
+  outline-color: var(--color-primary);
+}
+
+.ms-btn--secondary,
+.ms-btn--light {
+  border-color: var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow-2);
+}
+
+.ms-btn--secondary:hover,
+.ms-btn--light:hover {
+  border-color: var(--ms-gray-80);
+  background: var(--color-surface-alt);
+}
+
+.ms-btn--outline {
+  color: var(--color-accent-text);
+  border-color: var(--color-primary);
+  box-shadow: none;
+}
+
+.ms-btn--outline:hover {
+  background: var(--color-primary-soft);
+}
+
+.ms-btn--ghost-light {
+  border-color: rgb(255 255 255 / 45%);
+  background: rgb(255 255 255 / 6%);
+  color: #f5f7fa;
+  box-shadow: none;
+}
+
+.ms-btn--ghost-light:hover {
+  border-color: rgb(255 255 255 / 80%);
+  background: rgb(255 255 255 / 14%);
+}
+
+/* ── Links & Badges ── */
+.ms-link,
+.ms-text-link {
+  color: var(--color-accent-text);
+}
+
+.ms-link {
+  font-size: 14.5px;
+  letter-spacing: 0.005em;
+}
+
+.ms-link::after {
+  flex: 0 0 auto;
+  width: 6px;
+  height: 6px;
+  border-top-width: 1.75px;
+  border-right-width: 1.75px;
+}
+
+.ms-badge {
+  align-self: flex-start;
+  width: fit-content;
+  border: 1px solid var(--ms-blue-tint-strong);
+  border-radius: var(--radius-sm);
+  padding: 2px 9px;
+  white-space: normal;
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
+}
+
+.ms-badge--accent {
+  border-color: var(--color-primary);
+}
+
+/* ── Architectural Cards ── */
+.ms-card {
+  border-color: var(--color-border-subtle);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-2);
+  transition: opacity var(--motion-enter) var(--ease-decelerate-mid),
+    border-color var(--motion-hover) var(--ease-easy),
+    transform var(--motion-hover) var(--ease-decelerate-max),
+    box-shadow var(--motion-hover) var(--ease-decelerate-max);
+}
+
+.ms-card--interactive::before,
+a.ms-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 2;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-primary), var(--geo-bronze));
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--duration-slow) var(--ease-decelerate-max);
+  pointer-events: none;
+}
+
+a.ms-card:hover,
+.ms-card--interactive:hover {
+  border-color: var(--color-border);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-8);
+}
+
+a.ms-card:hover::before,
+.ms-card--interactive:hover::before {
+  transform: scaleX(1);
+}
+
+.ms-card--flat {
+  box-shadow: none;
+}
+
+.ms-card--interactive:hover .ms-card-media img,
+a.ms-card:hover .ms-card-media img {
+  transform: scale(1.035);
+}
+
+.ms-card-media img {
+  transition: transform 720ms var(--ease-decelerate-max);
+}
+
+.ms-card-title {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.28;
+  color: var(--color-text);
+}
+
+/* ── Rhythmic Tonal Sections ── */
+.ms-section {
+  position: relative;
+}
+
+.ms-section--gray {
+  background: var(--geo-band-gradient);
+  border-top: 1px solid var(--color-border-subtle);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.ms-section--dark,
+.ms-on-dark {
+  --color-text: #f5f7fa;
+  --color-text-muted: #c8d5e1;
+  --color-accent-text: #90c5e4;
+}
+
+.ms-section--dark {
+  background: var(--geo-navy-gradient);
+}
+
+.ms-section--dark .ms-eyebrow,
+.ms-on-dark .ms-eyebrow {
+  color: #d6b17c;
+}
+
+.ms-section-header {
+  margin-bottom: 36px;
+}
+
+.ms-section-header h2,
+.ms-section-title {
+  font-weight: 500;
+  letter-spacing: -0.022em;
+}
+
+.ms-section-header p,
+.ms-section-lead {
+  font-size: 16.5px;
+  line-height: 1.65;
+}
+
+/* ── Subpage Atmospheric Hero (Cartographic Hairline Grid + Soft Mineral Glow) ── */
+.ms-page-hero {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-surface-alt);
+  background-image:
+    var(--geo-hero-glow),
+    linear-gradient(to right, var(--geo-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--geo-grid-line) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+  background-repeat: no-repeat, no-repeat, repeat, repeat;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.ms-page-hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--geo-bronze-border) 30%, var(--ms-blue-tint-strong) 70%, transparent);
+  pointer-events: none;
+}
+
+.ms-page-hero--light {
+  background-color: var(--color-background);
+}
+
+.ms-page-hero--brand {
+  background-color: var(--color-primary);
+  background-image:
+    radial-gradient(ellipse 70% 70% at 85% 20%, rgb(203 162 108 / 14%), transparent 68%),
+    linear-gradient(135deg, #0f2d45 0%, #173f5f 56%, #1f4f73 100%);
+  border-bottom-color: rgb(255 255 255 / 12%);
+}
+
+.ms-page-hero--dark {
+  background-color: var(--ms-navy);
+  background-image:
+    radial-gradient(ellipse 68% 68% at 86% 18%, rgb(144 197 228 / 12%), transparent 65%),
+    linear-gradient(to right, var(--geo-grid-line-dark) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--geo-grid-line-dark) 1px, transparent 1px),
+    var(--geo-navy-gradient);
+  background-size: 100% 100%, 36px 36px, 36px 36px, 100% 100%;
+  border-bottom-color: rgb(255 255 255 / 12%);
+}
+
+.ms-page-hero--brand .ms-eyebrow,
+.ms-page-hero--dark .ms-eyebrow {
+  color: #dfbe8f;
+}
+
+.ms-page-hero-inner {
+  position: relative;
+  z-index: 1;
+  min-height: 248px;
+  padding-block: clamp(32px, 4vw, 56px);
+}
+
+.ms-page-hero--compact .ms-page-hero-inner {
+  min-height: 0;
+  padding-block: clamp(20px, 2.4vw, 30px);
+}
+
+.ms-page-hero-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.13;
+  letter-spacing: -0.025em;
+}
+
+.ms-page-hero-text {
+  font-size: 16.5px;
+  line-height: 1.68;
+}
+
+.ms-page-hero-highlights {
+  gap: 8px;
+}
+
+.ms-page-hero-highlight,
+.ms-page-hero-highlight + .ms-page-hero-highlight {
+  padding: 5px 11px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
-  background: transparent;
-  font-size: 13px;
+  background: rgb(255 255 255 / 62%);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.01em;
 }
-.ms-page-hero-media-frame { border: 1px solid var(--color-border-subtle); border-radius: var(--radius-lg); box-shadow: var(--shadow-8); }
-.ms-page-hero-media--cutout .ms-page-hero-media-frame { border: 0; box-shadow: none; }
-.ms-page-hero-media-tag { font-size: 12px; }
-.ms-section-header { margin-bottom: 32px; }
-.ms-section--dark, .ms-on-dark {
-  --color-text: #ffffff;
-  --color-text-muted: #d8e2e9;
-  --color-accent-text: #9cd8f4;
+
+:root[data-theme="dark"] .ms-page-hero-highlight,
+:root[data-theme="dark"] .ms-page-hero-highlight + .ms-page-hero-highlight {
+  background: rgb(16 26 36 / 70%);
 }
-.ms-section--dark { background: #171717; }
-.ms-home-cta-section { background: var(--color-surface); }
-.ms-home-cta-box { border: 0; border-radius: var(--radius-lg); background: var(--ms-navy); color: var(--color-on-dark); }
-.ms-btn.ms-home-cta-btn-white { background: #ffffff; color: var(--ms-navy); }
-.ms-btn.ms-home-cta-btn-white:hover { background: #edf5fb; }
-.ms-btn.ms-home-cta-btn-ghost { border-color: rgb(255 255 255 / 70%); color: #ffffff; }
-.ms-panel, .vlm-left, .vlm-right { box-shadow: var(--shadow-2); }
-.ms-input, .ms-select, .ms-textarea { border-bottom-color: var(--color-border); }
-.ms-input:focus, .ms-select:focus, .ms-textarea:focus { border-color: var(--color-primary); }
-.ms-geo-stage-spotlight { --color-accent-text: #9cd8f4; }
-.stone-report-sidebar { top: calc(var(--header-height) + 24px); }
-.stone-report-section { scroll-margin-top: calc(var(--header-height) + 24px); }
-.vlm-id { color: var(--color-text); }
-.vlm-scan-beam { top: 0; height: 100%; background: linear-gradient(transparent 49%, var(--color-primary) 50%, transparent 51%); }
-@keyframes vlm-scan-sweep { 0%, 100% { transform: translateY(-44%); opacity: .7; } 50% { transform: translateY(44%); opacity: 1; } }
-:root[data-theme="dark"] .ms-btn--secondary:hover { background: var(--ms-gray-50); }
+
+.ms-page-hero--dark .ms-page-hero-highlight,
+.ms-page-hero--brand .ms-page-hero-highlight {
+  background: rgb(255 255 255 / 8%);
+  border-color: rgb(255 255 255 / 24%);
+}
+
+.ms-page-hero-media-frame {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-16);
+}
+
+.ms-page-hero-media--cutout .ms-page-hero-media-frame {
+  border: 0;
+  box-shadow: none;
+}
+
+.ms-page-hero-media-tag {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
+}
+
+/* ── Institutional CTA Band (Home & About) ── */
+.ms-home-cta-section {
+  background: var(--color-background);
+}
+
+.ms-home-cta-box {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgb(203 162 108 / 28%);
+  border-radius: var(--radius-lg);
+  background-color: var(--ms-navy);
+  background-image:
+    radial-gradient(ellipse 60% 80% at 92% 10%, rgb(203 162 108 / 15%), transparent 66%),
+    radial-gradient(ellipse 50% 60% at 8% 100%, rgb(124 192 232 / 12%), transparent 64%),
+    linear-gradient(to right, var(--geo-grid-line-dark) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--geo-grid-line-dark) 1px, transparent 1px),
+    var(--geo-navy-gradient);
+  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px, 100% 100%;
+  color: var(--color-on-dark);
+  box-shadow: var(--shadow-16);
+}
+
+.ms-home-cta-box::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 5%, #cba26c 35%, #7cc0e8 65%, transparent 95%);
+  opacity: 0.7;
+}
+
+.ms-home-cta-box .ms-home-cta-eyebrow {
+  color: #dfbe8f;
+}
+
+.ms-home-cta-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.ms-btn.ms-home-cta-btn-white {
+  background: #f8f7f3;
+  color: #0e1c28;
+  border-color: #f8f7f3;
+}
+
+.ms-btn.ms-home-cta-btn-white:hover {
+  background: #ffffff;
+  color: #0a1620;
+}
+
+.ms-btn.ms-home-cta-btn-ghost {
+  border-color: rgb(255 255 255 / 48%);
+  background: rgb(255 255 255 / 6%);
+  color: #f5f7fa;
+}
+
+.ms-btn.ms-home-cta-btn-ghost:hover {
+  border-color: #ffffff;
+  background: rgb(255 255 255 / 14%);
+}
+
+/* ── Panels, Inputs & Pivots ── */
+.ms-panel,
+.vlm-left,
+.vlm-right {
+  box-shadow: var(--shadow-2);
+}
+
+.ms-input,
+.ms-select,
+.ms-textarea {
+  border-color: var(--color-border);
+  border-bottom-color: var(--color-border);
+}
+
+.ms-input:focus,
+.ms-select:focus,
+.ms-textarea:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-soft);
+}
+
+.ms-pivot-item {
+  font-size: 14.5px;
+  font-weight: 500;
+}
+
+.ms-pivot-item::after {
+  height: 2px;
+  background: var(--color-primary);
+}
+
+.ms-geo-stage-spotlight {
+  --color-accent-text: #90c5e4;
+}
+
+.stone-report-sidebar {
+  top: calc(var(--header-height) + 24px);
+}
+
+.stone-report-section {
+  scroll-margin-top: calc(var(--header-height) + 24px);
+}
+
+.vlm-id {
+  color: var(--color-text);
+}
+
+.vlm-scan-beam {
+  top: 0;
+  height: 100%;
+  background: linear-gradient(transparent 49%, var(--color-primary) 50%, transparent 51%);
+}
+
+@keyframes vlm-scan-sweep {
+  0%,
+  100% {
+    transform: translateY(-44%);
+    opacity: 0.7;
+  }
+
+  50% {
+    transform: translateY(44%);
+    opacity: 1;
+  }
+}
+
+:root[data-theme="dark"] .ms-btn--secondary:hover {
+  background: var(--ms-gray-50);
+}
+
 :root[data-theme="dark"] .ms-home-cta-box {
-  background: #132333;
-  border: 1px solid var(--color-border-subtle);
+  border-color: rgb(203 162 108 / 26%);
 }
+
 @media (max-width: 599px) {
-  .ms-section-header { margin-bottom: 24px; }
-  .ms-page-hero-inner { min-height: 0; }
+  .ms-section-header {
+    margin-bottom: 24px;
+  }
+
+  .ms-page-hero-inner {
+    min-height: 0;
+  }
 }
+
 @media (prefers-reduced-motion: reduce) {
-  a.ms-card:hover, .ms-card--interactive:hover { transform: none; }
+  a.ms-card:hover,
+  .ms-card--interactive:hover,
+  .ms-btn:hover {
+    transform: none;
+  }
+
+  .ms-editorial-headline {
+    animation: none;
+  }
 }

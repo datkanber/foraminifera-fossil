@@ -4,13 +4,13 @@
 
 .ms-about-page {
   width: 100%;
-  background-color: var(--color-surface);
+  background-color: var(--color-background);
   color: var(--ms-gray-170);
 }
 
 .ms-about-narrative-section {
   padding-block: var(--section-space);
-  background-color: var(--color-surface);
+  background-color: var(--color-background);
 }
 
 .ms-about-columns {
@@ -42,10 +42,10 @@
 
 .ms-about-highlight-card {
   border: 1px solid var(--color-border-subtle);
-  border-top: 1px solid var(--color-border-subtle);
+  border-top: 2px solid var(--geo-bronze);
   border-radius: var(--radius-lg);
-  background: var(--ms-gray-20);
-  box-shadow: none;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-4);
 }
 
 .ms-about-highlight-card .ms-card-body {
@@ -81,10 +81,11 @@
 
 .ms-about-stat strong {
   font-family: var(--font-display);
-  font-size: 32px;
-  font-weight: 600;
-  color: var(--ms-gray-170);
-  line-height: 1.1;
+  font-size: 34px;
+  font-weight: 500;
+  color: var(--color-accent-text);
+  line-height: 1.08;
+  font-variant-numeric: tabular-nums;
 }
 
 .ms-about-stat span {
@@ -95,21 +96,24 @@
 
 .ms-about-features-section {
   padding-block: var(--section-space);
-  background: var(--ms-gray-30);
+  background: var(--geo-band-gradient);
+  border-top: 1px solid var(--color-border-subtle);
+  border-bottom: 1px solid var(--color-border-subtle);
 }
 
 .ms-about-card-badge {
   display: inline-block;
   font-family: var(--font-mono);
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--color-accent-text);
-  margin-bottom: 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--geo-bronze);
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
 }
 
 .ms-about-cta-section {
   padding-block: var(--section-space);
-  background: var(--color-surface);
+  background: var(--color-background);
 }
 
 @media (max-width: 900px) {

@@ -4,33 +4,36 @@
 
 .ms-contact-page {
   width: 100%;
-  background-color: var(--color-surface);
+  background-color: var(--color-background);
   color: var(--ms-gray-170);
 }
 
 .ms-contact-cards-section {
   padding-block: var(--section-space);
-  background-color: var(--color-surface);
+  background-color: var(--color-background);
 }
 
 .ms-contact-card {
+  position: relative;
+  overflow: hidden;
   border: 1px solid var(--color-border-subtle);
-  border-top: 1px solid var(--color-border-subtle);
   border-radius: var(--radius-lg);
   background: var(--color-surface);
   box-shadow: var(--shadow-2);
-  transition: background-color var(--motion-hover) var(--ease-easy), border-color var(--motion-hover) var(--ease-easy), box-shadow var(--duration-normal) var(--ease-easy);
+  transition: background-color var(--motion-hover) var(--ease-easy),
+    border-color var(--motion-hover) var(--ease-easy),
+    transform var(--motion-hover) var(--ease-decelerate-max),
+    box-shadow var(--duration-normal) var(--ease-decelerate-max);
 }
 
 .ms-contact-card:hover {
-  transform: none;
+  transform: translateY(-2px);
   box-shadow: var(--shadow-8);
-  border-color: var(--ms-gray-60);
-  border-top-color: var(--ms-gray-60);
+  border-color: var(--color-border);
 }
 
 .ms-contact-card .ms-card-body {
-  padding: 32px 24px;
+  padding: 32px 26px;
   display: flex;
   flex-direction: column;
 }
@@ -38,19 +41,23 @@
 .ms-contact-icon-wrap {
   display: flex;
   align-items: center;
-  justify-content: flex-start;
-  width: 32px;
-  height: 32px;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-icon-border);
   border-radius: var(--radius-md);
-  background: transparent;
+  background: var(--color-icon-surface);
   color: var(--color-accent-text);
   margin-bottom: 20px;
-  transition: background-color var(--motion-hover) var(--ease-easy), border-color var(--motion-hover) var(--ease-easy), box-shadow var(--duration-normal) var(--ease-easy);
+  transition: background-color var(--motion-hover) var(--ease-easy),
+    border-color var(--motion-hover) var(--ease-easy),
+    color var(--motion-hover) var(--ease-easy);
 }
 
 .ms-contact-card:hover .ms-contact-icon-wrap {
-  background: transparent;
-  color: var(--color-accent-text);
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #ffffff;
 }
 
 .ms-contact-icon-wrap svg {
@@ -110,14 +117,16 @@
 /* Institutional card */
 .ms-contact-inst-section {
   padding-block: var(--section-space);
-  background: var(--ms-gray-30);
+  background: var(--geo-band-gradient);
+  border-top: 1px solid var(--color-border-subtle);
 }
 
 .ms-contact-inst-card {
   border: 1px solid var(--color-border-subtle);
+  border-top: 2px solid var(--color-primary);
   border-radius: var(--radius-lg);
   background: var(--color-surface);
-  box-shadow: none;
+  box-shadow: var(--shadow-4);
 }
 
 .ms-contact-inst-body {

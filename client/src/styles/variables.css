@@ -1,175 +1,231 @@
-/* GeoKnow enterprise design tokens. Legacy ms-* aliases preserve component contracts. */
+/* GeoKnow Institutional & Academic Design Tokens
+ * Editorial scientific palette inspired by natural history museums, university
+ * presses, and Earth-science archives (ETH Zurich, Smithsonian NMNH, BGS).
+ * Legacy ms-* aliases preserve existing component contracts.
+ */
 :root {
   color-scheme: light;
-  --color-background: #ffffff;
-  --color-surface: #ffffff;
-  --color-surface-subtle: #f5f5f5;
-  --color-surface-alt: #fafafa;
-  --color-text: #1a1a1a;
-  --color-text-muted: #616161;
-  --color-border: #d1d1d1;
-  --color-border-subtle: #e5e5e5;
-  --color-primary: #0067b8;
-  --color-primary-hover: #005a9e;
-  --color-primary-soft: #edf5fb;
-  --color-accent-text: #0067b8;
-  --color-announcement: #005a9e;
-  --color-sap-bg: var(--color-surface-subtle);
-  --color-light-text: #1a1a1a;
-  --color-light-muted: #616161;
-  --color-icon-surface: #edf5fb;
-  --color-icon-border: #d4e5f3;
-  --color-on-dark: #ffffff;
-  --color-on-dark-muted: #d8e2e9;
 
+  /* Archival limestone & specimen-plate surfaces */
+  --color-background: #f8f7f3;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f3f1ea;
+  --color-surface-subtle: #ece9df;
+
+  /* Scholarly ink hierarchy (WCAG AAA on light & parchment surfaces) */
+  --color-text: #12202d;
+  --color-text-muted: #4a5968;
+  --color-border: #cfc9bc;
+  --color-border-subtle: #e2ded4;
+
+  /* Primary institutional accent: Deep Academic Maritime / Oxford Blue */
+  --color-primary: #173f5f;
+  --color-primary-hover: #0f2d45;
+  --color-primary-soft: #e9f0f5;
+  --color-accent-text: #154060;
+  --color-announcement: #0e1c28;
+
+  /* Secondary Earth-science accent: Stratigraphic Bronze / Ochre */
+  --geo-bronze: #8c5e34;
+  --geo-bronze-hover: #704926;
+  --geo-bronze-soft: #f5eee4;
+  --geo-bronze-border: #dfcfb9;
+  --geo-grid-line: rgb(23 63 95 / 3.8%);
+  --geo-grid-line-dark: rgb(255 255 255 / 4.5%);
+  --geo-hero-glow: radial-gradient(ellipse 68% 62% at 88% 14%, rgb(23 63 95 / 7%), transparent 70%),
+    radial-gradient(ellipse 46% 52% at 10% 92%, rgb(140 94 52 / 6.5%), transparent 68%);
+  --geo-band-gradient: linear-gradient(180deg, #f1efe8 0%, #eae6dc 100%);
+  --geo-navy-gradient: linear-gradient(135deg, #0c1925 0%, #14293b 58%, #19364c 100%);
+
+  --color-sap-bg: var(--color-surface-alt);
+  --color-light-text: #12202d;
+  --color-light-muted: #4a5968;
+  --color-icon-surface: #eaf0f5;
+  --color-icon-border: #c8d8e4;
+  --color-on-dark: #f5f7fa;
+  --color-on-dark-muted: #c8d5e1;
+
+  /* Legacy ms-* token bindings */
   --ms-blue: var(--color-primary);
   --ms-blue-hover: var(--color-primary-hover);
-  --ms-blue-pressed: #004578;
+  --ms-blue-pressed: #0a1f31;
   --ms-blue-tint: var(--color-primary-soft);
-  --ms-blue-tint-strong: #cfe4f4;
-  --ms-blue-bright: #9cd8f4;
-  --ms-navy: #172b3a;
-  --ms-navy-2: #213b4d;
-  --ms-red: #c50f1f;
-  --ms-green: #107c10;
-  --ms-azure: #0078d4;
-  --ms-yellow: #8a5300;
-  --ms-gray-10: #fafafa;
+  --ms-blue-tint-strong: #c4d5e2;
+  --ms-blue-bright: #90c5e4;
+  --ms-navy: #0e1c28;
+  --ms-navy-2: #162a3b;
+  --ms-red: #9e2534;
+  --ms-green: #1a6343;
+  --ms-azure: #1f5a85;
+  --ms-yellow: #855210;
+
+  --ms-gray-10: #faf9f6;
   --ms-gray-20: var(--color-surface-alt);
   --ms-gray-30: var(--color-surface-subtle);
-  --ms-gray-40: #ebebeb;
-  --ms-gray-50: #e0e0e0;
-  --ms-gray-60: #d1d1d1;
-  --ms-gray-80: #bdbdbd;
-  --ms-gray-110: #767676;
+  --ms-gray-40: #e5e1d7;
+  --ms-gray-50: #dad5c9;
+  --ms-gray-60: #c8c2b4;
+  --ms-gray-80: #9da4aa;
+  --ms-gray-110: #667482;
   --ms-gray-130: var(--color-text-muted);
-  --ms-gray-150: #424242;
+  --ms-gray-150: #303f4e;
   --ms-gray-170: var(--color-text);
-  --ms-gray-190: #1a1a1a;
-  --ms-success: #107c10;
-  --ms-success-bg: #dff6dd;
-  --ms-success-border: #9fd89f;
-  --ms-warning: #8a5300;
-  --ms-warning-bg: #fff4ce;
-  --ms-warning-border: #f9e2ae;
-  --ms-warning-hover: #fbe9b6;
-  --ms-danger: #c50f1f;
-  --ms-danger-bg: #fde7e9;
-  --ms-danger-border: #eeacb2;
-  --ms-info-bg: #ebf3fc;
+  --ms-gray-190: #0c1722;
 
-  --font-base: "Segoe UI", Arial, sans-serif;
-  --font-display: var(--font-base);
-  --font-mono: "Cascadia Code", Consolas, monospace;
-  --type-display: clamp(34px, 4vw, 60px);
+  /* Desaturated scholarly status semantics */
+  --ms-success: #1a6343;
+  --ms-success-bg: #e5f3ec;
+  --ms-success-border: #a6d4be;
+  --ms-warning: #855210;
+  --ms-warning-bg: #fbf2df;
+  --ms-warning-border: #e5cc99;
+  --ms-warning-hover: #f5e6c5;
+  --ms-danger: #9e2534;
+  --ms-danger-bg: #fae8ea;
+  --ms-danger-border: #e4b2b8;
+  --ms-info-bg: #edf3f8;
+
+  /* Editorial dual-font typography + monospace scientific notation */
+  --font-base: "IBM Plex Sans", "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+
+  --type-display: clamp(36px, 4.1vw, 58px);
   --type-h1: clamp(32px, 3.6vw, 48px);
-  --type-h2: clamp(28px, 3vw, 40px);
-  --type-h3: 24px;
-  --type-h4: 20px;
-  --type-subtitle: 18px;
-  --type-body: 16px;
+  --type-h2: clamp(27px, 2.9vw, 38px);
+  --type-h3: 23px;
+  --type-h4: 19px;
+  --type-subtitle: 17.5px;
+  --type-body: 15.5px;
   --type-small: 14px;
   --type-caption: 13px;
   --type-tiny: 12px;
+
+  /* Spatial architecture */
   --wide-max-width: 1440px;
-  --page-max-width: 1320px;
-  --content-max-width: 1320px;
-  --reading-width: 680px;
+  --page-max-width: 1300px;
+  --content-max-width: 1300px;
+  --reading-width: 68ch;
   --content-gutter: clamp(20px, 4vw, 64px);
-  --section-space: clamp(48px, 6vw, 88px);
+  --section-space: clamp(52px, 6.2vw, 92px);
   --header-height: 112px;
-  --control-height: 48px;
+  --control-height: 46px;
   --spacing-small: 8px;
   --spacing-medium: 24px;
   --spacing-large: 48px;
-  --radius-sm: 4px;
+
+  /* Architectural precision radii */
+  --radius-sm: 3px;
   --radius-md: 4px;
-  --radius-lg: 8px;
+  --radius-lg: 6px;
   --radius-xl: 8px;
-  --shadow-2: 0 1px 3px rgb(0 0 0 / 6%), 0 2px 6px rgb(0 0 0 / 4%);
-  --shadow-4: 0 2px 8px rgb(0 0 0 / 8%);
-  --shadow-8: 0 8px 24px rgb(0 0 0 / 10%);
-  --shadow-16: 0 16px 40px rgb(0 0 0 / 20%);
-  --shadow-28: 0 24px 56px rgb(0 0 0 / 24%);
-  --shadow-64: 0 32px 80px rgb(0 0 0 / 32%);
-  --shadow-card: var(--shadow-4);
-  --motion-page: 200ms;
-  --motion-enter: 400ms;
-  --motion-hover: 250ms;
-  --duration-ultra-fast: 50ms;
-  --duration-faster: 150ms;
-  --duration-fast: 200ms;
-  --duration-normal: 250ms;
-  --duration-gentle: 300ms;
-  --duration-slow: 300ms;
-  --duration-slower: 400ms;
-  --duration-ultra-slow: 500ms;
+
+  /* Layered ambient academic shadows (tinted with slate ink, not flat black) */
+  --shadow-2: 0 1px 2px rgb(14 28 40 / 5%), 0 2px 6px rgb(14 28 40 / 4%);
+  --shadow-4: 0 2px 6px rgb(14 28 40 / 6%), 0 6px 16px rgb(14 28 40 / 5%);
+  --shadow-8: 0 6px 18px rgb(14 28 40 / 8%), 0 14px 32px rgb(14 28 40 / 6%);
+  --shadow-16: 0 12px 32px rgb(14 28 40 / 14%), 0 4px 12px rgb(14 28 40 / 8%);
+  --shadow-28: 0 20px 52px rgb(14 28 40 / 18%), 0 8px 20px rgb(14 28 40 / 10%);
+  --shadow-64: 0 28px 72px rgb(14 28 40 / 26%), 0 10px 26px rgb(14 28 40 / 14%);
+  --shadow-card: var(--shadow-2);
+
+  /* Deliberate, dignified editorial motion */
+  --motion-page: 300ms;
+  --motion-enter: 520ms;
+  --motion-hover: 260ms;
+  --duration-ultra-fast: 70ms;
+  --duration-faster: 160ms;
+  --duration-fast: 220ms;
+  --duration-normal: 280ms;
+  --duration-gentle: 360ms;
+  --duration-slow: 420ms;
+  --duration-slower: 520ms;
+  --duration-ultra-slow: 640ms;
   --ease-decelerate-max: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-decelerate-mid: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-accelerate-mid: cubic-bezier(0.4, 0, 1, 1);
   --ease-accelerate-max: cubic-bezier(0.7, 0, 1, 0.5);
-  --ease-easy: ease-out;
+  --ease-easy: cubic-bezier(0.25, 0.1, 0.25, 1);
   --ease-standard: cubic-bezier(0.2, 0, 0.2, 1);
-  --focus-ring: 0 0 0 2px var(--color-background), 0 0 0 4px #0067b8;
+  --focus-ring: 0 0 0 2px var(--color-background), 0 0 0 4px var(--color-primary);
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --color-background: #0d141c;
-  --color-surface: #121c27;
-  --color-surface-subtle: #162331;
-  --color-surface-alt: #1b2a3a;
-  --color-text: #eaf0f7;
-  --color-text-muted: #a6b7c8;
-  --color-border: #2c3e52;
-  --color-border-subtle: #223244;
-  --color-primary: #0f6cbd;
-  --color-primary-hover: #1b7ad0;
-  --color-primary-soft: rgb(59 150 232 / 16%);
-  --color-accent-text: #74bfff;
-  --color-announcement: #0b4c8a;
-  --color-light-text: #eaf0f7;
-  --color-light-muted: #a6b7c8;
-  --color-icon-surface: rgb(59 150 232 / 16%);
-  --color-icon-border: rgb(116 191 255 / 28%);
 
-  --ms-blue-pressed: #0a5496;
-  --ms-blue-tint-strong: rgb(116 191 255 / 32%);
-  --ms-blue-bright: #9cd8f4;
-  --ms-navy: #0a141f;
-  --ms-navy-2: #142435;
-  --ms-azure: #3b96e8;
+  /* Deep pelagic / observatory slate canvas */
+  --color-background: #0a1118;
+  --color-surface: #101a24;
+  --color-surface-alt: #14212e;
+  --color-surface-subtle: #121e2a;
 
-  --ms-gray-10: #14202c;
-  --ms-gray-20: #172534;
-  --ms-gray-30: #162331;
-  --ms-gray-40: #223244;
-  --ms-gray-50: #2a3c50;
-  --ms-gray-60: #364a61;
-  --ms-gray-80: #556c84;
-  --ms-gray-110: #8fa3b8;
-  --ms-gray-130: #a6b7c8;
-  --ms-gray-150: #c8d4e0;
-  --ms-gray-170: #eaf0f7;
-  --ms-gray-190: #f7faff;
+  /* Alabaster text hierarchy */
+  --color-text: #edf1f5;
+  --color-text-muted: #98a9ba;
+  --color-border: #2a3c4f;
+  --color-border-subtle: #1d2d3d;
 
-  --ms-success: #6fd474;
-  --ms-success-bg: rgb(35 134 54 / 22%);
-  --ms-success-border: rgb(111 212 116 / 38%);
-  --ms-warning: #f3bd59;
-  --ms-warning-bg: rgb(180 115 16 / 24%);
-  --ms-warning-border: rgb(243 189 89 / 40%);
-  --ms-warning-hover: rgb(180 115 16 / 36%);
-  --ms-danger: #ff8a93;
-  --ms-danger-bg: rgb(209 52 56 / 24%);
-  --ms-danger-border: rgb(255 138 147 / 40%);
-  --ms-info-bg: rgb(59 150 232 / 16%);
+  /* Oceanic steel primary + warm pale ochre secondary */
+  --color-primary: #276791;
+  --color-primary-hover: #337ba9;
+  --color-primary-soft: rgb(69 148 199 / 15%);
+  --color-accent-text: #7cc0e8;
+  --color-announcement: #070e15;
 
-  --shadow-2: 0 1px 3px rgb(0 0 0 / 35%), 0 2px 6px rgb(0 0 0 / 28%);
-  --shadow-4: 0 4px 12px rgb(0 0 0 / 42%);
-  --shadow-8: 0 10px 26px rgb(0 0 0 / 50%);
-  --shadow-16: 0 18px 42px rgb(0 0 0 / 60%);
-  --shadow-28: 0 24px 56px rgb(0 0 0 / 68%);
-  --shadow-64: 0 32px 80px rgb(0 0 0 / 78%);
-  --focus-ring: 0 0 0 2px var(--color-background), 0 0 0 4px #74bfff;
+  --geo-bronze: #cba26c;
+  --geo-bronze-hover: #dcb887;
+  --geo-bronze-soft: rgb(203 162 108 / 14%);
+  --geo-bronze-border: rgb(203 162 108 / 32%);
+  --geo-grid-line: rgb(124 192 232 / 4.2%);
+  --geo-grid-line-dark: rgb(255 255 255 / 4%);
+  --geo-hero-glow: radial-gradient(ellipse 68% 62% at 88% 14%, rgb(51 123 169 / 14%), transparent 70%),
+    radial-gradient(ellipse 46% 52% at 10% 92%, rgb(203 162 108 / 8%), transparent 68%);
+  --geo-band-gradient: linear-gradient(180deg, #0f1924 0%, #13202d 100%);
+  --geo-navy-gradient: linear-gradient(135deg, #071018 0%, #0f2030 58%, #152b40 100%);
+
+  --color-sap-bg: var(--color-surface-alt);
+  --color-light-text: #edf1f5;
+  --color-light-muted: #98a9ba;
+  --color-icon-surface: rgb(69 148 199 / 14%);
+  --color-icon-border: rgb(124 192 232 / 26%);
+
+  --ms-blue-pressed: #1d5174;
+  --ms-blue-tint-strong: rgb(124 192 232 / 28%);
+  --ms-blue-bright: #9ad1f0;
+  --ms-navy: #070f17;
+  --ms-navy-2: #111f2e;
+  --ms-azure: #3f8ec0;
+
+  --ms-gray-10: #111c27;
+  --ms-gray-20: #14212e;
+  --ms-gray-30: #121e2a;
+  --ms-gray-40: #1d2d3d;
+  --ms-gray-50: #26384a;
+  --ms-gray-60: #33485d;
+  --ms-gray-80: #546b82;
+  --ms-gray-110: #8799ac;
+  --ms-gray-130: #98a9ba;
+  --ms-gray-150: #c4d0dc;
+  --ms-gray-170: #edf1f5;
+  --ms-gray-190: #f6f9fc;
+
+  --ms-success: #68c995;
+  --ms-success-bg: rgb(26 99 67 / 24%);
+  --ms-success-border: rgb(104 201 149 / 34%);
+  --ms-warning: #e6b86a;
+  --ms-warning-bg: rgb(166 112 24 / 24%);
+  --ms-warning-border: rgb(230 184 106 / 36%);
+  --ms-warning-hover: rgb(166 112 24 / 36%);
+  --ms-danger: #f08a94;
+  --ms-danger-bg: rgb(158 37 52 / 26%);
+  --ms-danger-border: rgb(240 138 148 / 38%);
+  --ms-info-bg: rgb(69 148 199 / 14%);
+
+  --shadow-2: 0 1px 3px rgb(0 0 0 / 38%), 0 2px 6px rgb(0 0 0 / 28%);
+  --shadow-4: 0 4px 14px rgb(0 0 0 / 44%);
+  --shadow-8: 0 10px 28px rgb(0 0 0 / 54%);
+  --shadow-16: 0 18px 44px rgb(0 0 0 / 64%);
+  --shadow-28: 0 24px 58px rgb(0 0 0 / 72%);
+  --shadow-64: 0 32px 80px rgb(0 0 0 / 82%);
+  --focus-ring: 0 0 0 2px var(--color-background), 0 0 0 4px #7cc0e8;
 }

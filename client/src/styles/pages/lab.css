@@ -4,17 +4,17 @@
 
 .lab-wrapper {
   color-scheme: dark;
-  --lab-bg: #0c0f1b;
-  --lab-panel: #0c0f1b;
-  --lab-border: rgb(255 255 255 / 16%);
-  --lab-border-strong: rgb(255 255 255 / 35%);
-  --lab-text: #eef6fc;
-  --lab-muted: rgba(206, 226, 242, 0.72);
-  --lab-accent: #9cd8f4;
-  --lab-accent-deep: #0067b8;
-  --lab-plankton: #e58bb8;
+  --lab-bg: #0b141e;
+  --lab-panel: #0e1925;
+  --lab-border: rgb(203 222 238 / 16%);
+  --lab-border-strong: rgb(203 222 238 / 34%);
+  --lab-text: #edf2f7;
+  --lab-muted: rgb(186 206 224 / 76%);
+  --lab-accent: #8cc9ec;
+  --lab-accent-deep: #173f5f;
+  --lab-plankton: #d98cb4;
   --lab-art: #c79bdc;
-  --lab-danger: #ff8a80;
+  --lab-danger: #f08a94;
 
   position: relative;
   width: 100%;
@@ -22,7 +22,7 @@
   height: calc(100dvh - var(--header-height));
   min-height: 480px;
   overflow: hidden;
-  background: #040711;
+  background: #060d15;
   font-family: var(--font-base), system-ui, sans-serif;
   color: var(--lab-text);
 }
@@ -373,7 +373,7 @@
 .lab-hud-hint.is-hover {
   color: #fff;
   border-color: var(--lab-border-strong);
-  background: rgba(0, 103, 184, 0.85);
+  background: rgb(23 63 95 / 88%);
 }
 
 .lab-help-btn {
@@ -499,7 +499,7 @@
 }
 
 .lab-notebook-list button.is-done .lab-num {
-  background: #0078d4;
+  background: #1f5a85;
   border-color: var(--lab-accent);
 }
 
