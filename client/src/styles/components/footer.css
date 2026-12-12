@@ -46,7 +46,7 @@
   width: auto;
   height: 58px;
   object-fit: contain;
-  filter: invert(0.95) hue-rotate(180deg) brightness(1.25) contrast(1.06);
+  filter: brightness(0) invert(1);
 }
 
 .site-footer-title {

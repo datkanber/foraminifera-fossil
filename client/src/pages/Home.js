@@ -214,7 +214,7 @@ export default function Home() {
     const updateScrollChoreography = () => {
       rafId = 0;
 
-      // 1. Hero sticky runway progress (0 -> 1 drives 3D ASCII dispersion + text/chip fade)
+      // 1. Hero scroll progress (0 -> 1 drives micro-fossil dispersion as rounded hero glides up)
       const runway = heroRunwayRef.current;
       const stage = heroStageRef.current;
       if (runway && stage) {
@@ -223,7 +223,7 @@ export default function Home() {
           stage.style.setProperty("--hero-p", "0");
         } else {
           const rect = runway.getBoundingClientRect();
-          const travel = Math.max(1, rect.height - window.innerHeight);
+          const travel = Math.max(260, rect.height * 0.82);
           const rawP = Math.max(0, Math.min(1, -rect.top / travel));
           heroProgressRef.current = rawP;
           stage.style.setProperty("--hero-p", rawP.toFixed(4));

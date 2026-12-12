@@ -1,4 +1,4 @@
-/* Minimal Floating Dark Glass Navbar + Soft Mega Menu */
+/* Floating Charcoal Glass Navbar + Crisp White Semibold Links + Borderless Mega Menu */
 
 .navbar-sentinel {
   position: absolute;
@@ -23,23 +23,27 @@
   position: relative;
   max-width: var(--page-max-width);
   margin: 0 auto;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 10px;
-  background: rgba(15, 15, 17, 0.78);
-  backdrop-filter: blur(20px) saturate(135%);
-  -webkit-backdrop-filter: blur(20px) saturate(135%);
-  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.36);
+  background: rgba(24, 24, 27, 0.84);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  box-shadow:
+    0 12px 36px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
   color: #FFFFFF;
   color-scheme: dark;
   pointer-events: auto;
-  transition: background-color 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+  transition: background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
 }
 
 .dk-nav.is-scrolled,
 .dk-nav.has-mega {
-  background: rgba(15, 15, 17, 0.9);
-  border-color: rgba(255, 255, 255, 0.12);
-  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.48);
+  background: rgba(22, 22, 25, 0.94);
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 20px 52px rgba(0, 0, 0, 0.58),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
 .navbar-skip {
@@ -52,7 +56,7 @@
   background: var(--primary);
   color: #FFFFFF;
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 600;
   opacity: 0;
   pointer-events: none;
   clip-path: inset(50%);
@@ -70,7 +74,7 @@
   justify-content: space-between;
   gap: 20px;
   min-height: 62px;
-  padding: 6px 12px 6px 16px;
+  padding: 7px 12px 7px 18px;
 }
 
 /* ── Brand (Logo Only — clear, readable size) ── */
@@ -83,7 +87,7 @@
 }
 
 .dk-nav-brand:hover {
-  opacity: 0.88;
+  opacity: 0.9;
 }
 
 .dk-nav-logo {
@@ -91,10 +95,10 @@
   width: auto;
   height: 46px;
   object-fit: contain;
-  filter: invert(0.95) hue-rotate(180deg) brightness(1.25) contrast(1.06);
+  filter: brightness(0) invert(1);
 }
 
-/* ── Right-Aligned Links + Actions ── */
+/* ── Right-Aligned Crisp White Links + Actions ── */
 .dk-nav-right {
   display: flex;
   align-items: center;
@@ -105,122 +109,127 @@
 .dk-nav-links {
   display: flex;
   align-items: center;
-  gap: 2px;
+  gap: 6px;
 }
 
 .dk-nav-item {
   display: inline-flex;
   align-items: center;
-  min-height: 34px;
+  min-height: 36px;
   padding: 0 11px;
   border: 0;
   border-radius: 6px;
   background: transparent;
-  color: rgba(255, 255, 255, 0.78);
+  color: #FFFFFF;
   font-family: var(--font-base);
-  font-size: 13.5px;
-  font-weight: 400;
-  letter-spacing: -0.005em;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
-  transition: color 150ms ease, background-color 150ms ease;
+  transition: color 150ms ease;
 }
 
-.dk-nav-item:hover {
-  color: #FFFFFF;
+.dk-nav-item:hover,
+.dk-nav-item.is-open {
+  color: #9CA8FF;
+  background: transparent;
 }
 
-.dk-nav-item.is-open,
 .dk-nav-item[aria-current="page"] {
-  color: #FFFFFF;
-  background: rgba(255, 255, 255, 0.07);
+  color: #B6BFFF;
+  font-weight: 600;
 }
 
 /* ── Actions ── */
 .dk-nav-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   flex-shrink: 0;
 }
 
-/* Bare minimal search icon (no box border, matching Docker) */
+/* Crisp pure white bare magnifying glass */
 .dk-nav-ghost-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   padding: 0;
   border: 0;
   border-radius: 6px;
   background: transparent;
-  color: rgba(255, 255, 255, 0.74);
+  color: #FFFFFF;
   cursor: pointer;
   transition: color 150ms ease, background-color 150ms ease;
 }
 
 .dk-nav-ghost-icon:hover {
-  color: #FFFFFF;
+  color: #B6BFFF;
   background: rgba(255, 255, 255, 0.06);
 }
 
 .dk-nav-ghost-icon svg {
-  width: 16px;
-  height: 16px;
+  width: 17px;
+  height: 17px;
+  stroke-width: 1.9;
 }
 
+/* Crisp outlined Sign-In style utility button */
 .dk-nav-outline-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  min-height: 34px;
-  padding: 0 12px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: var(--radius-btn);
-  background: transparent;
-  color: rgba(255, 255, 255, 0.88);
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.03);
+  color: #FFFFFF;
   font-family: var(--font-base);
-  font-size: 13px;
-  font-weight: 500;
+  font-size: 13.5px;
+  font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
   transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
 }
 
 .dk-nav-outline-btn:hover {
-  border-color: rgba(255, 255, 255, 0.34);
-  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.56);
+  background: rgba(255, 255, 255, 0.1);
   color: #FFFFFF;
 }
 
 .dk-nav-outline-btn svg {
-  width: 15px;
-  height: 15px;
+  width: 16px;
+  height: 16px;
   flex-shrink: 0;
 }
 
 .dk-nav-lang-btn {
-  min-width: 40px;
-  padding: 0 11px;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  letter-spacing: 0.05em;
+  min-width: 46px;
+  padding: 0 12px;
+  font-family: var(--font-base);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
 }
 
 .dk-nav-primary-btn {
-  min-height: 34px;
-  padding: 0 15px;
-  border-radius: var(--radius-btn);
-  font-size: 13px;
-  font-weight: 500;
+  min-height: 38px;
+  padding: 0 18px;
+  border-radius: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #FFFFFF;
 }
 
 .dk-nav-menu-btn {
   display: none;
-  width: 34px;
+  width: 38px;
   padding: 0;
 }
 
@@ -229,11 +238,11 @@
   outline-offset: 2px;
 }
 
-/* ── Mega Menu Dropdown ── */
+/* ── Borderless Mega Menu Dropdown (Docker Products style) ── */
 .dk-mega-panel {
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 18px 18px 14px;
-  animation: dk-mega-in 180ms var(--ease-decelerate-max) both;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 24px 28px 20px;
+  animation: dk-mega-in 170ms var(--ease-decelerate-max) both;
 }
 
 @keyframes dk-mega-in {
@@ -248,63 +257,79 @@
   }
 }
 
+.dk-mega-kicker {
+  margin-bottom: 18px;
+  font-family: var(--font-base);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+}
+
 .dk-mega-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
+  gap: 18px 40px;
 }
 
 .dk-mega-item {
   display: flex;
   flex-direction: column;
   gap: 5px;
-  padding: 14px 16px;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.02);
+  padding: 6px 8px;
+  margin: -6px -8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
   color: #FFFFFF;
   text-decoration: none;
-  transition: background-color 150ms ease, border-color 150ms ease;
+  transition: background-color 150ms ease;
 }
 
 .dk-mega-item:hover,
 .dk-mega-item.is-active {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
 }
 
 .dk-mega-head {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
 }
 
 .dk-mega-title {
-  font-size: 14px;
-  font-weight: 500;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   color: #FFFFFF;
 }
 
-/* Transparent hollow coral NEW text — matching Docker minimalism */
+.dk-mega-item:hover .dk-mega-title {
+  color: #B6BFFF;
+}
+
+/* Compact #5065F6 blue NEW pill inside Mega Menu (matching Docker's dropdown NEW pills) */
 .dk-mega-new {
   display: inline-flex;
   align-items: center;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--accent-coral);
-  font-family: var(--font-mono);
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--primary);
+  color: #FFFFFF;
+  font-family: var(--font-base);
   font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
   text-transform: uppercase;
 }
 
 .dk-mega-desc {
   margin: 0;
-  font-size: 12.5px;
+  font-size: 13.5px;
   line-height: 1.5;
-  color: rgba(255, 255, 255, 0.54);
+  color: rgba(255, 255, 255, 0.56);
 }
 
 .dk-mega-footer {
@@ -313,26 +338,31 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-top: 14px;
-  padding-top: 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .dk-mega-meta {
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.08em;
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(255, 255, 255, 0.48);
 }
 
 .dk-mega-footer .dk-mono-link {
-  color: var(--accent-lavender);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.dk-mega-footer .dk-mono-link:hover {
+  color: #B6BFFF;
 }
 
 /* ── Mobile Drawer ── */
 .dk-mobile-drawer {
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 12px 14px 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 14px 16px 16px;
   max-height: calc(100dvh - 104px);
   overflow-y: auto;
   animation: dk-mega-in 180ms var(--ease-decelerate-max) both;
@@ -351,33 +381,35 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 10px 10px;
+  padding: 11px 10px;
   border-radius: 8px;
-  color: rgba(255, 255, 255, 0.84);
-  font-size: 14.5px;
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 500;
   text-decoration: none;
   transition: background-color 150ms ease, color 150ms ease;
 }
 
 .dk-mobile-link:hover,
 .dk-mobile-link[aria-current="page"] {
-  background: rgba(255, 255, 255, 0.07);
-  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.08);
+  color: #B6BFFF;
 }
 
 .dk-mobile-tools {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
-  margin-top: 12px;
-  padding-top: 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .dk-mobile-tools .dk-nav-outline-btn {
   padding: 0 10px;
   font-family: var(--font-mono);
   font-size: 11px;
+  font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -410,8 +442,9 @@
   }
 
   .dk-nav-primary-btn {
-    padding: 0 11px;
-    font-size: 12.5px;
+    min-height: 36px;
+    padding: 0 12px;
+    font-size: 13px;
   }
 
   .dk-mega-grid {

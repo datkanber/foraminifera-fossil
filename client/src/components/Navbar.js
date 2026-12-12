@@ -229,6 +229,7 @@ export default function Navbar() {
           ref={headerRef}
           className={`dk-nav${isScrolled ? " is-scrolled" : ""}${openMega ? " has-mega" : ""}`}
           onKeyDown={handleEscape}
+          onMouseLeave={() => setOpenMega(null)}
         >
           <a className="navbar-skip" href="#main-content">
             {lang === "tr" ? "Ana içeriğe atla" : "Skip to main content"}
@@ -257,6 +258,7 @@ export default function Navbar() {
                       className={`dk-nav-item dk-nav-mega-trigger${isOpen ? " is-open" : ""}`}
                       aria-expanded={isOpen}
                       aria-controls={`dk-mega-${key}`}
+                      onMouseEnter={() => setOpenMega(key)}
                       onClick={() => setOpenMega(prev => (prev === key ? null : key))}
                     >
                       <span>{menu.label[lang]}</span>
@@ -336,9 +338,10 @@ export default function Navbar() {
             </div>
           </div>
 
-          {/* Mega Menu Panel */}
+          {/* Clean Borderless Mega Menu Panel (Docker Products dropdown language) */}
           {activeMegaConfig && (
             <div id={`dk-mega-${openMega}`} className="dk-mega-panel" role="region" aria-label={activeMegaConfig.label[lang]}>
+              <div className="dk-mega-kicker">{activeMegaConfig.label[lang]}</div>
               <div className="dk-mega-grid">
                 {activeMegaConfig.items.map(item => (
                   <Link
@@ -363,7 +366,6 @@ export default function Navbar() {
                 </span>
                 <Link to="/arama" className="dk-mono-link" onClick={closeAll}>
                   <span>{lang === "tr" ? "Tüm arşivde ara" : "Search full archive"}</span>
-                  <span className="dk-arrow" aria-hidden="true">→</span>
                 </Link>
               </div>
             </div>

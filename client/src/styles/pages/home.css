@@ -2,7 +2,7 @@
 
 .dk-home {
   width: 100%;
-  background: var(--bg-ink);
+  background: var(--bg-cream);
   color: var(--color-text);
   overflow-x: clip;
 }
@@ -33,27 +33,26 @@
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   LAYER 1 · PINNED HERO RUNWAY (#0B0B0C Obsidian + 3D ASCII Ribbon + Scroll Dispersion)
+   LAYER 1 · ROUNDED-BOTTOM OBSIDIAN HERO (#0B0B0C on #FDFCF9 Cream · Immediate Layer 2 Peek)
    ═══════════════════════════════════════════════════════════════════════════ */
 .dk-hero-runway {
   position: relative;
-  z-index: 1;
-  height: 185vh;
-  background: var(--bg-ink);
+  z-index: 2;
+  height: auto;
+  background: var(--bg-cream);
   color: #FFFFFF;
   color-scheme: dark;
 }
 
 .dk-hero-stage {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  min-height: 660px;
+  position: relative;
+  min-height: clamp(540px, 68vh, 645px);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding-top: calc(var(--header-height) + 32px);
-  padding-bottom: clamp(44px, 5.5vh, 68px);
+  padding-top: calc(var(--header-height) + 46px);
+  padding-bottom: 40px;
+  border-radius: 0 0 48px 48px;
   background: var(--bg-ink);
   overflow: hidden;
 }
@@ -149,16 +148,16 @@
   transform: rotate(-35deg);
 }
 
-.dk-node-1 { top: 20%; left: 32%; --nx: -120px; --ny: -70px; animation: dk-node-bob 8.5s ease-in-out infinite; }
-.dk-node-2 { top: 22%; left: 53%; --nx: 130px; --ny: -65px; animation: dk-node-bob 9.2s ease-in-out -2.4s infinite; }
-.dk-node-3 { top: 41%; left: 31%; --nx: -150px; --ny: -20px; animation: dk-node-bob 7.8s ease-in-out -4.1s infinite; }
-.dk-node-4 { top: 40%; left: 54%; --nx: 145px; --ny: 10px; animation: dk-node-bob 8.8s ease-in-out -1.5s infinite; }
-.dk-node-5 { top: 75%; left: 45%; --nx: -90px; --ny: 85px; animation: dk-node-bob 9.6s ease-in-out -3.2s infinite; }
-.dk-node-6 { top: 55%; left: 56%; --nx: 120px; --ny: 90px; animation: dk-node-bob 8.2s ease-in-out -5.0s infinite; }
+.dk-node-1 { top: 18%; left: 35%; --nx: -110px; --ny: -60px; animation: dk-node-bob 8.5s ease-in-out infinite; }
+.dk-node-2 { top: 20%; left: 55%; --nx: 120px; --ny: -55px; animation: dk-node-bob 9.2s ease-in-out -2.4s infinite; }
+.dk-node-3 { top: 27%; left: 45%; --nx: -135px; --ny: -18px; animation: dk-node-bob 7.8s ease-in-out -4.1s infinite; }
+.dk-node-4 { top: 38%; left: 59%; --nx: 130px; --ny: 10px; animation: dk-node-bob 8.8s ease-in-out -1.5s infinite; }
+.dk-node-5 { top: 71%; left: 51%; --nx: -80px; --ny: 70px; animation: dk-node-bob 9.6s ease-in-out -3.2s infinite; }
+.dk-node-6 { top: 53%; left: 58%; --nx: 110px; --ny: 75px; animation: dk-node-bob 8.2s ease-in-out -5.0s infinite; }
 
 @keyframes dk-node-bob {
   0%, 100% { margin-top: 0; }
-  50% { margin-top: -7px; }
+  50% { margin-top: -6px; }
 }
 
 .dk-hero-inner {
@@ -166,15 +165,15 @@
   z-index: 2;
   display: flex;
   flex-direction: column;
-  gap: clamp(48px, 8vh, 88px);
+  gap: clamp(36px, 6vh, 60px);
 }
 
 .dk-hero-copy-layer {
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  opacity: calc(1 - clamp(0, var(--hero-p, 0) * 2.1, 1));
-  transform: translate3d(0, calc(var(--hero-p, 0) * -46px), 0);
+  gap: 20px;
+  opacity: calc(1 - clamp(0, var(--hero-p, 0) * 1.35, 1));
+  transform: translate3d(0, calc(var(--hero-p, 0) * -28px), 0);
   will-change: transform, opacity;
 }
 
@@ -261,16 +260,15 @@
   color: #FFFFFF;
 }
 
-/* Minimal borderless logo strip at bottom (stays visible slightly longer while particles disperse) */
+/* Minimal borderless logo strip at bottom of rounded obsidian hero */
 .dk-hero-logos {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 14px 22px;
-  padding-top: 8px;
-  padding-right: clamp(0px, 14vw, 195px);
-  opacity: calc(1 - clamp(0, (var(--hero-p, 0) - 0.55) * 2.4, 1));
+  gap: 14px 24px;
+  padding-top: 12px;
+  opacity: calc(1 - clamp(0, var(--hero-p, 0) * 1.1, 1));
   will-change: opacity;
 }
 
@@ -279,16 +277,19 @@
   font-size: 11.5px;
   font-weight: 500;
   letter-spacing: 0.12em;
-  color: rgba(255, 255, 255, 0.54);
+  color: rgba(255, 255, 255, 0.56);
   white-space: nowrap;
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   LAYER 2 · NEDEN BİZ (#FDFCF9 Cream · Curtain rising smoothly over pinned hero)
+   LAYER 2 · NEDEN BİZ (#FDFCF9 Cream · Immediately visible below rounded Hero)
    ═══════════════════════════════════════════════════════════════════════════ */
 .dk-why {
-  z-index: 2;
-  box-shadow: 0 -28px 72px rgba(0, 0, 0, 0.42);
+  z-index: 1;
+  margin-top: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding-top: clamp(48px, 5vw, 72px);
 }
 
 .dk-why-card {
@@ -1134,16 +1135,11 @@
 }
 
 @media (max-width: 767px) {
-  .dk-hero-runway {
-    height: auto;
-  }
-
   .dk-hero-stage {
-    position: relative;
-    height: auto;
-    min-height: min(92svh, 760px);
-    padding-top: calc(var(--header-height) + 40px);
-    padding-bottom: calc(56px + var(--radius-section));
+    min-height: 0;
+    border-radius: 0 0 32px 32px;
+    padding-top: calc(var(--header-height) + 32px);
+    padding-bottom: 36px;
   }
 
   .dk-demo-split {
