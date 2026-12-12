@@ -249,6 +249,16 @@ export default function Navbar() {
             {/* Right-Aligned Minimal Links + Actions (Docker minimalism) */}
             <div className="dk-nav-right">
               <nav className="dk-nav-links" aria-label={lang === "tr" ? "Ana gezinme" : "Main navigation"}>
+                <Link
+                  to="/"
+                  className="dk-nav-item"
+                  aria-current={isActive("/") ? "page" : undefined}
+                  onMouseEnter={() => setOpenMega(null)}
+                  onClick={handleBrandClick}
+                >
+                  {t("nav.home")}
+                </Link>
+
                 {Object.entries(MEGA_MENUS).map(([key, menu]) => {
                   const isOpen = openMega === key;
                   return (
@@ -270,6 +280,7 @@ export default function Navbar() {
                   to="/tani"
                   className="dk-nav-item"
                   aria-current={isActive("/tani") ? "page" : undefined}
+                  onMouseEnter={() => setOpenMega(null)}
                   onClick={closeAll}
                 >
                   {t("nav.diagnose")}
@@ -278,6 +289,7 @@ export default function Navbar() {
                   to="/jeoloji"
                   className="dk-nav-item"
                   aria-current={isActive("/jeoloji") ? "page" : undefined}
+                  onMouseEnter={() => setOpenMega(null)}
                   onClick={closeAll}
                 >
                   {t("nav.geology")}
@@ -286,6 +298,7 @@ export default function Navbar() {
                   to="/haberler"
                   className="dk-nav-item"
                   aria-current={isActive("/haberler") ? "page" : undefined}
+                  onMouseEnter={() => setOpenMega(null)}
                   onClick={closeAll}
                 >
                   {lang === "tr" ? "Haberler" : "News"}
