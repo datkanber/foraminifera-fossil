@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import PageHero from "../components/ms/PageHero";
 import "../styles/pages/fossils.css";
 import foram1 from "../assets/images/foram1-cutout.png";
@@ -70,8 +71,29 @@ const MODULE_VALUE_TO_LABEL = {
 // MAIN PAGE
 // ═══════════════════════════════════════════════════════════════════════════════
 function Fossils() {
-  const [mode, setMode] = useState(null);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const initialParam = searchParams.get("mode");
+  const validInitial = initialParam === "wizard" || initialParam === "scoring" ? initialParam : null;
+  const [mode, setMode] = useState(validInitial);
   const { lang, t } = useLanguage();
+
+  useEffect(() => {
+    const param = searchParams.get("mode");
+    if (param === "wizard" || param === "scoring") {
+      setMode(param);
+    } else if (param === null && mode !== null) {
+      // Keep current mode unless user explicitly cleared via navigation
+    }
+  }, [searchParams]); // eslint-disable-line
+
+  const openMode = (nextMode) => {
+    setMode(nextMode);
+    if (nextMode) {
+      setSearchParams({ mode: nextMode }, { replace: true });
+    } else {
+      setSearchParams({}, { replace: true });
+    }
+  };
 
   return (
     <main id="fossils" className={`ms-fossils-page${mode ? " is-active-mode" : ""}`} lang={lang}>
@@ -84,21 +106,33 @@ function Fossils() {
         image={mode === null ? foram1 : undefined}
         imageFit="cutout"
         imageAlt={lang === "tr" ? "Foraminifera morfolojisi" : "Foraminifera morphology"}
+        actions={mode === null ? (
+          <div className="fossils-hero-actions">
+            <button type="button" className="dk-btn dk-btn--lg" onClick={() => openMode("wizard")}>
+              <span>{lang === "tr" ? "Adım Adım Tanıya Başla" : "Start Step-by-Step"}</span>
+              <span aria-hidden="true">→</span>
+            </button>
+            <button type="button" className="dk-btn dk-btn--lg dk-btn--outline-dark" onClick={() => openMode("scoring")}>
+              <span>{lang === "tr" ? "Karakter Puanlamayı Aç" : "Open Character Scoring"}</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        ) : undefined}
       />
 
       <section className="ms-section ms-fossils-section">
         <div className="ms-container">
-          {mode === null && <ModeSelector onSelect={setMode} />}
+          {mode === null && <ModeSelector onSelect={openMode} />}
           {mode === "wizard" && (
             <WizardMode
-              onBack={() => setMode(null)}
-              onSwitchMode={() => setMode("scoring")}
+              onBack={() => openMode(null)}
+              onSwitchMode={() => openMode("scoring")}
             />
           )}
           {mode === "scoring" && (
             <ScoringMode
-              onBack={() => setMode(null)}
-              onSwitchMode={() => setMode("wizard")}
+              onBack={() => openMode(null)}
+              onSwitchMode={() => openMode("wizard")}
             />
           )}
         </div>
@@ -225,8 +259,17 @@ function ModeSelector({ onSelect }) {
   const { lang, t } = useLanguage();
   return (
     <div className="mode-workbench">
+      <div className="mode-workbench-head">
+        <h2>{lang === "tr" ? "Başlamak için bir tanı yöntemi seçin" : "Choose a diagnostic method to begin"}</h2>
+        <p>
+          {lang === "tr"
+            ? "Aşağıdaki araçlardan birine tıklayarak doğrudan soru-cevap veya karakter puanlama ekranına geçebilirsiniz."
+            : "Click either instrument below to enter the interactive step-by-step key or 21-character scoring engine."}
+        </p>
+      </div>
+
       <div className="mode-selector">
-        <button className="mode-card" onClick={() => onSelect("wizard")}>
+        <button type="button" className="mode-card mode-card--primary" onClick={() => onSelect("wizard")}>
           <span className="mode-card-visual" aria-hidden="true">
             <span className="mode-card-bar">
               <span className="mode-card-kicker">
@@ -239,7 +282,12 @@ function ModeSelector({ onSelect }) {
             <WizardPreviewGraphic lang={lang} />
           </span>
           <span className="mode-card-body">
-            <strong>{t("mode.wizard.title")}</strong>
+            <span className="mode-card-title-row">
+              <strong>{t("mode.wizard.title")}</strong>
+              <span className="mode-recommended-badge">
+                {lang === "tr" ? "ÖNERİLEN" : "RECOMMENDED"}
+              </span>
+            </span>
             <span className="mode-card-description">{t("mode.wizard.desc")}</span>
             <span className="mode-card-steps-preview" aria-hidden="true">
               <span>{lang === "tr" ? "Duvar Bileşimi" : "Wall Composition"}</span>
@@ -248,14 +296,14 @@ function ModeSelector({ onSelect }) {
               <span>→</span>
               <span>{lang === "tr" ? "Kural Kartları & WoRMS" : "Rule Cards & WoRMS"}</span>
             </span>
-          </span>
-          <span className="mode-card-action">
-            <span>{lang === "tr" ? "Adım adım başla" : "Start step by step"}</span>
-            <span aria-hidden="true">→</span>
+            <span className="mode-card-cta-btn mode-card-cta-btn--primary">
+              <span>{lang === "tr" ? "Adım Adım Tanıya Başla" : "Start Step-by-Step Diagnosis"}</span>
+              <span className="mode-cta-arrow" aria-hidden="true">→</span>
+            </span>
           </span>
         </button>
 
-        <button className="mode-card" onClick={() => onSelect("scoring")}>
+        <button type="button" className="mode-card" onClick={() => onSelect("scoring")}>
           <span className="mode-card-visual" aria-hidden="true">
             <span className="mode-card-bar">
               <span className="mode-card-kicker">
@@ -268,7 +316,9 @@ function ModeSelector({ onSelect }) {
             <ScoringPreviewGraphic lang={lang} />
           </span>
           <span className="mode-card-body">
-            <strong>{t("mode.scoring.title")}</strong>
+            <span className="mode-card-title-row">
+              <strong>{t("mode.scoring.title")}</strong>
+            </span>
             <span className="mode-card-description">{t("mode.scoring.desc")}</span>
             <span className="mode-card-steps-preview" aria-hidden="true">
               <span>{lang === "tr" ? "21 Karakter" : "21 Characters"}</span>
@@ -277,10 +327,10 @@ function ModeSelector({ onSelect }) {
               <span>→</span>
               <span>{lang === "tr" ? "Aday Sıralaması" : "Candidate Ranking"}</span>
             </span>
-          </span>
-          <span className="mode-card-action">
-            <span>{lang === "tr" ? "Karakterleri değerlendir" : "Evaluate characters"}</span>
-            <span aria-hidden="true">→</span>
+            <span className="mode-card-cta-btn mode-card-cta-btn--dark">
+              <span>{lang === "tr" ? "Karakter Puanlamayı Aç" : "Open Character Scoring"}</span>
+              <span className="mode-cta-arrow" aria-hidden="true">→</span>
+            </span>
           </span>
         </button>
       </div>

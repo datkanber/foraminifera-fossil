@@ -10,11 +10,42 @@
   background-color: var(--color-background);
 }
 
+/* ─── HERO QUICK-START BUTTONS ──────────────────────────────────────────── */
+.fossils-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
 /* ─── MODE SELECTOR (HIGH-CONTRAST INSTRUMENT CARDS) ────────────────────── */
 .mode-workbench {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 22px;
+}
+
+.mode-workbench-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 24px;
+}
+
+.mode-workbench-head h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(20px, 2vw, 24px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+}
+
+.mode-workbench-head p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-text-muted);
 }
 
 .mode-selector {
@@ -121,13 +152,35 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 10px;
-  padding: 26px 26px 22px;
+  padding: 24px 26px 24px;
+}
+
+.mode-card-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.mode-recommended-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #E6F8F0;
+  border: 1px solid #A8E2C8;
+  color: #126A47;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
 }
 
 .mode-card strong {
   font-family: var(--font-display);
   font-size: 25px;
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1.18;
   letter-spacing: -0.024em;
   color: var(--color-text);
@@ -136,7 +189,7 @@
 .mode-card-description {
   font-size: 14.5px;
   color: var(--color-text-muted);
-  line-height: 1.62;
+  line-height: 1.6;
 }
 
 .mode-card-steps-preview {
@@ -144,8 +197,8 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
-  margin-top: 8px;
-  padding-top: 14px;
+  margin-top: 4px;
+  padding-top: 12px;
   width: 100%;
   border-top: 1px solid var(--color-border-subtle);
   font-family: var(--font-mono);
@@ -157,26 +210,50 @@
   color: var(--primary);
 }
 
-.mode-card-action {
+/* Unmistakable high-contrast CTA button inside each mode card */
+.mode-card-cta-btn {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  padding: 15px 26px;
-  border-top: 1px solid var(--color-border);
-  background: var(--color-surface-subtle);
-  color: var(--color-text);
-  font-family: var(--font-mono);
-  font-size: 11.5px;
+  gap: 12px;
+  width: 100%;
+  min-height: 46px;
+  margin-top: 14px;
+  padding: 0 18px;
+  border-radius: 8px;
+  font-family: var(--font-base);
+  font-size: 14.5px;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  transition: background-color 150ms ease, color 150ms ease;
+  letter-spacing: -0.01em;
+  transition: background-color 150ms ease, transform 150ms ease;
 }
 
-.mode-card:hover .mode-card-action {
+.mode-card-cta-btn--primary {
   background: var(--primary);
   color: #FFFFFF;
+}
+
+.mode-card:hover .mode-card-cta-btn--primary {
+  background: var(--primary-hover);
+}
+
+.mode-card-cta-btn--dark {
+  background: #141417;
+  color: #FFFFFF;
+}
+
+.mode-card:hover .mode-card-cta-btn--dark {
+  background: var(--primary);
+}
+
+.mode-cta-arrow {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  transition: transform 150ms ease;
+}
+
+.mode-card:hover .mode-cta-arrow {
+  transform: translateX(4px);
 }
 
 .mode-scope-ledger {

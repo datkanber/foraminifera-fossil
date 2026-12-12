@@ -329,7 +329,7 @@ export default function Navbar() {
                   <span>{lang === "tr" ? "TR" : "EN"}</span>
                 </button>
 
-                <Link to="/tani" className="dk-btn dk-nav-primary-btn" onClick={closeAll}>
+                <Link to="/tani?mode=wizard" className="dk-btn dk-nav-primary-btn" onClick={closeAll}>
                   <span>{lang === "tr" ? "Tanı Başlat" : "Start Diagnosis"}</span>
                 </Link>
 
