@@ -1,4 +1,4 @@
-/* Floating Translucent Dark Navbar + Mega Menu (16–40px inset, 12px radius, backdrop-blur) */
+/* Minimal Floating Dark Glass Navbar + Soft Mega Menu */
 
 .navbar-sentinel {
   position: absolute;
@@ -11,7 +11,7 @@
 
 .dk-nav-shell {
   position: fixed;
-  top: 16px;
+  top: 14px;
   right: 0;
   left: 0;
   z-index: 1000;
@@ -23,22 +23,23 @@
   position: relative;
   max-width: var(--page-max-width);
   margin: 0 auto;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 12px;
-  background: rgba(17, 17, 17, 0.78);
-  backdrop-filter: blur(18px) saturate(140%);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  background: rgba(15, 15, 17, 0.78);
+  backdrop-filter: blur(20px) saturate(135%);
+  -webkit-backdrop-filter: blur(20px) saturate(135%);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.36);
   color: #FFFFFF;
   color-scheme: dark;
   pointer-events: auto;
-  transition: background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+  transition: background-color 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
 }
 
 .dk-nav.is-scrolled,
 .dk-nav.has-mega {
-  background: rgba(17, 17, 17, 0.9);
-  border-color: rgba(255, 255, 255, 0.2);
-  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.36);
+  background: rgba(15, 15, 17, 0.9);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.48);
 }
 
 .navbar-skip {
@@ -47,7 +48,7 @@
   left: 8px;
   z-index: 10;
   padding: 8px 14px;
-  border-radius: 4px;
+  border-radius: 6px;
   background: var(--primary);
   color: #FFFFFF;
   font-size: 13px;
@@ -67,92 +68,76 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  min-height: 58px;
-  padding: 8px 12px 8px 16px;
+  gap: 20px;
+  min-height: 54px;
+  padding: 7px 10px 7px 16px;
 }
 
-/* ── Brand ── */
+/* ── Brand (Logo Only — no redundant wordmark) ── */
 .dk-nav-brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
   flex-shrink: 0;
   text-decoration: none;
-  color: #FFFFFF;
-  transition: opacity var(--motion-btn) ease;
+  transition: opacity 150ms ease;
 }
 
 .dk-nav-brand:hover {
-  opacity: 0.88;
+  opacity: 0.86;
 }
 
 .dk-nav-logo {
   display: block;
-  width: 78px;
-  height: 34px;
+  width: auto;
+  height: 32px;
   object-fit: contain;
   filter: invert(0.95) hue-rotate(180deg) brightness(1.18);
 }
 
-.dk-nav-wordmark {
-  padding-left: 10px;
-  border-left: 1px solid rgba(255, 255, 255, 0.16);
-  font-size: 15px;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  color: #FFFFFF;
+/* ── Right-Aligned Links + Actions ── */
+.dk-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-left: auto;
 }
 
-/* ── Center Navigation Items ── */
 .dk-nav-links {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
 }
 
 .dk-nav-item {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  min-height: 36px;
+  min-height: 34px;
   padding: 0 11px;
   border: 0;
-  border-radius: 4px;
+  border-radius: 6px;
   background: transparent;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(255, 255, 255, 0.78);
   font-family: var(--font-base);
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 400;
+  letter-spacing: -0.005em;
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
-  transition: color var(--motion-btn) ease, background-color var(--motion-btn) ease;
+  transition: color 150ms ease, background-color 150ms ease;
 }
 
-.dk-nav-item:hover,
+.dk-nav-item:hover {
+  color: #FFFFFF;
+}
+
 .dk-nav-item.is-open,
 .dk-nav-item[aria-current="page"] {
   color: #FFFFFF;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.07);
 }
 
-.dk-nav-item[aria-current="page"] {
-  font-weight: 500;
-}
-
-.dk-nav-chevron {
-  width: 14px;
-  height: 14px;
-  opacity: 0.65;
-  transition: transform 180ms ease;
-}
-
-.dk-nav-mega-trigger.is-open .dk-nav-chevron {
-  transform: rotate(180deg);
-}
-
-/* ── Right Utility & Primary Controls ── */
+/* ── Actions ── */
 .dk-nav-actions {
   display: flex;
   align-items: center;
@@ -160,62 +145,82 @@
   flex-shrink: 0;
 }
 
+/* Bare minimal search icon (no box border, matching Docker) */
+.dk-nav-ghost-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.74);
+  cursor: pointer;
+  transition: color 150ms ease, background-color 150ms ease;
+}
+
+.dk-nav-ghost-icon:hover {
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.dk-nav-ghost-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
 .dk-nav-outline-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  min-height: 36px;
-  padding: 0 10px;
+  min-height: 34px;
+  padding: 0 12px;
   border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 4px;
+  border-radius: var(--radius-btn);
   background: transparent;
-  color: rgba(255, 255, 255, 0.86);
-  font-family: var(--font-mono);
-  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.88);
+  font-family: var(--font-base);
+  font-size: 13px;
   font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   cursor: pointer;
   white-space: nowrap;
-  transition: background-color var(--motion-btn) ease, border-color var(--motion-btn) ease, color var(--motion-btn) ease;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
 }
 
 .dk-nav-outline-btn:hover {
-  border-color: rgba(255, 255, 255, 0.36);
-  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.34);
+  background: rgba(255, 255, 255, 0.06);
   color: #FFFFFF;
 }
 
 .dk-nav-outline-btn svg {
   width: 15px;
   height: 15px;
+  flex-shrink: 0;
 }
 
-.dk-nav-icon-btn {
-  width: 36px;
-  padding: 0;
-}
-
-.dk-nav-kbd {
-  padding: 1px 5px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 3px;
-  background: rgba(255, 255, 255, 0.06);
+.dk-nav-lang-btn {
+  min-width: 40px;
+  padding: 0 11px;
   font-family: var(--font-mono);
-  font-size: 10px;
-  color: rgba(255, 255, 255, 0.65);
+  font-size: 11.5px;
+  letter-spacing: 0.05em;
 }
 
 .dk-nav-primary-btn {
-  min-height: 36px;
-  padding: 0 14px;
-  font-size: 13.5px;
+  min-height: 34px;
+  padding: 0 15px;
+  border-radius: var(--radius-btn);
+  font-size: 13px;
+  font-weight: 500;
 }
 
 .dk-nav-menu-btn {
   display: none;
-  width: 36px;
+  width: 34px;
   padding: 0;
 }
 
@@ -226,7 +231,7 @@
 
 /* ── Mega Menu Dropdown ── */
 .dk-mega-panel {
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
   padding: 18px 18px 14px;
   animation: dk-mega-in 180ms var(--ease-decelerate-max) both;
 }
@@ -254,18 +259,18 @@
   flex-direction: column;
   gap: 5px;
   padding: 14px 16px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.02);
   color: #FFFFFF;
   text-decoration: none;
-  transition: background-color var(--motion-btn) ease, border-color var(--motion-btn) ease;
+  transition: background-color 150ms ease, border-color 150ms ease;
 }
 
 .dk-mega-item:hover,
 .dk-mega-item.is-active {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.14);
 }
 
 .dk-mega-head {
@@ -275,21 +280,22 @@
 }
 
 .dk-mega-title {
-  font-size: 14.5px;
+  font-size: 14px;
   font-weight: 500;
   color: #FFFFFF;
 }
 
+/* Transparent hollow coral NEW text — matching Docker minimalism */
 .dk-mega-new {
   display: inline-flex;
   align-items: center;
-  padding: 1px 6px;
-  border-radius: 3px;
-  background: var(--accent-coral);
-  color: #111111;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent-coral);
   font-family: var(--font-mono);
-  font-size: 9.5px;
-  font-weight: 700;
+  font-size: 10px;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -297,8 +303,8 @@
 .dk-mega-desc {
   margin: 0;
   font-size: 12.5px;
-  line-height: 1.48;
-  color: rgba(255, 255, 255, 0.56);
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.54);
 }
 
 .dk-mega-footer {
@@ -309,14 +315,14 @@
   gap: 12px;
   margin-top: 14px;
   padding-top: 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
 }
 
 .dk-mega-meta {
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.08em;
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(255, 255, 255, 0.45);
 }
 
 .dk-mega-footer .dk-mono-link {
@@ -325,9 +331,9 @@
 
 /* ── Mobile Drawer ── */
 .dk-mobile-drawer {
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  padding: 12px 16px 16px;
-  max-height: calc(100dvh - 108px);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 12px 14px 14px;
+  max-height: calc(100dvh - 104px);
   overflow-y: auto;
   animation: dk-mega-in 180ms var(--ease-decelerate-max) both;
 }
@@ -345,58 +351,41 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 11px 10px;
-  border-radius: 6px;
+  padding: 10px 10px;
+  border-radius: 8px;
   color: rgba(255, 255, 255, 0.84);
-  font-size: 15px;
+  font-size: 14.5px;
   text-decoration: none;
-  transition: background-color var(--motion-btn) ease, color var(--motion-btn) ease;
+  transition: background-color 150ms ease, color 150ms ease;
 }
 
 .dk-mobile-link:hover,
 .dk-mobile-link[aria-current="page"] {
-  background: rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.07);
   color: #FFFFFF;
 }
 
 .dk-mobile-tools {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
-  margin-top: 14px;
-  padding-top: 14px;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .dk-mobile-tools .dk-nav-outline-btn {
-  padding: 0 8px;
-  font-size: 10.5px;
-  white-space: nowrap;
-}
-
-.dk-mobile-tools svg {
-  width: 14px;
-  height: 14px;
-  flex-shrink: 0;
+  padding: 0 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 /* ── Responsive Breakpoints ── */
-@media (max-width: 1120px) {
-  .dk-nav-search-label,
-  .dk-nav-kbd {
-    display: none;
-  }
-
-  .dk-nav-search-btn {
-    width: 36px;
-    padding: 0;
-  }
-}
-
-@media (max-width: 980px) {
+@media (max-width: 960px) {
   .dk-nav-links,
-  .dk-nav-lang-btn,
-  .dk-nav-icon-btn {
+  .dk-nav-lang-btn {
     display: none;
   }
 
@@ -405,24 +394,19 @@
   }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 640px) {
   .dk-nav-shell {
     top: 10px;
-    padding-inline: 10px;
+    padding-inline: 12px;
   }
 
   .dk-nav-bar {
-    padding: 6px 10px;
-    min-height: 52px;
-  }
-
-  .dk-nav-wordmark {
-    display: none;
+    min-height: 50px;
+    padding: 6px 8px 6px 12px;
   }
 
   .dk-nav-logo {
-    width: 72px;
-    height: 32px;
+    height: 28px;
   }
 
   .dk-nav-primary-btn {
@@ -431,6 +415,13 @@
   }
 
   .dk-mega-grid {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dk-mega-panel,
+  .dk-mobile-drawer {
+    animation: none;
   }
 }

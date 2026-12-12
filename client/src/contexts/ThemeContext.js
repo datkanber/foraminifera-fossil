@@ -1,41 +1,32 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect } from "react";
 
-const ThemeContext = createContext();
-
-function getInitialTheme() {
-  try {
-    const saved = localStorage.getItem("geoknow_theme");
-    if (saved === "dark" || saved === "light") return saved;
-  } catch {
-    // Fallback when storage is unavailable.
-  }
-  return "light";
-}
+const ThemeContext = createContext({
+  theme: "light",
+  setTheme: () => {},
+  toggleTheme: () => {},
+});
 
 export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState(getInitialTheme);
-
   useEffect(() => {
-    document.documentElement.setAttribute("data-theme", theme);
+    document.documentElement.setAttribute("data-theme", "light");
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute("content", theme === "dark" ? "#111111" : "#FDFCF9");
+      metaTheme.setAttribute("content", "#0B0B0C");
     }
     try {
-      localStorage.setItem("geoknow_theme", theme);
+      localStorage.removeItem("geoknow_theme");
     } catch {
-      // Ignore storage write errors in restricted contexts.
+      // Ignore storage errors in restricted contexts.
     }
-  }, [theme]);
+  }, []);
 
-  const toggleTheme = () => setTheme((prev) => (prev === "dark" ? "light" : "dark"));
+  const noop = () => {};
 
   return (
-    <ThemeContext.Provider value={{ theme, setTheme, toggleTheme }}>
+    <ThemeContext.Provider value={{ theme: "light", setTheme: noop, toggleTheme: noop }}>
       {children}
     </ThemeContext.Provider>
   );
 }
 
 export const useTheme = () => useContext(ThemeContext);
-

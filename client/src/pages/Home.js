@@ -124,6 +124,9 @@ export default function Home() {
   const [copiedKey, setCopiedKey] = useState(null);
   const [carouselIndex, setCarouselIndex] = useState(0);
   const cardRefs = useRef([]);
+  const heroRunwayRef = useRef(null);
+  const heroStageRef = useRef(null);
+  const heroProgressRef = useRef(0);
 
   const stickyFeatures = [
     {
@@ -202,29 +205,82 @@ export default function Home() {
   };
 
   useEffect(() => {
-    if (typeof IntersectionObserver === "undefined") return undefined;
-    const nodes = cardRefs.current.filter(Boolean);
-    if (nodes.length === 0) return undefined;
+    const reducedMotion =
+      typeof window !== "undefined" &&
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        let bestIdx = -1;
-        let bestRatio = 0;
-        entries.forEach((entry) => {
-          if (entry.isIntersecting && entry.intersectionRatio >= bestRatio) {
-            bestRatio = entry.intersectionRatio;
-            bestIdx = Number(entry.target.getAttribute("data-sticky-idx"));
-          }
-        });
-        if (bestIdx >= 0) {
-          setActiveSticky(bestIdx);
+    let rafId = 0;
+
+    const updateScrollChoreography = () => {
+      rafId = 0;
+
+      // 1. Hero sticky runway progress (0 -> 1 drives 3D ASCII dispersion + text/chip fade)
+      const runway = heroRunwayRef.current;
+      const stage = heroStageRef.current;
+      if (runway && stage) {
+        if (reducedMotion || window.innerWidth < 768) {
+          heroProgressRef.current = 0;
+          stage.style.setProperty("--hero-p", "0");
+        } else {
+          const rect = runway.getBoundingClientRect();
+          const travel = Math.max(1, rect.height - window.innerHeight);
+          const rawP = Math.max(0, Math.min(1, -rect.top / travel));
+          heroProgressRef.current = rawP;
+          stage.style.setProperty("--hero-p", rawP.toFixed(4));
         }
-      },
-      { rootMargin: "-26% 0px -38% 0px", threshold: [0.15, 0.4, 0.7] }
-    );
+      }
 
-    nodes.forEach((n) => observer.observe(n));
-    return () => observer.disconnect();
+      // 2. Layer 3 continuous card-deck stacking (scale + blur + opacity + accordion sync)
+      const cards = cardRefs.current.filter(Boolean);
+      if (cards.length > 0) {
+        let topActiveIdx = 0;
+        const focusY = Math.min(260, window.innerHeight * 0.34);
+
+        for (let i = 0; i < cards.length; i += 1) {
+          const card = cards[i];
+          const rect = card.getBoundingClientRect();
+          if (rect.top <= focusY + 48) {
+            topActiveIdx = i;
+          }
+
+          if (reducedMotion || window.innerWidth < 960) {
+            card.style.setProperty("--card-depth", "0");
+            continue;
+          }
+
+          const nextCard = cards[i + 1];
+          if (!nextCard) {
+            card.style.setProperty("--card-depth", "0");
+            continue;
+          }
+
+          const nextRect = nextCard.getBoundingClientRect();
+          const gap = nextRect.top - rect.top;
+          const span = Math.max(180, rect.height);
+          // As nextCard rises from (rect.top + span) up to (rect.top + 16), depth goes 0 -> 1
+          const depth = Math.max(0, Math.min(1, 1 - (gap - 16) / span));
+          card.style.setProperty("--card-depth", depth.toFixed(4));
+        }
+
+        setActiveSticky((prev) => (prev === topActiveIdx ? prev : topActiveIdx));
+      }
+    };
+
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateScrollChoreography);
+      }
+    };
+
+    updateScrollChoreography();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   const handleSelectSticky = (idx) => {
@@ -258,74 +314,98 @@ export default function Home() {
   return (
     <main className="dk-home" lang={lang}>
       {/* ══════════════════════════════════════════════════════════════════
-          LAYER 1 · HERO (#111111 Ink + Animated Particle Canvas + Floating Chips)
+          LAYER 1 · PINNED HERO RUNWAY (#0B0B0C Obsidian + 3D ASCII Ribbon + Scroll Dispersion)
           ══════════════════════════════════════════════════════════════════ */}
-      <section className="dk-hero" aria-labelledby="dk-hero-title">
-        <HeroParticleCanvas className="dk-hero-canvas" />
-        <div className="dk-hero-glow" aria-hidden="true" />
+      <section ref={heroRunwayRef} className="dk-hero-runway" aria-labelledby="dk-hero-title">
+        <div ref={heroStageRef} className="dk-hero-stage" style={{ "--hero-p": 0 }}>
+          <HeroParticleCanvas className="dk-hero-canvas" progressRef={heroProgressRef} />
 
-        {/* Subtle drifting mono telemetry chips */}
-        <div className="dk-hero-floats" aria-hidden="true">
-          <span className="dk-chip dk-chip--dark dk-float-1">
-            <span className="dk-dot dk-dot--green" /> OWL 2 · HERMIT
-          </span>
-          <span className="dk-chip dk-chip--dark dk-float-2">
-            <span className="dk-dot dk-dot--lavender" /> 75 GENERA · 708 RULES
-          </span>
-          <span className="dk-chip dk-chip--dark dk-float-3">
-            <span className="dk-dot dk-dot--coral" /> LIVE WORMS · v33
-          </span>
-        </div>
-
-        <div className="ms-container dk-hero-inner">
-          <div className="dk-hero-announce-row">
-            <Link to="/haberler" className="dk-announce">
-              <span className="dk-announce-new">NEW</span>
-              <span className="dk-announce-text">
-                {lang === "tr"
-                  ? "STONE Eskişehir Digital Geo Academy — Saha ve atölye raporu yayında"
-                  : "STONE Eskişehir Digital Geo Academy — Field & workshop report live"}
-              </span>
-              <span className="dk-announce-arrow" aria-hidden="true">↗</span>
-            </Link>
+          {/* 6 Soft-Aura Orbiting Module Nodes (disperse outward on scroll) */}
+          <div className="dk-hero-nodes" aria-hidden="true">
+            <span className="dk-node dk-node--green dk-node-1">
+              <span className="dk-node-dot" />
+              <span>AGGLUTINATED</span>
+              <i className="dk-node-ptr" />
+            </span>
+            <span className="dk-node dk-node--green dk-node-2">
+              <i className="dk-node-ptr dk-node-ptr--left" />
+              <span className="dk-node-dot" />
+              <span>PORCELANEOUS</span>
+            </span>
+            <span className="dk-node dk-node--coral dk-node-3">
+              <span className="dk-node-dot" />
+              <span>708 RULES</span>
+              <i className="dk-node-ptr" />
+            </span>
+            <span className="dk-node dk-node--green dk-node-4">
+              <i className="dk-node-ptr dk-node-ptr--left" />
+              <span className="dk-node-dot" />
+              <span>HYALINE</span>
+            </span>
+            <span className="dk-node dk-node--coral dk-node-5">
+              <span className="dk-node-dot" />
+              <span>OWL 2 · HERMIT</span>
+              <i className="dk-node-ptr" />
+            </span>
+            <span className="dk-node dk-node--green dk-node-6">
+              <i className="dk-node-ptr dk-node-ptr--left" />
+              <span className="dk-node-dot" />
+              <span>WORMS v33</span>
+            </span>
           </div>
 
-          <div className="dk-hero-grid">
-            <div className="dk-hero-headline-col">
-              <h1 id="dk-hero-title" className="dk-hero-h1 dk-two-tone">
-                <span className="dk-stagger-line dk-stagger-1">
-                  {lang === "tr" ? "Dünyanın geçmişini" : "Read Earth's past"}
-                </span>
-                <span className="dk-stagger-line dk-stagger-2 dk-two-tone-muted">
-                  {lang === "tr" ? "mikroskobik yaşamla okuyun." : "through microscopic life."}
-                </span>
-              </h1>
-            </div>
-
-            <div className="dk-hero-aside-col dk-stagger-line dk-stagger-3">
-              <p className="dk-hero-desc">
-                {lang === "tr"
-                  ? "Paleosen–Eosen bentik foraminiferleri için şeffaf kural tabanlı ontoloji, 21 karakterli puanlama motoru, görsel yapay zekâ ve 3B sanal laboratuvar."
-                  : "Transparent rule-based ontology, 21-character evidence scoring, visual AI extraction, and an interactive 3D lab for Paleocene–Eocene benthic foraminifera."}
-              </p>
-              <div className="dk-hero-cta-row">
-                <Link to="/tani" className="dk-btn dk-btn--lg">
-                  <span>{lang === "tr" ? "Tanılamayı başlat" : "Start identification"}</span>
-                  <span aria-hidden="true">→</span>
-                </Link>
-                <Link to="/lab" className="dk-btn dk-btn--lg dk-btn--outline-dark">
-                  <span>{lang === "tr" ? "3D Laboratuvar" : "3D Laboratory"}</span>
-                  <span aria-hidden="true">↗</span>
+          <div className="ms-container dk-hero-inner">
+            <div className="dk-hero-copy-layer">
+              <div className="dk-hero-announce-row">
+                <Link to="/haberler" className="dk-announce">
+                  <span className="dk-announce-new">NEW</span>
+                  <span className="dk-announce-text">
+                    {lang === "tr"
+                      ? "STONE Eskişehir Digital Geo Academy — Saha ve atölye raporu yayında"
+                      : "STONE Eskişehir Digital Geo Academy — Field & workshop report live"}
+                  </span>
+                  <span className="dk-announce-arrow" aria-hidden="true">↗</span>
                 </Link>
               </div>
-            </div>
-          </div>
 
-          {/* Monochrome institutional & standards bar */}
-          <div className="dk-hero-logos" aria-label={lang === "tr" ? "Kurumsal standartlar" : "Institutional standards"}>
-            {PARTNER_STANDARDS.map((item) => (
-              <span key={item} className="dk-hero-logo-item">{item}</span>
-            ))}
+              <div className="dk-hero-grid">
+                <div className="dk-hero-headline-col">
+                  <h1 id="dk-hero-title" className="dk-hero-h1 dk-two-tone">
+                    <span className="dk-stagger-line dk-stagger-1">
+                      {lang === "tr" ? "Dünyanın geçmişini" : "Read Earth's past"}
+                    </span>
+                    <span className="dk-stagger-line dk-stagger-2 dk-two-tone-muted">
+                      {lang === "tr" ? "mikroskobik yaşamla okuyun." : "through microscopic life."}
+                    </span>
+                  </h1>
+                </div>
+
+                <div className="dk-hero-aside-col dk-stagger-line dk-stagger-3">
+                  <p className="dk-hero-desc">
+                    {lang === "tr"
+                      ? "GeoKnow; Paleosen–Eosen bentik foraminiferlerini şeffaf kural ontolojisi ve 21 karakterli puanlama ile güvenle tanımlamanızı sağlar."
+                      : "GeoKnow transparently models Paleocene–Eocene benthic foraminifera so you can identify, score, and verify genera on evidence."}
+                  </p>
+                  <div className="dk-hero-subtle-links">
+                    <Link to="/tani" className="dk-hero-inline-link">
+                      <span>{lang === "tr" ? "Tanılamayı başlat" : "Start diagnosis"}</span>
+                      <span aria-hidden="true">→</span>
+                    </Link>
+                    <Link to="/lab" className="dk-hero-inline-link dk-hero-inline-link--muted">
+                      <span>{lang === "tr" ? "3B Laboratuvar" : "3D Lab"}</span>
+                      <span aria-hidden="true">↗</span>
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Minimal borderless monochrome institutional & standards bar */}
+            <div className="dk-hero-logos" aria-label={lang === "tr" ? "Kurumsal standartlar" : "Institutional standards"}>
+              {PARTNER_STANDARDS.map((item) => (
+                <span key={item} className="dk-hero-logo-item">{item}</span>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -487,7 +567,8 @@ export default function Home() {
             <article
               ref={(el) => { cardRefs.current[0] = el; }}
               data-sticky-idx="0"
-              className={`dk-dark-card dk-feat-card${activeSticky === 0 ? " is-focused" : " is-dimmed"}`}
+              style={{ "--card-idx": 0, "--card-depth": 0 }}
+              className={`dk-dark-card dk-feat-card${activeSticky === 0 ? " is-focused" : ""}`}
             >
               <div className="dk-feat-head">
                 <div>
@@ -533,7 +614,8 @@ export default function Home() {
             <article
               ref={(el) => { cardRefs.current[1] = el; }}
               data-sticky-idx="1"
-              className={`dk-dark-card dk-feat-card${activeSticky === 1 ? " is-focused" : " is-dimmed"}`}
+              style={{ "--card-idx": 1, "--card-depth": 0 }}
+              className={`dk-dark-card dk-feat-card${activeSticky === 1 ? " is-focused" : ""}`}
             >
               <div className="dk-feat-head">
                 <div>
@@ -570,7 +652,8 @@ export default function Home() {
             <article
               ref={(el) => { cardRefs.current[2] = el; }}
               data-sticky-idx="2"
-              className={`dk-dark-card dk-feat-card${activeSticky === 2 ? " is-focused" : " is-dimmed"}`}
+              style={{ "--card-idx": 2, "--card-depth": 0 }}
+              className={`dk-dark-card dk-feat-card${activeSticky === 2 ? " is-focused" : ""}`}
             >
               <div className="dk-feat-head">
                 <div>
@@ -607,7 +690,8 @@ export default function Home() {
             <article
               ref={(el) => { cardRefs.current[3] = el; }}
               data-sticky-idx="3"
-              className={`dk-dark-card dk-feat-card${activeSticky === 3 ? " is-focused" : " is-dimmed"}`}
+              style={{ "--card-idx": 3, "--card-depth": 0 }}
+              className={`dk-dark-card dk-feat-card${activeSticky === 3 ? " is-focused" : ""}`}
             >
               <div className="dk-feat-head">
                 <div>

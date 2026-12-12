@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import logo from "../assets/images/logo.png";
 import { useLanguage } from "../contexts/LanguageContext";
-import { useTheme } from "../contexts/ThemeContext";
 import "../styles/components/footer.css";
 
 const FOOTER_COLUMNS = [
@@ -46,7 +45,6 @@ const HEALTH_URL = (process.env.REACT_APP_API_URL || "") + "/api/health";
 
 function Footer() {
   const { t, lang, toggleLanguage } = useLanguage();
-  const { theme, toggleTheme } = useTheme();
   const year = new Date().getFullYear();
   const [showTop, setShowTop] = useState(false);
   const [healthRelease, setHealthRelease] = useState(null);
@@ -96,7 +94,9 @@ function Footer() {
       <div className="site-footer-inner">
         <div className="site-footer-brand-row">
           <div className="site-footer-brand">
-            <img src={logo} alt="GeoKnow" width="104" height="44" loading="lazy" />
+            <Link to="/" aria-label={lang === "tr" ? "GeoKnow ana sayfa" : "GeoKnow home"}>
+              <img src={logo} alt="GeoKnow" width="104" height="44" loading="lazy" />
+            </Link>
             <div>
               <p className="site-footer-title">{t("footer.title")}</p>
               <p className="site-footer-meta">{t("footer.lab")} · {t("footer.uni")}</p>
@@ -143,14 +143,6 @@ function Footer() {
               aria-label={lang === "tr" ? "Switch to English" : "Türkçeye geç"}
             >
               {lang === "tr" ? "LANG: TR" : "LANG: EN"}
-            </button>
-            <button
-              type="button"
-              className="site-footer-mono-btn"
-              onClick={toggleTheme}
-              aria-pressed={theme === "dark"}
-            >
-              {theme === "dark" ? (lang === "tr" ? "TEMA: KOYU" : "THEME: DARK") : (lang === "tr" ? "TEMA: AÇIK" : "THEME: LIGHT")}
             </button>
             <button
               type="button"

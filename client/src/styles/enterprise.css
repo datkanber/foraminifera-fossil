@@ -96,7 +96,7 @@ h3 {
   transform: translate3d(0, 18px, 0);
 }
 
-/* ── 48px Overlapping Paper Sheet Layers ── */
+/* ── Soft Overlapping Paper Sheet Layers ── */
 .dk-sheet {
   position: relative;
   border-radius: var(--radius-section) var(--radius-section) 0 0;
@@ -113,13 +113,13 @@ h3 {
 .dk-sheet--cream {
   background: var(--bg-cream);
   color: var(--text-strong);
-  border-top: 1px solid var(--border);
+  box-shadow: 0 -20px 56px rgba(0, 0, 0, 0.045);
 }
 
 .dk-sheet--sand {
   background: var(--bg-sand);
   color: var(--text-strong);
-  border-top: 1px solid var(--border);
+  box-shadow: 0 -18px 48px rgba(0, 0, 0, 0.04);
 }
 
 .dk-sheet--blue {
@@ -128,7 +128,7 @@ h3 {
   color-scheme: dark;
   --color-text: #FFFFFF;
   --color-text-muted: rgba(255, 255, 255, 0.78);
-  --color-border: rgba(255, 255, 255, 0.22);
+  --color-border: rgba(255, 255, 255, 0.18);
   --color-accent-text: #FFFFFF;
 }
 
@@ -137,21 +137,9 @@ h3 {
   color: #FFFFFF;
   color-scheme: dark;
   --color-text: #FFFFFF;
-  --color-text-muted: rgba(255, 255, 255, 0.58);
-  --color-border: rgba(255, 255, 255, 0.14);
+  --color-text-muted: rgba(255, 255, 255, 0.56);
+  --color-border: rgba(255, 255, 255, 0.1);
   --color-accent-text: #C7CCFF;
-}
-
-:root[data-theme="dark"] .dk-sheet--cream {
-  background: #161616;
-  color: #FFFFFF;
-  border-top-color: rgba(255, 255, 255, 0.12);
-}
-
-:root[data-theme="dark"] .dk-sheet--sand {
-  background: #1C1C1C;
-  color: #FFFFFF;
-  border-top-color: rgba(255, 255, 255, 0.12);
 }
 
 /* ── Two-Tone Display Headings ── */
@@ -183,7 +171,7 @@ h3 {
   color: rgba(255, 255, 255, 0.55);
 }
 
-/* ── Eyebrow Tag Box (1px border, 10–11px bold UPPERCASE mono) ── */
+/* ── Soft Eyebrow Tag Box (hairline border, 10px UPPERCASE mono) ── */
 .ms-eyebrow,
 .dk-eyebrow {
   display: inline-flex;
@@ -191,12 +179,12 @@ h3 {
   gap: 6px;
   margin: 0 0 18px;
   padding: 4px 9px;
-  border: 1px solid var(--color-border);
+  border: 1px solid rgba(0, 0, 0, 0.11);
   border-radius: var(--radius-tag);
   background: transparent;
   color: var(--color-text);
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.1em;
   line-height: 1.25;
@@ -224,39 +212,39 @@ h3 {
   color: #FFFFFF;
 }
 
-/* ── Announcement Pill Strip (left coral NEW, middle text, right ↗) ── */
+/* ── Announcement Pill Strip (hollow coral NEW text, thin soft border, ↗) ── */
 .dk-announce {
   display: inline-flex;
   align-items: center;
   gap: 10px;
   max-width: 100%;
-  padding: 4px 12px 4px 5px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.04);
-  color: rgba(255, 255, 255, 0.88);
-  font-size: 13px;
+  padding: 5px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.025);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 12.5px;
   line-height: 1.35;
   text-decoration: none;
   transition: border-color var(--motion-btn) ease, background-color var(--motion-btn) ease;
 }
 
 .dk-announce:hover {
-  border-color: rgba(255, 255, 255, 0.32);
-  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.055);
   color: #FFFFFF;
 }
 
 .dk-announce-new {
   flex-shrink: 0;
-  padding: 2px 6px;
-  border-radius: 3px;
-  background: var(--accent-coral);
-  color: #111111;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--accent-coral);
   font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
@@ -644,17 +632,17 @@ h3 {
   background: rgba(255, 255, 255, 0.025);
 }
 
-/* ── Dark Dot-Grid Feature Card (#2A2929 → #3A3A3A + dot-grid + soft large shadow) ── */
+/* ── Dark Dot-Grid Feature Card (soft obsidian gradient + subtle dot grid + ambient shadow) ── */
 .dk-dark-card {
   position: relative;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 18px;
   background-color: var(--card-dark);
   background-image:
     var(--dot-grid-dark),
     var(--grad-dark-card);
-  background-size: 18px 18px, 100% 100%;
+  background-size: 20px 20px, 100% 100%;
   color: #FFFFFF;
   box-shadow: var(--shadow-dark-card);
 }

@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useLanguage } from "../contexts/LanguageContext";
-import { useTheme } from "../contexts/ThemeContext";
 import logo from "../assets/images/logo.png";
 import SiteSearchDialog from "./SiteSearchDialog";
 import "../styles/components/navbar.css";
@@ -100,14 +99,11 @@ const ALL_NAV_LINKS = [
 
 function Icon({ name, ...props }) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
       {name === "globe" && <><circle cx="12" cy="12" r="9" /><ellipse cx="12" cy="12" rx="4" ry="9" /><path d="M3 12h18" /></>}
-      {name === "chevron" && <path d="m7 10 5 5 5-5" />}
       {name === "close" && <path d="m6 6 12 12M18 6 6 18" />}
       {name === "menu" && <path d="M4 7h16M4 12h16M4 17h16" />}
       {name === "search" && <><circle cx="10.5" cy="10.5" r="7" /><path d="m16 16 5 5" /></>}
-      {name === "moon" && <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z" />}
-      {name === "sun" && <><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></>}
     </svg>
   );
 }
@@ -123,13 +119,18 @@ export default function Navbar() {
   const searchRef = useRef(null);
   const location = useLocation();
   const { lang, toggleLanguage, t } = useLanguage();
-  const { theme, toggleTheme } = useTheme();
-  const isDark = theme === "dark";
 
   function closeAll() {
     setIsMenuOpen(false);
     setOpenMega(null);
     setIsSearchOpen(false);
+  }
+
+  function handleBrandClick() {
+    closeAll();
+    if (location.pathname === "/") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   }
 
   function openSearch() {
@@ -234,126 +235,108 @@ export default function Navbar() {
           </a>
 
           <div className="dk-nav-bar">
-            {/* Left: GeoKnow Brand */}
+            {/* Left: Clean GeoKnow Logo Only (routes internally to Home "/") */}
             <Link
               className="dk-nav-brand"
               to="/"
-              onClick={closeAll}
+              onClick={handleBrandClick}
               aria-label={lang === "tr" ? "GeoKnow ana sayfa" : "GeoKnow home"}
             >
-              <img src={logo} alt="GeoKnow" className="dk-nav-logo" width="96" height="40" />
-              <span className="dk-nav-wordmark">GeoKnow</span>
+              <img src={logo} alt="GeoKnow" className="dk-nav-logo" width="96" height="36" />
             </Link>
 
-            {/* Center: Mega Menu triggers + Direct Links */}
-            <nav className="dk-nav-links" aria-label={lang === "tr" ? "Ana gezinme" : "Main navigation"}>
-              {Object.entries(MEGA_MENUS).map(([key, menu]) => {
-                const isOpen = openMega === key;
-                return (
-                  <button
-                    key={key}
-                    type="button"
-                    className={`dk-nav-item dk-nav-mega-trigger${isOpen ? " is-open" : ""}`}
-                    aria-expanded={isOpen}
-                    aria-controls={`dk-mega-${key}`}
-                    onClick={() => setOpenMega(prev => (prev === key ? null : key))}
-                  >
-                    <span>{menu.label[lang]}</span>
-                    <Icon name="chevron" className="dk-nav-chevron" />
-                  </button>
-                );
-              })}
+            {/* Right-Aligned Minimal Links + Actions (Docker minimalism) */}
+            <div className="dk-nav-right">
+              <nav className="dk-nav-links" aria-label={lang === "tr" ? "Ana gezinme" : "Main navigation"}>
+                {Object.entries(MEGA_MENUS).map(([key, menu]) => {
+                  const isOpen = openMega === key;
+                  return (
+                    <button
+                      key={key}
+                      type="button"
+                      className={`dk-nav-item dk-nav-mega-trigger${isOpen ? " is-open" : ""}`}
+                      aria-expanded={isOpen}
+                      aria-controls={`dk-mega-${key}`}
+                      onClick={() => setOpenMega(prev => (prev === key ? null : key))}
+                    >
+                      <span>{menu.label[lang]}</span>
+                    </button>
+                  );
+                })}
 
-              <Link
-                to="/tani"
-                className="dk-nav-item"
-                aria-current={isActive("/tani") ? "page" : undefined}
-                onClick={closeAll}
-              >
-                {t("nav.diagnose")}
-              </Link>
-              <Link
-                to="/jeoloji"
-                className="dk-nav-item"
-                aria-current={isActive("/jeoloji") ? "page" : undefined}
-                onClick={closeAll}
-              >
-                {t("nav.geology")}
-              </Link>
-              <Link
-                to="/haberler"
-                className="dk-nav-item"
-                aria-current={isActive("/haberler") ? "page" : undefined}
-                onClick={closeAll}
-              >
-                {t("nav.news")}
-              </Link>
-            </nav>
+                <Link
+                  to="/tani"
+                  className="dk-nav-item"
+                  aria-current={isActive("/tani") ? "page" : undefined}
+                  onClick={closeAll}
+                >
+                  {t("nav.diagnose")}
+                </Link>
+                <Link
+                  to="/jeoloji"
+                  className="dk-nav-item"
+                  aria-current={isActive("/jeoloji") ? "page" : undefined}
+                  onClick={closeAll}
+                >
+                  {t("nav.geology")}
+                </Link>
+                <Link
+                  to="/haberler"
+                  className="dk-nav-item"
+                  aria-current={isActive("/haberler") ? "page" : undefined}
+                  onClick={closeAll}
+                >
+                  {lang === "tr" ? "Haberler" : "News"}
+                </Link>
+              </nav>
 
-            {/* Right: Outline utility + Primary CTA + Mobile Menu */}
-            <div className="dk-nav-actions">
-              <button
-                ref={searchRef}
-                type="button"
-                className="dk-nav-outline-btn dk-nav-search-btn"
-                onClick={openSearch}
-                aria-label={lang === "tr" ? "Sitede ara" : "Search the site"}
-                aria-haspopup="dialog"
-                aria-expanded={isSearchOpen}
-                title={lang === "tr" ? "Sitede ara (Ctrl+K)" : "Search the site (Ctrl+K)"}
-              >
-                <Icon name="search" />
-                <span className="dk-nav-search-label">{lang === "tr" ? "Ara" : "Search"}</span>
-                <kbd className="dk-nav-kbd">⌘K</kbd>
-              </button>
+              <div className="dk-nav-actions">
+                <button
+                  ref={searchRef}
+                  type="button"
+                  className="dk-nav-ghost-icon"
+                  onClick={openSearch}
+                  aria-label={lang === "tr" ? "Sitede ara" : "Search the site"}
+                  aria-haspopup="dialog"
+                  aria-expanded={isSearchOpen}
+                  title={lang === "tr" ? "Sitede ara (Ctrl+K)" : "Search the site (Ctrl+K)"}
+                >
+                  <Icon name="search" />
+                </button>
 
-              <button
-                type="button"
-                className="dk-nav-outline-btn dk-nav-lang-btn"
-                onClick={toggleLanguage}
-                aria-label={lang === "tr" ? "Switch to English" : "Türkçeye geç"}
-                title={lang === "tr" ? "Switch to English" : "Türkçeye geç"}
-              >
-                <span>{lang === "tr" ? "TR" : "EN"}</span>
-              </button>
+                <button
+                  type="button"
+                  className="dk-nav-outline-btn dk-nav-lang-btn"
+                  onClick={toggleLanguage}
+                  aria-label={lang === "tr" ? "Switch to English" : "Türkçeye geç"}
+                  title={lang === "tr" ? "Switch to English" : "Türkçeye geç"}
+                >
+                  <span>{lang === "tr" ? "TR" : "EN"}</span>
+                </button>
 
-              <button
-                type="button"
-                className="dk-nav-outline-btn dk-nav-icon-btn"
-                onClick={toggleTheme}
-                aria-pressed={isDark}
-                aria-label={
-                  lang === "tr"
-                    ? (isDark ? "Açık temaya geç" : "Koyu temaya geç")
-                    : (isDark ? "Switch to light mode" : "Switch to dark mode")
-                }
-              >
-                <Icon name={isDark ? "sun" : "moon"} />
-              </button>
+                <Link to="/tani" className="dk-btn dk-nav-primary-btn" onClick={closeAll}>
+                  <span>{lang === "tr" ? "Tanı Başlat" : "Start Diagnosis"}</span>
+                </Link>
 
-              <Link to="/tani" className="dk-btn dk-nav-primary-btn" onClick={closeAll}>
-                <span>{lang === "tr" ? "Tanı Başlat" : "Start Diagnosis"}</span>
-                <span aria-hidden="true">↗</span>
-              </Link>
-
-              <button
-                ref={toggleRef}
-                type="button"
-                className="dk-nav-outline-btn dk-nav-menu-btn"
-                onClick={() => {
-                  setOpenMega(null);
-                  setIsMenuOpen(open => !open);
-                }}
-                aria-label={lang === "tr" ? (isMenuOpen ? "Menüyü kapat" : "Menüyü aç") : (isMenuOpen ? "Close menu" : "Open menu")}
-                aria-expanded={isMenuOpen}
-                aria-controls="site-navigation"
-              >
-                <Icon name={isMenuOpen ? "close" : "menu"} />
-              </button>
+                <button
+                  ref={toggleRef}
+                  type="button"
+                  className="dk-nav-outline-btn dk-nav-menu-btn"
+                  onClick={() => {
+                    setOpenMega(null);
+                    setIsMenuOpen(open => !open);
+                  }}
+                  aria-label={lang === "tr" ? (isMenuOpen ? "Menüyü kapat" : "Menüyü aç") : (isMenuOpen ? "Close menu" : "Open menu")}
+                  aria-expanded={isMenuOpen}
+                  aria-controls="site-navigation"
+                >
+                  <Icon name={isMenuOpen ? "close" : "menu"} />
+                </button>
+              </div>
             </div>
           </div>
 
-          {/* Floating Mega Menu Panel (title + description rows & coral NEW tags) */}
+          {/* Mega Menu Panel */}
           {activeMegaConfig && (
             <div id={`dk-mega-${openMega}`} className="dk-mega-panel" role="region" aria-label={activeMegaConfig.label[lang]}>
               <div className="dk-mega-grid">
@@ -379,7 +362,8 @@ export default function Navbar() {
                     : "GEOKNOW v33 · 75 GENERA · 708 RULES · LIVE WORMS"}
                 </span>
                 <Link to="/arama" className="dk-mono-link" onClick={closeAll}>
-                  {lang === "tr" ? "Tüm arşivde ara" : "Search full archive"}
+                  <span>{lang === "tr" ? "Tüm arşivde ara" : "Search full archive"}</span>
+                  <span className="dk-arrow" aria-hidden="true">→</span>
                 </Link>
               </div>
             </div>
@@ -387,7 +371,7 @@ export default function Navbar() {
 
           {/* Mobile Drawer */}
           {isMenuOpen && (
-            <nav id="site-navigation" className="dk-mobile-drawer" aria-label={lang === "tr" ? "Mobil gezinme" : "Mobile navigation"}>
+            <nav id="site-navigation" className="dk-mobile-drawer" aria-label={lang === "tr" ? "Mobil menü" : "Mobile menu"}>
               <ul className="dk-mobile-list">
                 {ALL_NAV_LINKS.map(item => (
                   <li key={item.to}>
@@ -411,10 +395,6 @@ export default function Navbar() {
                 <button type="button" className="dk-nav-outline-btn" onClick={toggleLanguage}>
                   <Icon name="globe" />
                   <span>{lang === "tr" ? "English" : "Türkçe"}</span>
-                </button>
-                <button type="button" className="dk-nav-outline-btn" onClick={toggleTheme}>
-                  <Icon name={isDark ? "sun" : "moon"} />
-                  <span>{isDark ? (lang === "tr" ? "Açık" : "Light") : (lang === "tr" ? "Koyu" : "Dark")}</span>
                 </button>
               </div>
             </nav>
