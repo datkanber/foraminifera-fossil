@@ -1,8 +1,6 @@
 import { useState, useEffect } from "react";
 import PageHero from "../components/ms/PageHero";
 import "../styles/pages/fossils.css";
-import ceratiteIcon from "../assets/johnny-automatic-ceratite.svg";
-import foraminiferaIcon from "../assets/foraminifera.svg";
 import foram1 from "../assets/images/foram1-cutout.png";
 import TaxonProfileCard from "../components/TaxonProfileCard";
 import { useLanguage } from "../contexts/LanguageContext";
@@ -110,28 +108,137 @@ function Fossils() {
 }
 
 // ─── MODE SELECTOR ──────────────────────────────────────────────────────────
+function WizardPreviewGraphic({ lang }) {
+  return (
+    <svg className="mode-visual-svg" viewBox="0 0 380 124" fill="none" aria-hidden="true">
+      {/* Planispiral foraminifera specimen on left */}
+      <g transform="translate(56, 62)">
+        <circle cx="0" cy="0" r="34" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.16)" strokeWidth="1" />
+        <path
+          d="M 0 0 C 4 -4, 10 -3, 10 3 C 10 10, 1 14, -6 12 C -15 9, -19 -2, -14 -12 C -8 -23, 8 -27, 19 -19 C 30 -10, 32 9, 22 22 C 11 33, -10 34, -24 22"
+          stroke="#FFFFFF"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+        />
+        <path d="M 10 3 L 24 8 M -6 12 L -14 26 M -14 -12 L -28 -16 M 19 -19 L 26 -24" stroke="rgba(255,255,255,0.45)" strokeWidth="1" strokeLinecap="round" />
+        <circle cx="0" cy="0" r="2.6" fill="#3FCF8E" />
+      </g>
+
+      {/* Branching dichotomous paths */}
+      <path d="M 96 62 H 134 C 146 62, 146 34, 162 34 H 184" stroke="#5065F6" strokeWidth="1.6" />
+      <path d="M 134 62 C 146 62, 146 90, 162 90 H 184" stroke="rgba(255,255,255,0.22)" strokeWidth="1.2" strokeDasharray="3 3" />
+      <path d="M 254 34 H 286" stroke="#3FCF8E" strokeWidth="1.6" />
+
+      {/* Active decision node 1 */}
+      <rect x="184" y="20" width="70" height="28" rx="6" fill="rgba(80,101,246,0.18)" stroke="#5065F6" strokeWidth="1.2" />
+      <text x="219" y="38" textAnchor="middle" fill="#FFFFFF" fontFamily="Geist Mono, monospace" fontSize="9.5" fontWeight="600">
+        {lang === "tr" ? "SARILIM" : "COILING"}
+      </text>
+
+      {/* Neutral branch node */}
+      <rect x="184" y="76" width="70" height="28" rx="6" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.18)" strokeWidth="1" />
+      <text x="219" y="94" textAnchor="middle" fill="rgba(255,255,255,0.52)" fontFamily="Geist Mono, monospace" fontSize="9.5">
+        {lang === "tr" ? "NÖTR / ?" : "NEUTRAL"}
+      </text>
+
+      {/* Confirmed genus outcome pill */}
+      <rect x="286" y="18" width="78" height="32" rx="7" fill="rgba(63,207,142,0.16)" stroke="#3FCF8E" strokeWidth="1.25" />
+      <circle cx="299" cy="34" r="3.5" fill="#3FCF8E" />
+      <text x="331" y="38" textAnchor="middle" fill="#FFFFFF" fontFamily="Geist Mono, monospace" fontSize="9.5" fontWeight="600">
+        {lang === "tr" ? "CİNS ✓" : "GENUS ✓"}
+      </text>
+    </svg>
+  );
+}
+
+function ScoringPreviewGraphic({ lang }) {
+  return (
+    <svg className="mode-visual-svg" viewBox="0 0 380 124" fill="none" aria-hidden="true">
+      {/* Chambered discoid/fusiform foraminifera specimen on left */}
+      <g transform="translate(56, 62)">
+        <circle cx="0" cy="0" r="32" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.22)" strokeWidth="1.2" />
+        <circle cx="0" cy="0" r="21" stroke="#FFFFFF" strokeWidth="1.4" />
+        <circle cx="0" cy="0" r="10" stroke="rgba(255,255,255,0.7)" strokeWidth="1.2" />
+        <circle cx="0" cy="0" r="3.5" fill="#C7CCFF" />
+        <path d="M 0 -32 V -21 M 0 21 V 32 M -32 0 H -21 M 21 0 H 32 M -22 -22 L -15 -15 M 15 15 L 22 22 M 22 -22 L 15 -15 M -15 15 L -22 22" stroke="rgba(255,255,255,0.48)" strokeWidth="1" />
+      </g>
+
+      {/* Evidence-weighted M / D / S scoring bars */}
+      <g transform="translate(114, 22)">
+        {/* Row M */}
+        <rect x="0" y="0" width="24" height="18" rx="4" fill="rgba(63,207,142,0.2)" stroke="#3FCF8E" strokeWidth="1" />
+        <text x="12" y="12.5" textAnchor="middle" fill="#3FCF8E" fontFamily="Geist Mono, monospace" fontSize="9.5" fontWeight="700">M</text>
+        <rect x="34" y="5" width="176" height="8" rx="4" fill="rgba(255,255,255,0.08)" />
+        <rect x="34" y="5" width="154" height="8" rx="4" fill="#3FCF8E" />
+        <text x="220" y="12.5" fill="#FFFFFF" fontFamily="Geist Mono, monospace" fontSize="10" fontWeight="600">+5</text>
+
+        {/* Row D */}
+        <rect x="0" y="30" width="24" height="18" rx="4" fill="rgba(80,101,246,0.24)" stroke="#8F9EFF" strokeWidth="1" />
+        <text x="12" y="42.5" textAnchor="middle" fill="#C7CCFF" fontFamily="Geist Mono, monospace" fontSize="9.5" fontWeight="700">D</text>
+        <rect x="34" y="35" width="176" height="8" rx="4" fill="rgba(255,255,255,0.08)" />
+        <rect x="34" y="35" width="136" height="8" rx="4" fill="#5065F6" />
+        <text x="220" y="42.5" fill="#FFFFFF" fontFamily="Geist Mono, monospace" fontSize="10" fontWeight="600">+8</text>
+
+        {/* Row S */}
+        <rect x="0" y="60" width="24" height="18" rx="4" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.28)" strokeWidth="1" />
+        <text x="12" y="72.5" textAnchor="middle" fill="#FFFFFF" fontFamily="Geist Mono, monospace" fontSize="9.5" fontWeight="600">S</text>
+        <rect x="34" y="65" width="176" height="8" rx="4" fill="rgba(255,255,255,0.08)" />
+        <rect x="34" y="65" width="108" height="8" rx="4" fill="rgba(255,255,255,0.68)" />
+        <text x="220" y="72.5" fill="rgba(255,255,255,0.75)" fontFamily="Geist Mono, monospace" fontSize="10">
+          {lang === "tr" ? "+6" : "+6"}
+        </text>
+      </g>
+    </svg>
+  );
+}
+
+function LedgerFossilIcon({ kind }) {
+  return (
+    <svg className="mode-ledger-icon" viewBox="0 0 28 28" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {kind === "agg" && (
+        <path d="M 14 14 C 15.8 12.2, 18.5 13, 18.5 15.5 C 18.5 18.8, 14.2 20.5, 11 19.2 C 7.2 17.6, 6.2 12.4, 8.6 8.8 C 11.4 4.8, 17.6 4.4, 21.4 8.2 C 25 11.8, 24.8 18.4, 20.4 22.2" />
+      )}
+      {kind === "porc" && (
+        <>
+          <path d="M 4 14 Q 14 5, 24 14 Q 14 23, 4 14 Z" />
+          <path d="M 7 14 Q 14 10, 21 14 M 7 14 Q 14 18, 21 14" strokeWidth="1.1" />
+        </>
+      )}
+      {kind === "hya" && (
+        <>
+          <circle cx="14" cy="14" r="9.5" />
+          <circle cx="14" cy="14" r="5.5" />
+          <circle cx="14" cy="14" r="2" fill="currentColor" stroke="none" />
+        </>
+      )}
+      {kind === "rules" && (
+        <>
+          <rect x="4.5" y="5.5" width="19" height="17" rx="3" />
+          <path d="M 9 11 H 19 M 9 15 H 16 M 9 19 H 13" />
+        </>
+      )}
+    </svg>
+  );
+}
+
 function ModeSelector({ onSelect }) {
   const { lang, t } = useLanguage();
   return (
     <div className="mode-workbench">
       <div className="mode-selector">
         <button className="mode-card" onClick={() => onSelect("wizard")}>
-          <span className="mode-card-bar" aria-hidden="true">
-            <span className="mode-card-kicker">
-              {lang === "tr" ? "ARAÇ 01 · DİKOTOMİK ANAHTAR" : "INSTRUMENT 01 · DICHOTOMOUS KEY"}
+          <span className="mode-card-visual" aria-hidden="true">
+            <span className="mode-card-bar">
+              <span className="mode-card-kicker">
+                {lang === "tr" ? "01 · DİKOTOMİK ANAHTAR" : "01 · DICHOTOMOUS KEY"}
+              </span>
+              <span className="mode-card-pill mode-card-pill--green">
+                {lang === "tr" ? "78 DÜĞÜM" : "78 NODES"}
+              </span>
             </span>
-            <span className="mode-card-step">01</span>
+            <WizardPreviewGraphic lang={lang} />
           </span>
           <span className="mode-card-body">
-            <span className="mode-icon-frame" aria-hidden="true">
-              <img
-                src={ceratiteIcon}
-                alt=""
-                className="mode-icon-svg"
-                width="48"
-                height="48"
-              />
-            </span>
             <strong>{t("mode.wizard.title")}</strong>
             <span className="mode-card-description">{t("mode.wizard.desc")}</span>
             <span className="mode-card-steps-preview" aria-hidden="true">
@@ -149,22 +256,18 @@ function ModeSelector({ onSelect }) {
         </button>
 
         <button className="mode-card" onClick={() => onSelect("scoring")}>
-          <span className="mode-card-bar" aria-hidden="true">
-            <span className="mode-card-kicker">
-              {lang === "tr" ? "ARAÇ 02 · KANIT AĞIRLIKLI MATRİS" : "INSTRUMENT 02 · EVIDENCE MATRIX"}
+          <span className="mode-card-visual" aria-hidden="true">
+            <span className="mode-card-bar">
+              <span className="mode-card-kicker">
+                {lang === "tr" ? "02 · KANIT AĞIRLIKLI MATRİS" : "02 · EVIDENCE MATRIX"}
+              </span>
+              <span className="mode-card-pill mode-card-pill--lavender">
+                {lang === "tr" ? "21 KARAKTER" : "21 CHARS"}
+              </span>
             </span>
-            <span className="mode-card-step">02</span>
+            <ScoringPreviewGraphic lang={lang} />
           </span>
           <span className="mode-card-body">
-            <span className="mode-icon-frame" aria-hidden="true">
-              <img
-                src={foraminiferaIcon}
-                alt=""
-                className="mode-icon-svg"
-                width="48"
-                height="48"
-              />
-            </span>
             <strong>{t("mode.scoring.title")}</strong>
             <span className="mode-card-description">{t("mode.scoring.desc")}</span>
             <span className="mode-card-steps-preview" aria-hidden="true">
@@ -184,20 +287,44 @@ function ModeSelector({ onSelect }) {
 
       <dl className="mode-scope-ledger" aria-label={lang === "tr" ? "Tanı ontolojisi kapsamı" : "Diagnostic ontology scope"}>
         <div>
-          <dt>{lang === "tr" ? "Aglütinat Modülü" : "Agglutinated Module"}</dt>
-          <dd>25 {lang === "tr" ? "Cins" : "Genera"}</dd>
+          <span className="mode-ledger-head">
+            <LedgerFossilIcon kind="agg" />
+            <dt>{lang === "tr" ? "Aglütinat Modülü" : "Agglutinated Module"}</dt>
+          </span>
+          <dd>
+            <span className="mode-ledger-num">25</span>
+            <span className="mode-ledger-unit">{lang === "tr" ? "Cins" : "Genera"}</span>
+          </dd>
         </div>
         <div>
-          <dt>{lang === "tr" ? "Porselen Modülü" : "Porcelaneous Module"}</dt>
-          <dd>25 {lang === "tr" ? "Cins" : "Genera"}</dd>
+          <span className="mode-ledger-head">
+            <LedgerFossilIcon kind="porc" />
+            <dt>{lang === "tr" ? "Porselen Modülü" : "Porcelaneous Module"}</dt>
+          </span>
+          <dd>
+            <span className="mode-ledger-num">25</span>
+            <span className="mode-ledger-unit">{lang === "tr" ? "Cins" : "Genera"}</span>
+          </dd>
         </div>
         <div>
-          <dt>{lang === "tr" ? "Hiyalin Modülü" : "Hyaline Module"}</dt>
-          <dd>25 {lang === "tr" ? "Cins" : "Genera"}</dd>
+          <span className="mode-ledger-head">
+            <LedgerFossilIcon kind="hya" />
+            <dt>{lang === "tr" ? "Hiyalin Modülü" : "Hyaline Module"}</dt>
+          </span>
+          <dd>
+            <span className="mode-ledger-num">25</span>
+            <span className="mode-ledger-unit">{lang === "tr" ? "Cins" : "Genera"}</span>
+          </dd>
         </div>
         <div>
-          <dt>{lang === "tr" ? "Kural & Sözlük" : "Rules & Vocabulary"}</dt>
-          <dd>708 {lang === "tr" ? "Kural · 21 CHR" : "Rules · 21 CHR"}</dd>
+          <span className="mode-ledger-head">
+            <LedgerFossilIcon kind="rules" />
+            <dt>{lang === "tr" ? "Kural & Sözlük" : "Rules & Vocabulary"}</dt>
+          </span>
+          <dd>
+            <span className="mode-ledger-num">708</span>
+            <span className="mode-ledger-unit">{lang === "tr" ? "Kural · 21 CHR" : "Rules · 21 CHR"}</span>
+          </dd>
         </div>
       </dl>
     </div>

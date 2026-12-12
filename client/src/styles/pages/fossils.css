@@ -10,7 +10,7 @@
   background-color: var(--color-background);
 }
 
-/* ─── MODE SELECTOR (LABORATORY INSTRUMENT CONSOLE) ─────────────────────── */
+/* ─── MODE SELECTOR (HIGH-CONTRAST INSTRUMENT CARDS) ────────────────────── */
 .mode-workbench {
   display: flex;
   flex-direction: column;
@@ -29,22 +29,22 @@
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   padding: 0;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-card);
   cursor: pointer;
   display: flex;
   flex-direction: column;
   align-items: stretch;
   gap: 0;
-  transition: border-color var(--motion-hover) var(--ease-easy),
-    transform var(--motion-hover) var(--ease-decelerate-max),
-    box-shadow var(--motion-hover) var(--ease-decelerate-max);
+  transition: border-color 180ms ease,
+    transform 200ms var(--ease-decelerate-max),
+    box-shadow 200ms var(--ease-decelerate-max);
   font-family: inherit;
   text-align: left;
   box-shadow: var(--shadow-4);
 }
 
 .mode-card:hover {
-  border-color: var(--color-primary);
+  border-color: rgba(80, 101, 246, 0.45);
   box-shadow: var(--shadow-16);
   transform: translateY(-3px);
 }
@@ -58,32 +58,61 @@
   transform: translateY(0);
 }
 
+.mode-card-visual {
+  display: flex;
+  flex-direction: column;
+  background-color: #141417;
+  background-image:
+    radial-gradient(ellipse 65% 80% at 85% 0%, rgba(80, 101, 246, 0.14), transparent 65%),
+    var(--dot-grid-dark);
+  background-size: 100% 100%, 18px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 16px 22px 18px;
+  gap: 10px;
+}
+
 .mode-card-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 12px 22px;
-  background-color: #1D1D1D;
-  background-image: var(--dot-grid-dark);
-  background-size: 16px 16px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .mode-card-kicker {
   font-family: var(--font-mono);
   font-size: 10.5px;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: 0.1em;
-  color: var(--accent-lavender);
+  color: rgba(255, 255, 255, 0.6);
 }
 
-.mode-card-step {
-  color: rgba(255, 255, 255, 0.55);
+.mode-card-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 600;
-  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+}
+
+.mode-card-pill--green {
+  border: 1px solid rgba(63, 207, 142, 0.32);
+  background: rgba(63, 207, 142, 0.12);
+  color: #6CE4AC;
+}
+
+.mode-card-pill--lavender {
+  border: 1px solid rgba(199, 204, 255, 0.34);
+  background: rgba(80, 101, 246, 0.22);
+  color: #D2D6FF;
+}
+
+.mode-visual-svg {
+  display: block;
+  width: 100%;
+  height: 118px;
 }
 
 .mode-card-body {
@@ -91,55 +120,23 @@
   flex: 1;
   flex-direction: column;
   align-items: flex-start;
-  gap: 14px;
-  padding: 28px 28px 24px;
-}
-
-.mode-icon-frame {
-  display: grid;
-  place-items: center;
-  flex: 0 0 auto;
-  width: 52px;
-  height: 52px;
-  padding: 8px;
-  border: 1px solid var(--color-border);
-  border-radius: 10px;
-  background: var(--color-surface-subtle);
-  transition: border-color var(--motion-btn) ease, background-color var(--motion-btn) ease;
-}
-
-.mode-card:hover .mode-icon-frame {
-  border-color: var(--primary);
-  background: var(--primary-soft);
-  transform: none;
-}
-
-.mode-icon-svg {
-  width: 32px;
-  height: 32px;
-  max-width: 100%;
-  object-fit: contain;
-  display: block;
-  filter: brightness(0) saturate(100%) invert(35%) sepia(83%) saturate(2600%) hue-rotate(224deg) brightness(98%) contrast(96%);
-}
-
-:root[data-theme="dark"] .mode-icon-svg {
-  filter: brightness(0) saturate(100%) invert(82%) sepia(18%) saturate(900%) hue-rotate(205deg) brightness(102%) contrast(98%);
+  gap: 10px;
+  padding: 26px 26px 22px;
 }
 
 .mode-card strong {
   font-family: var(--font-display);
-  font-size: 24px;
-  font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 1.18;
+  letter-spacing: -0.024em;
   color: var(--color-text);
 }
 
 .mode-card-description {
   font-size: 14.5px;
   color: var(--color-text-muted);
-  line-height: 1.65;
+  line-height: 1.62;
 }
 
 .mode-card-steps-preview {
@@ -147,10 +144,10 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
-  margin-top: 6px;
+  margin-top: 8px;
   padding-top: 14px;
   width: 100%;
-  border-top: 1px dashed var(--color-border-subtle);
+  border-top: 1px solid var(--color-border-subtle);
   font-family: var(--font-mono);
   font-size: 11px;
   color: var(--color-text-muted);
@@ -165,16 +162,16 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 14px 24px;
+  padding: 15px 26px;
   border-top: 1px solid var(--color-border);
   background: var(--color-surface-subtle);
   color: var(--color-text);
   font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 500;
+  font-size: 11.5px;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  transition: background-color var(--motion-btn) ease, color var(--motion-btn) ease;
+  transition: background-color 150ms ease, color 150ms ease;
 }
 
 .mode-card:hover .mode-card-action {
@@ -193,12 +190,29 @@
 }
 
 .mode-scope-ledger > div {
-  padding: 16px 20px;
+  padding: 20px 22px;
   border-right: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
 .mode-scope-ledger > div:last-child {
   border-right: 0;
+}
+
+.mode-ledger-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.mode-ledger-icon {
+  width: 22px;
+  height: 22px;
+  color: var(--color-text);
+  flex-shrink: 0;
+  opacity: 0.78;
 }
 
 .mode-scope-ledger dt {
@@ -211,13 +225,28 @@
 }
 
 .mode-scope-ledger dd {
-  margin: 6px 0 0;
-  font-family: var(--font-display);
-  font-size: 21px;
-  font-weight: 400;
-  letter-spacing: -0.02em;
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
   color: var(--color-text);
   font-variant-numeric: tabular-nums;
+}
+
+.mode-ledger-num {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--color-text);
+}
+
+.mode-ledger-unit {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
 }
 
 /* ─── SHARED NAV ────────────────────────────────────────────────────────── */

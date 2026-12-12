@@ -824,25 +824,24 @@ a.ms-card:hover,
   color: #FFFFFF;
 }
 
-/* ── Subpage Dark Ink Masthead Hero (PageHero — props untouched!) ── */
+/* ── Subpage Dark Obsidian Masthead Hero (Rounded bottom matching Home Hero) ── */
 .ms-page-hero {
   position: relative;
   overflow: hidden;
   color-scheme: dark;
   background-color: var(--bg-ink);
-  background-image:
-    radial-gradient(ellipse 58% 65% at 88% 12%, rgba(80, 101, 246, 0.2), transparent 64%),
-    var(--dot-grid-dark);
-  background-size: 100% 100%, 22px 22px;
+  background-image: var(--dot-grid-dark);
+  background-size: 24px 24px;
   border-bottom: 0;
+  border-radius: 0 0 40px 40px;
   color: #FFFFFF;
-  padding-top: calc(var(--header-height) + 18px);
-  padding-bottom: 56px;
+  padding-top: calc(var(--header-height) + 22px);
+  padding-bottom: 44px;
 }
 
 .ms-page-hero--compact {
-  padding-top: calc(var(--header-height) + 10px);
-  padding-bottom: 48px;
+  padding-top: calc(var(--header-height) + 14px);
+  padding-bottom: 34px;
 }
 
 .ms-page-hero-inner {
@@ -927,14 +926,14 @@ a.ms-card:hover,
   color: rgba(255, 255, 255, 0.55);
 }
 
-/* Subpages overlap PageHero with a crisp 48px cream sheet automatically */
+/* Subpage body flows seamlessly on warm cream directly below rounded-bottom PageHero */
 .ms-page-hero + .ms-section {
   position: relative;
-  z-index: 2;
-  margin-top: -36px;
-  border-radius: 40px 40px 0 0;
+  z-index: 1;
+  margin-top: 0;
+  border-radius: 0;
   background: var(--color-background);
-  border-top: 1px solid var(--color-border);
+  border-top: 0;
   padding-top: clamp(32px, 4vw, 52px);
 }
 
@@ -1042,9 +1041,8 @@ a.ms-card:hover,
     padding-bottom: calc(var(--section-space) + 32px);
   }
 
-  .ms-page-hero + .ms-section {
-    border-radius: 28px 28px 0 0;
-    margin-top: -24px;
+  .ms-page-hero {
+    border-radius: 0 0 28px 28px;
   }
 }
 
