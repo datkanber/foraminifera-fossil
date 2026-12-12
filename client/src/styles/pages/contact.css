@@ -44,20 +44,21 @@
   justify-content: center;
   width: 44px;
   height: 44px;
-  border: 1px solid var(--color-icon-border);
-  border-radius: var(--radius-md);
-  background: var(--color-icon-surface);
-  color: var(--color-accent-text);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  background: #141417;
+  color: #FFFFFF;
   margin-bottom: 20px;
-  transition: background-color var(--motion-hover) var(--ease-easy),
-    border-color var(--motion-hover) var(--ease-easy),
-    color var(--motion-hover) var(--ease-easy);
+  transition: background-color 150ms ease,
+    border-color 150ms ease,
+    transform 180ms var(--ease-decelerate-max);
 }
 
 .ms-contact-card:hover .ms-contact-icon-wrap {
   background: var(--color-primary);
   border-color: var(--color-primary);
-  color: #ffffff;
+  color: #FFFFFF;
+  transform: translateY(-2px);
 }
 
 .ms-contact-icon-wrap svg {

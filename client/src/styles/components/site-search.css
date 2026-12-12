@@ -11,16 +11,22 @@
 }
 
 .site-search-dialog {
-  width: min(720px, calc(100% - 32px));
-  max-height: min(740px, calc(100dvh - 64px));
-  margin: max(24px, 10vh) auto 48px;
+  width: min(680px, calc(100% - 32px));
+  max-height: min(720px, calc(100dvh - 64px));
+  margin: max(24px, 11vh) auto 48px;
   padding: 26px 28px;
-  border: 1px solid var(--color-border);
-  border-radius: 14px;
-  background: var(--color-surface);
-  box-shadow: var(--shadow-28);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 16px;
+  background: rgba(20, 20, 23, 0.96);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  color: #FFFFFF;
+  color-scheme: dark;
+  box-shadow:
+    0 28px 80px rgba(0, 0, 0, 0.62),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
   overscroll-behavior: contain;
-  animation: dk-dialog-in 220ms var(--ease-decelerate-max) both;
+  animation: dk-dialog-in 200ms var(--ease-decelerate-max) both;
 }
 
 @keyframes dk-dialog-in {
@@ -29,8 +35,8 @@
 }
 
 .site-search-dialog::backdrop {
-  background: rgba(17, 17, 17, 0.56);
-  backdrop-filter: blur(8px);
+  background: rgba(8, 8, 10, 0.68);
+  backdrop-filter: blur(10px);
 }
 
 .site-search-dialog-heading {
@@ -326,6 +332,107 @@
 .taxon-search-selection > h3 {
   margin-bottom: 12px;
   font-size: 22px;
+}
+
+/* ── Dark Obsidian Command-Palette Overrides (must follow base light rules) ── */
+.site-search-dialog h2 {
+  color: #FFFFFF;
+}
+
+.site-search-dialog .site-search-close {
+  border-color: rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.site-search-dialog .site-search-close:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #FFFFFF;
+}
+
+.site-search-dialog .site-search-form input {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.05);
+  color: #FFFFFF;
+}
+
+.site-search-dialog .site-search-form input::placeholder {
+  color: rgba(255, 255, 255, 0.44);
+}
+
+.site-search-dialog .site-search-form input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(80, 101, 246, 0.28);
+}
+
+.site-search-dialog .site-search-filters button {
+  border-color: rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.site-search-dialog .site-search-filters button:hover {
+  border-color: rgba(255, 255, 255, 0.34);
+  color: #FFFFFF;
+}
+
+.site-search-dialog .site-search-filters button[aria-pressed="true"] {
+  border-color: #FFFFFF;
+  background: #FFFFFF;
+  color: #111113;
+}
+
+.site-search-dialog .site-search-popular > span,
+.site-search-dialog .site-search-status {
+  color: rgba(255, 255, 255, 0.54);
+}
+
+.site-search-dialog .site-search-status button {
+  border-color: rgba(255, 255, 255, 0.18);
+  color: var(--accent-lavender);
+}
+
+.site-search-dialog .site-search-popular button {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.site-search-dialog .site-search-popular button:hover {
+  border-color: var(--primary);
+  background: rgba(80, 101, 246, 0.24);
+  color: #FFFFFF;
+}
+
+.site-search-dialog .site-search-results li {
+  border-color: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.site-search-dialog .site-search-results li:hover {
+  border-color: rgba(199, 204, 255, 0.42);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.site-search-dialog .site-search-result-type {
+  color: var(--accent-lavender);
+}
+
+.site-search-dialog .site-search-result-title {
+  color: #FFFFFF;
+}
+
+.site-search-dialog .site-search-result-description {
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.site-search-dialog .site-search-view-all {
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+}
+
+.site-search-dialog .site-search-view-all:hover {
+  border-color: var(--accent-lavender);
+  color: var(--accent-lavender);
 }
 
 @media (max-width: 599px) {

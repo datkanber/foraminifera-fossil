@@ -939,13 +939,70 @@ function ScoringMode({ onBack, onSwitchMode }) {
 
         {/* Right: results */}
         <div className="scoring-results">
-          {!scoreResult && !loading && !error && (
-            <div className="no-results">
-              {Object.keys(observations).length === 0
-                ? (lang === 'tr' ? "Gözlem seçin ve puanlama yapın." : "Select observations and calculate score.")
-                : (lang === 'tr' ? `${Object.keys(observations).filter(k => k !== "CHR_01" && k !== "CHR_21" && (observations[k]?.state === "PRESENT" || observations[k]?.state === "ABSENT")).length} aktif gözlem seçildi — Puanla butonuna tıklayın.` : `${Object.keys(observations).filter(k => k !== "CHR_01" && k !== "CHR_21" && (observations[k]?.state === "PRESENT" || observations[k]?.state === "ABSENT")).length} active observations selected — Click Score.`)}
-            </div>
-          )}
+          {!scoreResult && !loading && !error && (() => {
+            const totalSelected = Object.keys(observations).length;
+            const activeCount = Object.keys(observations).filter(
+              (k) => k !== "CHR_01" && k !== "CHR_21" && (observations[k]?.state === "PRESENT" || observations[k]?.state === "ABSENT")
+            ).length;
+            return (
+              <div className="no-results scoring-guide-card">
+                <div className="scoring-guide-banner">
+                  <span className="scoring-guide-kicker">
+                    {lang === "tr" ? "KANIT AĞIRLIKLI PUANLAMA MOTORU" : "EVIDENCE-WEIGHTED SCORING ENGINE"}
+                  </span>
+                  <span className={`scoring-guide-count${totalSelected > 0 ? " is-active" : ""}`}>
+                    {totalSelected} / {CHR_LIST.length} {lang === "tr" ? "SEÇİLDİ" : "SELECTED"}
+                  </span>
+                </div>
+
+                <div className="scoring-guide-body">
+                  <h3>
+                    {totalSelected === 0
+                      ? (lang === "tr" ? "Gözlemlerinizi soldan seçerek başlayın" : "Select morphological traits on the left to begin")
+                      : (lang === "tr"
+                        ? `${activeCount} aktif gözlem hazır — puanlamayı çalıştırabilirsiniz`
+                        : `${activeCount} active observations ready — run scoring`)}
+                  </h3>
+                  <p>
+                    {lang === "tr"
+                      ? "75 bentik foraminifer cinsi; zorunlu (M), tanısal (D) ve destekleyici (S) kurallarla değerlendirilir. Gözlenemeyen veya emin olunmayan karakterler ceza puanı üretmez."
+                      : "All 75 benthic foraminifera genera are evaluated across mandatory (M), diagnostic (D), and supporting (S) rules. Unobservable or uncertain traits remain neutral."}
+                  </p>
+
+                  <div className="scoring-weight-grid">
+                    <div className="scoring-weight-pill">
+                      <span className="sw-badge sw-badge--m">M</span>
+                      <div>
+                        <strong>{lang === "tr" ? "Zorunlu Kural" : "Mandatory"}</strong>
+                        <span>{lang === "tr" ? "+5 puan · çelişkide eler" : "+5 pts · excludes on conflict"}</span>
+                      </div>
+                    </div>
+                    <div className="scoring-weight-pill">
+                      <span className="sw-badge sw-badge--d">D</span>
+                      <div>
+                        <strong>{lang === "tr" ? "Tanısal Kural" : "Diagnostic"}</strong>
+                        <span>{lang === "tr" ? "+8 puan · yüksek ayırt edicilik" : "+8 pts · high specificity"}</span>
+                      </div>
+                    </div>
+                    <div className="scoring-weight-pill">
+                      <span className="sw-badge sw-badge--s">S</span>
+                      <div>
+                        <strong>{lang === "tr" ? "Destekleyici" : "Supporting"}</strong>
+                        <span>{lang === "tr" ? "+6 puan · ek doğrulama" : "+6 pts · corroborating"}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {totalSelected > 0 && (
+                    <button type="button" className="dk-btn scoring-guide-run" onClick={handleScore} disabled={loading}>
+                      <span>{t("btn.score")}</span>
+                      <span aria-hidden="true">→</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+            );
+          })()}
           {loading && <div className="wizard-loading"><span className="spinner" /> {lang === 'tr' ? "Puanlanıyor..." : "Scoring..."}</div>}
           {error   && <div className="wizard-error">{error}</div>}
           {scoreResult && !loading && <ScoreResult data={scoreResult} />}

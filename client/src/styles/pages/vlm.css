@@ -484,8 +484,8 @@
   padding: 28px;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-left: 3px solid var(--primary);
   border-radius: var(--radius-card);
+  box-shadow: var(--shadow-4);
 }
 
 .vlm-access-badge {
@@ -529,18 +529,21 @@
   display: grid;
   gap: 12px;
   margin: 0;
-  padding: 18px 20px;
-  background: var(--ms-gray-20);
-  border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius-md);
+  padding: 20px 22px;
+  background-color: #141417;
+  background-image: var(--dot-grid-dark);
+  background-size: 18px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  color: #FFFFFF;
 }
 
 .vlm-access-meta > div {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
   padding-bottom: 10px;
-  border-bottom: 1px solid var(--color-border-subtle);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .vlm-access-meta > div:last-child {
@@ -549,16 +552,19 @@
 }
 
 .vlm-access-meta dt {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.52);
 }
 
 .vlm-access-meta dd {
   margin: 0;
   font-size: 14px;
-  font-weight: 600;
-  color: var(--color-text);
+  font-weight: 500;
+  color: #FFFFFF;
 }
 
 /* ── Locked left form preview ── */

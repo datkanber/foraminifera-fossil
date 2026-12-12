@@ -11,28 +11,14 @@
   position: relative;
   overflow: hidden;
   color-scheme: dark;
-  padding-top: calc(var(--header-height) + 18px);
-  padding-bottom: 84px;
+  padding-top: calc(var(--header-height) + 22px);
+  padding-bottom: 48px;
+  border-radius: 0 0 40px 40px;
   background-color: var(--bg-ink);
-  background-image:
-    radial-gradient(ellipse 58% 65% at 88% 12%, rgba(80, 101, 246, 0.2), transparent 64%),
-    var(--dot-grid-dark);
-  background-size: 100% 100%, 22px 22px;
+  background-image: var(--dot-grid-dark);
+  background-size: 24px 24px;
   border-bottom: 0;
   color: #FFFFFF;
-}
-
-.ms-news-hero::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 38px;
-  border-radius: var(--radius-section-sm) var(--radius-section-sm) 0 0;
-  border-top: 1px solid var(--color-border-subtle);
-  background: var(--color-background);
-  pointer-events: none;
 }
 
 .ms-news-hero .stone-event-date {

@@ -40,14 +40,43 @@
   color: var(--ms-gray-190);
 }
 
-.ms-about-highlight-card {
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-card);
-  background: var(--color-surface);
+.ms-card.ms-about-highlight-card,
+.ms-card.ms-about-highlight-card:hover {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  background-color: #141417;
+  background-image:
+    radial-gradient(ellipse 65% 75% at 90% 0%, rgba(80, 101, 246, 0.18), transparent 64%),
+    var(--dot-grid-dark);
+  background-size: 100% 100%, 20px 20px;
+  color: #FFFFFF;
+  color-scheme: dark;
+  box-shadow: var(--shadow-dark-card);
+  transform: none;
 }
 
-.ms-about-highlight-card .ms-card-body {
+.ms-card.ms-about-highlight-card .ms-card-body {
   padding: 32px 28px;
+  background: transparent;
+}
+
+.ms-card.ms-about-highlight-card .ms-eyebrow,
+.ms-card.ms-about-highlight-card .ms-badge.ms-badge--neutral {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--accent-lavender);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ms-card.ms-about-highlight-card .ms-card-title {
+  color: #FFFFFF;
+}
+
+.ms-card.ms-about-highlight-card .ms-card-text {
+  color: rgba(255, 255, 255, 0.68);
 }
 
 .ms-about-pillar-card {
@@ -67,9 +96,9 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
-  margin-top: 24px;
-  padding-top: 20px;
-  border-top: 1px solid var(--ms-gray-40);
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .ms-about-stat {
@@ -79,17 +108,21 @@
 
 .ms-about-stat strong {
   font-family: var(--font-display);
-  font-size: 34px;
-  font-weight: 500;
-  color: var(--color-accent-text);
-  line-height: 1.08;
+  font-size: 36px;
+  font-weight: 300;
+  color: #FFFFFF;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
 }
 
 .ms-about-stat span {
-  font-size: 12px;
-  color: var(--ms-gray-130);
-  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-lavender);
+  margin-top: 6px;
 }
 
 .ms-about-features-section {
