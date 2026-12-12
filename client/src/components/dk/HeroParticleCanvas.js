@@ -1,10 +1,5 @@
 import { useEffect, useRef } from "react";
 
-const GLYPHS = [
-  "a", "c", "d", "e", "f", "g", "i", "m", "n", "o", "r", "s", "t", "u", "v", "x",
-  "0", "1", "2", "3", "7", "8", "·", "·", ":", "+", "×",
-];
-
 function mulberry32(seed) {
   let a = seed >>> 0;
   return function next() {
@@ -17,12 +12,175 @@ function mulberry32(seed) {
 }
 
 /**
- * Organic 3D ASCII particle ribbon with scroll-driven dispersion/reassembly
- * and subtle pointer repulsion.
+ * Draws one of 6 microscopic benthic foraminifera test archetypes (pure Canvas 2D vector art)
+ * or a subtle pelagic calcite micro-grain.
+ */
+function drawMicroFossil(ctx, type, r, strokeColor, fillColor) {
+  ctx.strokeStyle = strokeColor;
+  ctx.fillStyle = fillColor;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+
+  if (type === 0) {
+    // Planispiral chambered spiral (Nummulites / Amphistegina / Ammodiscus)
+    ctx.lineWidth = 0.95;
+    ctx.beginPath();
+    const turns = 2.15;
+    const steps = 26;
+    for (let s = 0; s <= steps; s += 1) {
+      const frac = s / steps;
+      const theta = frac * Math.PI * 2 * turns;
+      const rad = r * (0.14 + 0.86 * frac);
+      const px = Math.cos(theta) * rad;
+      const py = Math.sin(theta) * rad;
+      if (s === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+
+    // Delicate radial septa along outer whorl
+    ctx.lineWidth = 0.7;
+    const septaCount = 8;
+    for (let k = 0; k < septaCount; k += 1) {
+      const ang = (k / septaCount) * Math.PI * 2;
+      const rIn = r * 0.54;
+      const rOut = r * 0.96;
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(ang) * rIn, Math.sin(ang) * rIn);
+      ctx.quadraticCurveTo(
+        Math.cos(ang + 0.22) * (r * 0.76),
+        Math.sin(ang + 0.22) * (r * 0.76),
+        Math.cos(ang + 0.08) * rOut,
+        Math.sin(ang + 0.08) * rOut
+      );
+      ctx.stroke();
+    }
+    return;
+  }
+
+  if (type === 1) {
+    // Biserial alternating chambers (Textularia / Spiroplectammina)
+    ctx.lineWidth = 0.9;
+    const pairs = 4;
+    for (let k = 0; k < pairs; k += 1) {
+      const y = -r * 0.95 + k * (r * 0.58);
+      const w = r * (0.28 + k * 0.14);
+      const h = r * 0.26;
+      // Left chamber
+      ctx.beginPath();
+      ctx.ellipse(-w * 0.58, y, w * 0.62, h, -0.22, 0, Math.PI * 2);
+      ctx.stroke();
+      // Right offset chamber
+      ctx.beginPath();
+      ctx.ellipse(w * 0.58, y + r * 0.22, w * 0.62, h, 0.22, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    return;
+  }
+
+  if (type === 2) {
+    // Uniserial beaded chamber chain (Nodosaria / Reophax)
+    ctx.lineWidth = 0.92;
+    const radii = [0.22, 0.3, 0.37, 0.42];
+    let cy = -r * 0.95;
+    for (let k = 0; k < radii.length; k += 1) {
+      const cr = r * radii[k];
+      cy += cr;
+      ctx.beginPath();
+      ctx.arc(0, cy, cr, 0, Math.PI * 2);
+      ctx.stroke();
+      cy += cr * 0.88;
+    }
+    return;
+  }
+
+  if (type === 3) {
+    // Fusiform / miliolid elongated shell with internal chamberlet ribs (Alveolina / Borelis)
+    ctx.lineWidth = 0.92;
+    ctx.beginPath();
+    ctx.moveTo(-r * 1.15, 0);
+    ctx.quadraticCurveTo(0, -r * 0.78, r * 1.15, 0);
+    ctx.quadraticCurveTo(0, r * 0.78, -r * 1.15, 0);
+    ctx.closePath();
+    ctx.stroke();
+
+    // Fine internal longitudinal flosculinization ribs
+    ctx.lineWidth = 0.65;
+    ctx.beginPath();
+    ctx.moveTo(-r * 0.96, 0);
+    ctx.quadraticCurveTo(0, -r * 0.36, r * 0.96, 0);
+    ctx.moveTo(-r * 0.96, 0);
+    ctx.quadraticCurveTo(0, r * 0.36, r * 0.96, 0);
+    ctx.stroke();
+    return;
+  }
+
+  if (type === 4) {
+    // Discoid concentric equatorial rings (Discocyclina / Orbitoclypeus)
+    ctx.lineWidth = 0.85;
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 0.95, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 0.58, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 0.24, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Equatorial chamberlet partitions
+    ctx.lineWidth = 0.6;
+    for (let k = 0; k < 6; k += 1) {
+      const ang = (k / 6) * Math.PI * 2;
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(ang) * r * 0.58, Math.sin(ang) * r * 0.58);
+      ctx.lineTo(Math.cos(ang) * r * 0.95, Math.sin(ang) * r * 0.95);
+      ctx.stroke();
+    }
+    return;
+  }
+
+  if (type === 5) {
+    // Stellate / radiating micro-test (Asterocyclina / Rhabdammina)
+    ctx.lineWidth = 0.9;
+    const rays = 5;
+    ctx.beginPath();
+    for (let k = 0; k < rays * 2; k += 1) {
+      const ang = (k / (rays * 2)) * Math.PI * 2 - Math.PI / 2;
+      const rad = k % 2 === 0 ? r * 1.04 : r * 0.44;
+      const px = Math.cos(ang) * rad;
+      const py = Math.sin(ang) * rad;
+      if (k === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 0.2, 0, Math.PI * 2);
+    ctx.stroke();
+    return;
+  }
+
+  // Type 6: Delicate pelagic calcite micro-grain / marine snow speck
+  if (r > 1.7) {
+    ctx.lineWidth = 0.75;
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 0.85, 0, Math.PI * 2);
+    ctx.stroke();
+  } else {
+    ctx.beginPath();
+    ctx.arc(0, 0, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+/**
+ * 3D Microscopic Foraminifera Fossil Current Canvas.
  *
- * - progressRef.current === 0: particles flow inside a twisting central S-curve ribbon.
- * - progressRef.current -> 1: particles smoothly disperse across the full dark viewport
- *   and gracefully converge back into the ribbon when scrolling back up.
+ * - progressRef.current === 0: delicate vector foraminifera shells (planispiral, biserial,
+ *   uniserial, fusiform, discoid, stellate) flow smoothly inside a central 3D S-curve stream.
+ * - progressRef.current -> 1: specimens disperse gracefully across the obsidian viewport
+ *   and re-converge smoothly back into the central fossil stream on scroll-up.
  * - prefers-reduced-motion: renders a single crisp static frame with zero animation loop.
  */
 export default function HeroParticleCanvas({ className = "", progressRef }) {
@@ -45,11 +203,11 @@ export default function HeroParticleCanvas({ className = "", progressRef }) {
     let rafId = 0;
     let isVisible = true;
     let smoothProgress = 0;
-    let particles = [];
+    let specimens = [];
 
     const pointer = { x: -9999, y: -9999, active: false };
 
-    function buildParticles() {
+    function buildSpecimens() {
       const rect = canvas.getBoundingClientRect();
       width = Math.max(320, Math.round(rect.width));
       height = Math.max(360, Math.round(rect.height));
@@ -58,43 +216,56 @@ export default function HeroParticleCanvas({ className = "", progressRef }) {
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const rand = mulberry32(202633);
-      const count = width < 640 ? 220 : width < 1080 ? 320 : 440;
-      const bandWidth = Math.min(width * 0.22, 230);
+      const rand = mulberry32(594780);
+      const count = width < 640 ? 150 : width < 1080 ? 220 : 285;
+      const bandWidth = Math.min(width * 0.23, 240);
 
-      particles = [];
+      specimens = [];
       for (let i = 0; i < count; i += 1) {
-        // Parametric position along the vertical-diagonal S-ribbon
-        const u = rand(); // 0 (top) -> 1 (bottom)
-        // Gaussian-ish radial concentration (denser core, soft wisps outside)
+        const u = rand();
         const spread = (rand() + rand() + rand()) / 3 - 0.5;
         const depth = rand() * 2 - 1; // -1 (far) .. +1 (near)
         const phase = rand() * Math.PI * 2;
-        const driftSpeed = 0.35 + rand() * 0.85;
+        const driftSpeed = 0.28 + rand() * 0.65;
 
-        // Dispersed full-viewport coordinates for scroll explosion
+        // ~60% detailed micro-foraminifera shells (weighted toward spirals & discoids), ~40% calcite dust
+        const roll = rand();
+        let type = 6;
+        if (roll < 0.19) type = 0;       // Planispiral spiral
+        else if (roll < 0.29) type = 1;  // Biserial alternating
+        else if (roll < 0.37) type = 2;  // Uniserial beaded
+        else if (roll < 0.46) type = 3;  // Fusiform Alveolina
+        else if (roll < 0.55) type = 4;  // Discoid Discocyclina
+        else if (roll < 0.62) type = 5;  // Stellate Asterocyclina
+
+        const depthNorm = (depth + 1) * 0.5;
+        const radius =
+          type === 6
+            ? 0.9 + depthNorm * 1.4
+            : 4.4 + depthNorm * 7.6;
+
         const scatterX = (rand() * 1.12 - 0.06) * width;
         const scatterY = (rand() * 1.12 - 0.06) * height;
-        const swirl = (rand() - 0.5) * 180;
+        const swirl = (rand() - 0.5) * 190;
         const burstDelay = rand() * 0.16;
 
-        const isTint = rand() < 0.14;
-        const baseSize = 9 + ((depth + 1) * 0.5) * 4.2;
-
-        particles.push({
+        specimens.push({
           u,
-          spread: spread * bandWidth * (0.75 + Math.sin(u * Math.PI) * 0.45),
+          spread: spread * bandWidth * (0.76 + Math.sin(u * Math.PI) * 0.46),
           depth,
+          depthNorm,
           phase,
           driftSpeed,
+          type,
+          radius,
+          angle: rand() * Math.PI * 2,
+          rotSpeed: (rand() - 0.5) * 0.34,
           scatterX,
           scatterY,
           swirl,
           burstDelay,
-          glyphIdx: Math.floor(rand() * GLYPHS.length),
-          shimmerRate: 0.4 + rand() * 1.2,
-          isTint,
-          baseSize,
+          isAccent: rand() < 0.18,
+          isMint: rand() < 0.08,
           ox: 0,
           oy: 0,
         });
@@ -102,10 +273,9 @@ export default function HeroParticleCanvas({ className = "", progressRef }) {
     }
 
     function ribbonPoint(u, tSec) {
-      // Gentle S-curve descending from top-center-right through center to bottom-center-left
       const spineX =
         width * 0.5 +
-        Math.sin(u * Math.PI * 1.65 - 0.55 + tSec * 0.16) * Math.min(width * 0.085, 118) +
+        Math.sin(u * Math.PI * 1.65 - 0.55 + tSec * 0.14) * Math.min(width * 0.085, 118) +
         (0.5 - u) * Math.min(width * 0.11, 140);
       const spineY = (u * 1.08 - 0.04) * height;
       return { x: spineX, y: spineY };
@@ -122,75 +292,80 @@ export default function HeroParticleCanvas({ className = "", progressRef }) {
       }
 
       const tSec = reducedMotion ? 0 : timeMs * 0.001;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
 
-      for (let i = 0; i < particles.length; i += 1) {
-        const p = particles[i];
+      for (let i = 0; i < specimens.length; i += 1) {
+        const s = specimens[i];
 
-        // Scroll dispersion factor with subtle per-particle stagger
-        const localP = Math.max(0, Math.min(1, (smoothProgress - p.burstDelay) / (1 - p.burstDelay)));
-        const ease = 1 - Math.pow(1 - localP, 2.35);
+        const localP = Math.max(0, Math.min(1, (smoothProgress - s.burstDelay) / (1 - s.burstDelay)));
+        const ease = 1 - Math.pow(1 - localP, 2.3);
 
-        // Animated ribbon base position (organic helical breathing)
-        const flowU = (p.u + tSec * 0.012 * p.driftSpeed) % 1;
+        // Gentle marine-current flow along central S-ribbon
+        const flowU = (s.u + tSec * 0.009 * s.driftSpeed) % 1;
         const spine = ribbonPoint(flowU, tSec);
-        const helixX = Math.cos(p.phase + tSec * 0.55 * p.driftSpeed + flowU * 5.2) * p.spread;
-        const helixY = Math.sin(p.phase + tSec * 0.42 * p.driftSpeed) * 14;
+        const helixX = Math.cos(s.phase + tSec * 0.44 * s.driftSpeed + flowU * 4.8) * s.spread;
+        const helixY = Math.sin(s.phase + tSec * 0.35 * s.driftSpeed) * 14;
         const rx = spine.x + helixX;
         const ry = spine.y + helixY;
 
-        // Curved 3D arc interpolation from ribbon -> scattered full viewport
-        const arc = Math.sin(ease * Math.PI) * p.swirl;
-        let x = rx + (p.scatterX - rx) * ease + arc * 0.45;
-        let y = ry + (p.scatterY - ry) * ease - Math.abs(arc) * 0.18;
+        // Curved 3D dispersion arc on scroll
+        const arc = Math.sin(ease * Math.PI) * s.swirl;
+        let x = rx + (s.scatterX - rx) * ease + arc * 0.45;
+        let y = ry + (s.scatterY - ry) * ease - Math.abs(arc) * 0.18;
 
-        // Subtle pointer eddy/repulsion when hovering over hero
+        // Smooth microscope-fluid pointer eddy
         if (!reducedMotion && pointer.active) {
           const dx = x - pointer.x;
           const dy = y - pointer.y;
           const distSq = dx * dx + dy * dy;
-          const radius = 128;
+          const radius = 136;
           if (distSq < radius * radius && distSq > 1) {
             const dist = Math.sqrt(distSq);
-            const push = (1 - dist / radius) * 26;
-            p.ox += ((dx / dist) * push - p.ox) * 0.16;
-            p.oy += ((dy / dist) * push - p.oy) * 0.16;
+            const push = (1 - dist / radius) * 28;
+            s.ox += ((dx / dist) * push - s.ox) * 0.15;
+            s.oy += ((dy / dist) * push - s.oy) * 0.15;
           } else {
-            p.ox *= 0.9;
-            p.oy *= 0.9;
+            s.ox *= 0.9;
+            s.oy *= 0.9;
           }
-          x += p.ox;
-          y += p.oy;
+          x += s.ox;
+          y += s.oy;
         }
 
-        // Depth-modulated size & brightness (shimmers gently and expands slightly during burst)
-        const depthNorm = (p.depth + 1) * 0.5;
-        const pulse = 0.72 + 0.28 * Math.sin(p.phase + tSec * p.shimmerRate * 1.4);
-        const burstBoost = 1 + Math.sin(ease * Math.PI) * 0.35;
-        const alpha = Math.min(0.92, (0.14 + depthNorm * 0.56) * pulse * burstBoost);
-        const size = p.baseSize * (1 + ease * 0.16 * depthNorm);
+        const pulse = 0.78 + 0.22 * Math.sin(s.phase + tSec * 0.9);
+        const burstBoost = 1 + Math.sin(ease * Math.PI) * 0.32;
+        const alpha = Math.min(0.86, (0.14 + s.depthNorm * 0.5) * pulse * burstBoost);
+        const drawR = s.radius * (1 + ease * 0.22 * s.depthNorm);
+        const rot = s.angle + tSec * s.rotSpeed + ease * (s.rotSpeed >= 0 ? 1.4 : -1.4);
 
-        // Occasional calm glyph mutation
-        const gShift = reducedMotion ? 0 : Math.floor(tSec * p.shimmerRate * 0.45);
-        const glyph = GLYPHS[(p.glyphIdx + gShift) % GLYPHS.length];
-
-        ctx.font = `400 ${size.toFixed(1)}px "Geist Mono", "IBM Plex Mono", Consolas, monospace`;
-        if (p.isTint) {
-          ctx.fillStyle = `rgba(199, 204, 255, ${(alpha * 0.95).toFixed(3)})`;
+        let strokeColor;
+        let fillColor;
+        if (s.isMint) {
+          strokeColor = `rgba(191, 235, 217, ${(alpha * 0.92).toFixed(3)})`;
+          fillColor = `rgba(191, 235, 217, ${(alpha * 0.65).toFixed(3)})`;
+        } else if (s.isAccent) {
+          strokeColor = `rgba(199, 204, 255, ${(alpha * 0.95).toFixed(3)})`;
+          fillColor = `rgba(199, 204, 255, ${(alpha * 0.7).toFixed(3)})`;
         } else {
-          ctx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(3)})`;
+          strokeColor = `rgba(246, 244, 238, ${alpha.toFixed(3)})`;
+          fillColor = `rgba(246, 244, 238, ${(alpha * 0.72).toFixed(3)})`;
         }
-        ctx.fillText(glyph, x, y);
+
+        ctx.save();
+        ctx.translate(x, y);
+        if (s.type !== 6) {
+          ctx.rotate(rot);
+        }
+        drawMicroFossil(ctx, s.type, drawR, strokeColor, fillColor);
+        ctx.restore();
       }
     }
 
-    buildParticles();
+    buildSpecimens();
     draw(0);
 
     if (reducedMotion) {
       const onResize = () => {
-        buildParticles();
+        buildSpecimens();
         draw(0);
       };
       window.addEventListener("resize", onResize);
@@ -216,7 +391,7 @@ export default function HeroParticleCanvas({ className = "", progressRef }) {
       pointer.active = false;
     };
 
-    const onResize = () => buildParticles();
+    const onResize = () => buildSpecimens();
 
     window.addEventListener("resize", onResize);
     window.addEventListener("pointermove", onPointerMove, { passive: true });

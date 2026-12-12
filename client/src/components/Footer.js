@@ -35,42 +35,21 @@ const FOOTER_COLUMNS = [
     links: [
       { to: "/hakkinda", tr: "Proje ve Ontoloji", en: "Project & Ontology" },
       { to: "/iletisim", tr: "İletişim", en: "Contact" },
-      { to: "/tani", tr: "v33 Karar Ağacı", en: "v33 Decision Tree" },
+      { to: "/tani", tr: "Karar Ağacı", en: "Decision Tree" },
     ],
   },
 ];
-
-const RELEASE_TAG = process.env.REACT_APP_RELEASE_TAG || "v33";
-const HEALTH_URL = (process.env.REACT_APP_API_URL || "") + "/api/health";
 
 function Footer() {
   const { t, lang, toggleLanguage } = useLanguage();
   const year = new Date().getFullYear();
   const [showTop, setShowTop] = useState(false);
-  const [healthRelease, setHealthRelease] = useState(null);
 
   useEffect(() => {
     const onScroll = () => setShowTop(window.scrollY > 420);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    let cancelled = false;
-    fetch(HEALTH_URL)
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (!cancelled && data) {
-          setHealthRelease({
-            tag: data.graph?.tag || data.api?.tag || RELEASE_TAG,
-            dataSha256: data.graph?.dataSha256 || data.api?.dataSha256 || null,
-            status: data.status || "ok",
-          });
-        }
-      })
-      .catch(() => {});
-    return () => { cancelled = true; };
   }, []);
 
   const scrollToTop = () => {
@@ -95,18 +74,13 @@ function Footer() {
         <div className="site-footer-brand-row">
           <div className="site-footer-brand">
             <Link to="/" aria-label={lang === "tr" ? "GeoKnow ana sayfa" : "GeoKnow home"}>
-              <img src={logo} alt="GeoKnow" width="104" height="44" loading="lazy" />
+              <img src={logo} alt="GeoKnow" width="160" height="58" loading="lazy" />
             </Link>
             <div>
               <p className="site-footer-title">{t("footer.title")}</p>
               <p className="site-footer-meta">{t("footer.lab")} · {t("footer.uni")}</p>
             </div>
           </div>
-          <p className="site-footer-version" data-testid="release-version">
-            GeoKnow {healthRelease?.tag || RELEASE_TAG}
-            {healthRelease?.dataSha256 ? ` · ${healthRelease.dataSha256.slice(0, 8)}` : ""}
-            {healthRelease?.status === "version_mismatch" ? " (version mismatch)" : ""}
-          </p>
         </div>
 
         <nav className="site-footer-columns" aria-label={lang === "tr" ? "Alt bilgi bağlantıları" : "Footer links"}>

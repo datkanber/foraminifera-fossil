@@ -43,10 +43,10 @@
 
 .site-footer-brand img {
   display: block;
-  width: 96px;
-  height: 42px;
+  width: auto;
+  height: 58px;
   object-fit: contain;
-  filter: invert(0.95) hue-rotate(180deg) brightness(1.18);
+  filter: invert(0.95) hue-rotate(180deg) brightness(1.25) contrast(1.06);
 }
 
 .site-footer-title {

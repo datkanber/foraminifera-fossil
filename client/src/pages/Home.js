@@ -22,10 +22,9 @@ import "../styles/pages/home.css";
 const PARTNER_STANDARDS = [
   "ESOGÜ GEOLOGY",
   "ERASMUS+ STONE",
-  "WORMS APHIA API",
-  "OWL 2 DL · HERMIT",
-  "NEO4J KNOWLEDGE GRAPH",
-  "GEOKNOW RELEASE v33",
+  "WORMS APHIA",
+  "TETHYS CARBONATES",
+  "PALEOCENE · EOCENE",
 ];
 
 const CAROUSEL_ITEMS = [
@@ -182,13 +181,13 @@ export default function Home() {
       primary: { to: "/tani", tr: "Puanlamayı dene", en: "Try scoring" },
       secondary: { to: "/hakkinda", tr: "Ontoloji şeması", en: "Ontology schema" },
     },
-    health: {
-      label: { tr: "SÜRÜM & GRAF", en: "RELEASE & GRAPH" },
+    tree: {
+      label: { tr: "KARAR AĞACI", en: "DECISION TREE" },
       desc: {
-        tr: "Canlı Neo4j bilgi grafı ile API'nin SHA-256 veri parmak izini ve v33 sürüm eşleşmesini doğrulayın.",
-        en: "Verify the live Neo4j graph release tag and SHA-256 data checksum against the running API.",
+        tr: "Duvar bileşimiyle başlayarak 78 morfolojik soru düğümü üzerinden adım adım cins teşhisi yürütün.",
+        en: "Start from wall composition and step through 78 morphological diagnostic questions to reach candidate genera.",
       },
-      cmd: `curl https://foraminifera-fossil.onrender.com/api/health`,
+      cmd: `curl https://foraminifera-fossil.onrender.com/api/diagnose/start`,
       primary: { to: "/tani", tr: "Karar ağacına geç", en: "Launch decision tree" },
       secondary: { to: "/iletisim", tr: "Araştırma ekibi", en: "Research team" },
     },
@@ -320,7 +319,7 @@ export default function Home() {
         <div ref={heroStageRef} className="dk-hero-stage" style={{ "--hero-p": 0 }}>
           <HeroParticleCanvas className="dk-hero-canvas" progressRef={heroProgressRef} />
 
-          {/* 6 Soft-Aura Orbiting Module Nodes (disperse outward on scroll) */}
+          {/* 6 Soft-Aura Paleontological Taxon & Wall-Group Nodes (disperse outward on scroll) */}
           <div className="dk-hero-nodes" aria-hidden="true">
             <span className="dk-node dk-node--green dk-node-1">
               <span className="dk-node-dot" />
@@ -334,7 +333,7 @@ export default function Home() {
             </span>
             <span className="dk-node dk-node--coral dk-node-3">
               <span className="dk-node-dot" />
-              <span>708 RULES</span>
+              <span>NUMMULITES</span>
               <i className="dk-node-ptr" />
             </span>
             <span className="dk-node dk-node--green dk-node-4">
@@ -344,13 +343,13 @@ export default function Home() {
             </span>
             <span className="dk-node dk-node--coral dk-node-5">
               <span className="dk-node-dot" />
-              <span>OWL 2 · HERMIT</span>
+              <span>ALVEOLINA</span>
               <i className="dk-node-ptr" />
             </span>
             <span className="dk-node dk-node--green dk-node-6">
               <i className="dk-node-ptr dk-node-ptr--left" />
               <span className="dk-node-dot" />
-              <span>WORMS v33</span>
+              <span>DISCOCYCLINA</span>
             </span>
           </div>
 
@@ -438,7 +437,7 @@ export default function Home() {
             <article className="dk-bordered-card dk-why-card">
               <div className="dk-window-stack" aria-hidden="true">
                 <div className="dk-window-back">
-                  <span>SPECIMEN_PLATE_01.TIF</span>
+                  <span>THIN_SECTION · 40X</span>
                 </div>
                 <div className="dk-window-front">
                   <div className="dk-window-bar">
@@ -464,7 +463,7 @@ export default function Home() {
             <article className="dk-bordered-card dk-why-card">
               <div className="dk-window-stack" aria-hidden="true">
                 <div className="dk-window-back">
-                  <span>STRATIGRAPHY_59-47MA.LOG</span>
+                  <span>TETHYS · 59.2–47.8 MA</span>
                 </div>
                 <div className="dk-window-front">
                   <div className="dk-window-bar">
@@ -490,7 +489,7 @@ export default function Home() {
             <article className="dk-bordered-card dk-why-card">
               <div className="dk-window-stack" aria-hidden="true">
                 <div className="dk-window-back">
-                  <span>ONTOLOGY_RULES_v33.JSON</span>
+                  <span>DIAGNOSTIC_KEYS · 21 CHR</span>
                 </div>
                 <div className="dk-window-front">
                   <div className="dk-window-bar">
@@ -739,19 +738,19 @@ export default function Home() {
           <div className="dk-split-header">
             <div>
               <span className="dk-eyebrow">
-                {lang === "tr" ? "DOĞRULANMIŞ KAPSAM · v33" : "VERIFIED SCOPE · v33"}
+                {lang === "tr" ? "PALEONTOLOJİK KAPSAM" : "PALEONTOLOGICAL SCOPE"}
               </span>
               <h2 id="dk-proof-title" className="dk-section-h2 dk-two-tone">
                 {lang === "tr" ? "Bilimsel tekrarlanabilirlik için" : "Built for scientific"}
                 <span className="dk-two-tone-muted">
-                  {lang === "tr" ? "kanıt temelli bilgi grafı." : "reproducibility and audit."}
+                  {lang === "tr" ? "kanıt temelli bilgi grafı." : "reproducibility and clarity."}
                 </span>
               </h2>
             </div>
             <p className="dk-split-desc">
               {lang === "tr"
-                ? "Her cins tanımı, 104 karar yolu ve 94 otomatik test ile kara kutu değerlendirmesinden geçirilir; grafik verisi SHA-256 ile mühürlenir."
-                : "Every genus profile, all 104 decision-tree paths, and 94 automated tests are continuously verified with SHA-256 graph checksums."}
+                ? "Paleosen–Eosen dönemine ait 75 bentik cins, 104 tanı yolu ve literatür tip kesitleriyle yapılandırılmış açık paleontolojik bilgi tabanı."
+                : "An open paleontological knowledge base structured around 75 Paleocene–Eocene benthic genera, 104 diagnostic paths, and literature type sections."}
             </p>
           </div>
 
@@ -818,14 +817,14 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Standards / Verification Badge Row */}
-          <div className="dk-cert-row" aria-label={lang === "tr" ? "Doğrulama standartları" : "Verification standards"}>
+          {/* Paleontological Wall Groups & Taxonomic Standards Row */}
+          <div className="dk-cert-row" aria-label={lang === "tr" ? "Taksonomik kapsam" : "Taxonomic scope"}>
             {[
-              { code: "OWL 2 DL", sub: "HermiT Consistent" },
-              { code: "NEO4J", sub: "78 Tree Nodes" },
-              { code: "WORMS", sub: "70 Accepted · 3 Syn." },
-              { code: "SHA-256", sub: "Release v33 Sealed" },
-              { code: "94 / 94", sub: "API Tests Passing" },
+              { code: "AGGLUTINATED", sub: lang === "tr" ? "25 Bentik Cins" : "25 Benthic Genera" },
+              { code: "PORCELANEOUS", sub: lang === "tr" ? "25 Bentik Cins" : "25 Benthic Genera" },
+              { code: "HYALINE", sub: lang === "tr" ? "25 Bentik Cins" : "25 Benthic Genera" },
+              { code: "WORMS APHIA", sub: lang === "tr" ? "Canlı Takson Kaydı" : "Live Taxon Registry" },
+              { code: "OWL 2 · NEO4J", sub: lang === "tr" ? "Şeffaf Kural Grafı" : "Transparent Rule Graph" },
             ].map((item) => (
               <div key={item.code} className="dk-cert-cell">
                 <svg className="dk-cert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
@@ -851,8 +850,8 @@ export default function Home() {
             <span>AGGLUTINATED: 25 GENERA</span>
             <span>PORCELANEOUS: 25 GENERA</span>
             <span>HYALINE: 25 GENERA</span>
-            <span>DECISION PATHS: 104 VERIFIED</span>
-            <span>RELEASE: GEOKNOW v33</span>
+            <span>DIAGNOSTIC PATHS: 104</span>
+            <span>STRATIGRAPHY: 59.2 – 47.8 MA</span>
           </div>
         </div>
       </section>
@@ -951,7 +950,7 @@ export default function Home() {
               <g transform="translate(0, 212)">
                 <polygon points="230,24 392,94 230,164 68,94" fill="rgba(63,207,142,0.08)" stroke="#3FCF8E" strokeWidth="1.2" />
                 <text x="230" y="88" textAnchor="middle" fill="#3FCF8E" fontFamily="Geist Mono, monospace" fontSize="10.5" letterSpacing="1.2">03 · VERIFIED GENUS + WORMS</text>
-                <text x="230" y="108" textAnchor="middle" fill="rgba(255,255,255,0.68)" fontFamily="Geist Mono, monospace" fontSize="9.5">CONFIRMED_GENUS · APHIAID · SHA-256</text>
+                <text x="230" y="108" textAnchor="middle" fill="rgba(255,255,255,0.68)" fontFamily="Geist Mono, monospace" fontSize="9.5">VERIFIED GENUS · APHIAID · PALEO-DEPTH</text>
               </g>
             </svg>
           </div>

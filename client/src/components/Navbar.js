@@ -242,7 +242,7 @@ export default function Navbar() {
               onClick={handleBrandClick}
               aria-label={lang === "tr" ? "GeoKnow ana sayfa" : "GeoKnow home"}
             >
-              <img src={logo} alt="GeoKnow" className="dk-nav-logo" width="96" height="36" />
+              <img src={logo} alt="GeoKnow" className="dk-nav-logo" width="138" height="46" />
             </Link>
 
             {/* Right-Aligned Minimal Links + Actions (Docker minimalism) */}
@@ -358,8 +358,8 @@ export default function Navbar() {
               <div className="dk-mega-footer">
                 <span className="dk-mega-meta">
                   {lang === "tr"
-                    ? "GEOKNOW v33 · 75 CİNS · 708 KURAL · CANLI WORMS"
-                    : "GEOKNOW v33 · 75 GENERA · 708 RULES · LIVE WORMS"}
+                    ? "PALEOSEN–EOSEN · 75 BENTİK CİNS · CANLI WORMS"
+                    : "PALEOCENE–EOCENE · 75 BENTHIC GENERA · LIVE WORMS"}
                 </span>
                 <Link to="/arama" className="dk-mono-link" onClick={closeAll}>
                   <span>{lang === "tr" ? "Tüm arşivde ara" : "Search full archive"}</span>
