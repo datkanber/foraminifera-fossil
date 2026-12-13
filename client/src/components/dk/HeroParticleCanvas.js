@@ -217,8 +217,9 @@ export default function HeroParticleCanvas({ className = "", progressRef }) {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       const rand = mulberry32(594780);
-      const count = width < 640 ? 150 : width < 1080 ? 220 : 285;
-      const bandWidth = Math.min(width * 0.23, 240);
+      // Calm, sparse particle field (~65% lighter than before) for effortless readability
+      const count = width < 640 ? 60 : width < 1080 ? 88 : 115;
+      const bandWidth = Math.min(width * 0.14, 148);
 
       specimens = [];
       for (let i = 0; i < count; i += 1) {
@@ -226,32 +227,32 @@ export default function HeroParticleCanvas({ className = "", progressRef }) {
         const spread = (rand() + rand() + rand()) / 3 - 0.5;
         const depth = rand() * 2 - 1; // -1 (far) .. +1 (near)
         const phase = rand() * Math.PI * 2;
-        const driftSpeed = 0.28 + rand() * 0.65;
+        const driftSpeed = 0.22 + rand() * 0.48;
 
-        // ~60% detailed micro-foraminifera shells (weighted toward spirals & discoids), ~40% calcite dust
+        // ~28% delicate micro-foraminifera silhouettes, ~72% fine pelagic calcite micro-dots
         const roll = rand();
         let type = 6;
-        if (roll < 0.19) type = 0;       // Planispiral spiral
-        else if (roll < 0.29) type = 1;  // Biserial alternating
-        else if (roll < 0.37) type = 2;  // Uniserial beaded
-        else if (roll < 0.46) type = 3;  // Fusiform Alveolina
-        else if (roll < 0.55) type = 4;  // Discoid Discocyclina
-        else if (roll < 0.62) type = 5;  // Stellate Asterocyclina
+        if (roll < 0.08) type = 0;       // Planispiral spiral
+        else if (roll < 0.12) type = 1;  // Biserial alternating
+        else if (roll < 0.16) type = 2;  // Uniserial beaded
+        else if (roll < 0.20) type = 3;  // Fusiform Alveolina
+        else if (roll < 0.24) type = 4;  // Discoid Discocyclina
+        else if (roll < 0.28) type = 5;  // Stellate Asterocyclina
 
         const depthNorm = (depth + 1) * 0.5;
         const radius =
           type === 6
-            ? 0.9 + depthNorm * 1.4
-            : 4.4 + depthNorm * 7.6;
+            ? 0.7 + depthNorm * 1.15
+            : 3.4 + depthNorm * 4.8;
 
         const scatterX = (rand() * 1.12 - 0.06) * width;
         const scatterY = (rand() * 1.12 - 0.06) * height;
-        const swirl = (rand() - 0.5) * 190;
+        const swirl = (rand() - 0.5) * 160;
         const burstDelay = rand() * 0.16;
 
         specimens.push({
           u,
-          spread: spread * bandWidth * (0.76 + Math.sin(u * Math.PI) * 0.46),
+          spread: spread * bandWidth * (0.72 + Math.sin(u * Math.PI) * 0.36),
           depth,
           depthNorm,
           phase,
@@ -259,13 +260,13 @@ export default function HeroParticleCanvas({ className = "", progressRef }) {
           type,
           radius,
           angle: rand() * Math.PI * 2,
-          rotSpeed: (rand() - 0.5) * 0.34,
+          rotSpeed: (rand() - 0.5) * 0.22,
           scatterX,
           scatterY,
           swirl,
           burstDelay,
-          isAccent: rand() < 0.18,
-          isMint: rand() < 0.08,
+          isAccent: rand() < 0.14,
+          isMint: rand() < 0.06,
           ox: 0,
           oy: 0,
         });
@@ -273,11 +274,12 @@ export default function HeroParticleCanvas({ className = "", progressRef }) {
     }
 
     function ribbonPoint(u, tSec) {
+      // Narrow, calm vertical spine centered in the open negative space between headline & right blurb
+      const centerRatio = width >= 1080 ? 0.555 : 0.72;
       const spineX =
-        width * 0.5 +
-        Math.sin(u * Math.PI * 1.65 - 0.55 + tSec * 0.14) * Math.min(width * 0.085, 118) +
-        (0.5 - u) * Math.min(width * 0.11, 140);
-      const spineY = (u * 1.08 - 0.04) * height;
+        width * centerRatio +
+        Math.sin(u * Math.PI * 1.3 - 0.35 + tSec * 0.1) * Math.min(width * 0.036, 46);
+      const spineY = (u * 0.94 + 0.03) * height;
       return { x: spineX, y: spineY };
     }
 
@@ -331,23 +333,32 @@ export default function HeroParticleCanvas({ className = "", progressRef }) {
           y += s.oy;
         }
 
-        const pulse = 0.78 + 0.22 * Math.sin(s.phase + tSec * 0.9);
-        const burstBoost = 1 + Math.sin(ease * Math.PI) * 0.32;
-        const alpha = Math.min(0.86, (0.14 + s.depthNorm * 0.5) * pulse * burstBoost);
-        const drawR = s.radius * (1 + ease * 0.22 * s.depthNorm);
-        const rot = s.angle + tSec * s.rotSpeed + ease * (s.rotSpeed >= 0 ? 1.4 : -1.4);
+        const pulse = 0.84 + 0.16 * Math.sin(s.phase + tSec * 0.7);
+        const burstBoost = 1 + Math.sin(ease * Math.PI) * 0.2;
+        // Soft vertical edge fade so particles never collide with the navbar or bottom strip
+        const yNorm = y / height;
+        const edgeFade =
+          Math.min(1, Math.max(0, (yNorm - 0.08) / 0.16)) *
+          Math.min(1, Math.max(0, (0.86 - yNorm) / 0.18));
+        const baseAlpha = s.type === 6
+          ? 0.1 + s.depthNorm * 0.3
+          : 0.1 + s.depthNorm * 0.34;
+        const alpha = Math.min(0.45, baseAlpha * pulse * burstBoost * edgeFade);
+        if (alpha < 0.015) continue;
+        const drawR = s.radius * (1 + ease * 0.18 * s.depthNorm);
+        const rot = s.angle + tSec * s.rotSpeed + ease * (s.rotSpeed >= 0 ? 1.1 : -1.1);
 
         let strokeColor;
         let fillColor;
         if (s.isMint) {
-          strokeColor = `rgba(191, 235, 217, ${(alpha * 0.92).toFixed(3)})`;
-          fillColor = `rgba(191, 235, 217, ${(alpha * 0.65).toFixed(3)})`;
+          strokeColor = `rgba(191, 235, 217, ${(alpha * 0.82).toFixed(3)})`;
+          fillColor = `rgba(191, 235, 217, ${(alpha * 0.55).toFixed(3)})`;
         } else if (s.isAccent) {
-          strokeColor = `rgba(199, 204, 255, ${(alpha * 0.95).toFixed(3)})`;
-          fillColor = `rgba(199, 204, 255, ${(alpha * 0.7).toFixed(3)})`;
+          strokeColor = `rgba(199, 204, 255, ${(alpha * 0.86).toFixed(3)})`;
+          fillColor = `rgba(199, 204, 255, ${(alpha * 0.58).toFixed(3)})`;
         } else {
           strokeColor = `rgba(246, 244, 238, ${alpha.toFixed(3)})`;
-          fillColor = `rgba(246, 244, 238, ${(alpha * 0.72).toFixed(3)})`;
+          fillColor = `rgba(246, 244, 238, ${(alpha * 0.62).toFixed(3)})`;
         }
 
         ctx.save();

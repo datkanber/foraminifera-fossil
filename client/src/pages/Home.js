@@ -318,40 +318,7 @@ export default function Home() {
       <section ref={heroRunwayRef} className="dk-hero-runway" aria-labelledby="dk-hero-title">
         <div ref={heroStageRef} className="dk-hero-stage" style={{ "--hero-p": 0 }}>
           <HeroParticleCanvas className="dk-hero-canvas" progressRef={heroProgressRef} />
-
-          {/* 6 Soft-Aura Paleontological Taxon & Wall-Group Nodes (disperse outward on scroll) */}
-          <div className="dk-hero-nodes" aria-hidden="true">
-            <span className="dk-node dk-node--green dk-node-1">
-              <span className="dk-node-dot" />
-              <span>AGGLUTINATED</span>
-              <i className="dk-node-ptr" />
-            </span>
-            <span className="dk-node dk-node--green dk-node-2">
-              <i className="dk-node-ptr dk-node-ptr--left" />
-              <span className="dk-node-dot" />
-              <span>PORCELANEOUS</span>
-            </span>
-            <span className="dk-node dk-node--coral dk-node-3">
-              <span className="dk-node-dot" />
-              <span>NUMMULITES</span>
-              <i className="dk-node-ptr" />
-            </span>
-            <span className="dk-node dk-node--green dk-node-4">
-              <i className="dk-node-ptr dk-node-ptr--left" />
-              <span className="dk-node-dot" />
-              <span>HYALINE</span>
-            </span>
-            <span className="dk-node dk-node--coral dk-node-5">
-              <span className="dk-node-dot" />
-              <span>ALVEOLINA</span>
-              <i className="dk-node-ptr" />
-            </span>
-            <span className="dk-node dk-node--green dk-node-6">
-              <i className="dk-node-ptr dk-node-ptr--left" />
-              <span className="dk-node-dot" />
-              <span>DISCOCYCLINA</span>
-            </span>
-          </div>
+          <div className="dk-hero-readability-mask" aria-hidden="true" />
 
           <div className="ms-container dk-hero-inner">
             <div className="dk-hero-copy-layer">
@@ -360,8 +327,8 @@ export default function Home() {
                   <span className="dk-announce-new">NEW</span>
                   <span className="dk-announce-text">
                     {lang === "tr"
-                      ? "STONE Eskişehir Digital Geo Academy — Saha ve atölye raporu yayında"
-                      : "STONE Eskişehir Digital Geo Academy — Field & workshop report live"}
+                      ? "STONE Eskişehir Saha Raporu yayında"
+                      : "STONE Eskişehir Field Report is live"}
                   </span>
                   <span className="dk-announce-arrow" aria-hidden="true">↗</span>
                 </Link>
@@ -371,10 +338,10 @@ export default function Home() {
                 <div className="dk-hero-headline-col">
                   <h1 id="dk-hero-title" className="dk-hero-h1 dk-two-tone">
                     <span className="dk-stagger-line dk-stagger-1">
-                      {lang === "tr" ? "Dünyanın geçmişini" : "Read Earth's past"}
+                      {lang === "tr" ? "Mikroskobik geçmişi" : "Read Earth's past"}
                     </span>
                     <span className="dk-stagger-line dk-stagger-2 dk-two-tone-muted">
-                      {lang === "tr" ? "mikroskobik yaşamla okuyun." : "through microscopic life."}
+                      {lang === "tr" ? "kanıtla okuyun." : "with clear evidence."}
                     </span>
                   </h1>
                 </div>
@@ -382,19 +349,9 @@ export default function Home() {
                 <div className="dk-hero-aside-col dk-stagger-line dk-stagger-3">
                   <p className="dk-hero-desc">
                     {lang === "tr"
-                      ? "GeoKnow; Paleosen–Eosen bentik foraminiferlerini şeffaf kural ontolojisi ve 21 karakterli puanlama ile güvenle tanımlamanızı sağlar."
-                      : "GeoKnow transparently models Paleocene–Eocene benthic foraminifera so you can identify, score, and verify genera on evidence."}
+                      ? "GeoKnow; Paleosen–Eosen bentik foraminiferlerini 21 karakterli şeffaf ontoloji ile güvenle tanımlar."
+                      : "GeoKnow identifies Paleocene–Eocene benthic foraminifera transparently through a 21-character ontology."}
                   </p>
-                  <div className="dk-hero-subtle-links">
-                    <Link to="/tani" className="dk-hero-inline-link">
-                      <span>{lang === "tr" ? "Tanılamayı başlat" : "Start diagnosis"}</span>
-                      <span aria-hidden="true">→</span>
-                    </Link>
-                    <Link to="/lab" className="dk-hero-inline-link dk-hero-inline-link--muted">
-                      <span>{lang === "tr" ? "3B Laboratuvar" : "3D Lab"}</span>
-                      <span aria-hidden="true">↗</span>
-                    </Link>
-                  </div>
                 </div>
               </div>
             </div>
