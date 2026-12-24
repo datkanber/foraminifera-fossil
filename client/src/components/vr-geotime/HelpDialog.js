@@ -5,7 +5,10 @@ import { TEXT } from "./tourText";
 export default function HelpDialog({ reason, lang, onClose }) {
   const { title, why, steps, comfort, ok } = TEXT[lang].help;
   const dialog = useRef(null);
-  useEffect(() => { dialog.current.showModal(); }, []);
+  useEffect(() => {
+    dialog.current.showModal();
+    dialog.current.scrollTop = 0; // the focused button is at the end: begin with the title
+  }, []);
   return (
     <dialog className="vrg-help" ref={dialog} onClose={onClose} aria-labelledby="vrg-help-title">
       <h2 id="vrg-help-title">{title}</h2>

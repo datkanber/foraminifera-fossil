@@ -4,10 +4,12 @@ import { existsSync, readFileSync, statSync } from "node:fs";
 import { describe, test } from "node:test";
 import { PERIODS } from "../src/data/geotime/periods.js";
 import { CARD_ROWS, TEXT } from "../src/components/vr-geotime/tourText.js";
+import { route } from "../src/components/vr-geotime/ways.js";
 
 const data = new URL("../src/data/geotime/", import.meta.url);
 const images = new URL("../src/assets/geotime/", import.meta.url);
 const LEVELS = ["evidence", "inference", "artistic", "none"];
+const NODES = ["a", "b", "c", "d"];
 
 /** Every object with a "tr" key, wherever it is, must be a complete pair of texts. */
 function checkTexts(value, path) {
@@ -36,6 +38,14 @@ test("the page has the same words in both languages", () => {
   assert.deepEqual(shape(TEXT.en), shape(TEXT.tr));
 });
 
+test("a walk takes the shortest way through the standpoints", () => {
+  const net = { a: { go: { b: 1 } }, b: { go: { a: 1, c: 1, d: 1 } }, c: { go: { b: 1, d: 1 } }, d: { go: { b: 1, c: 1 } }, x: { go: {} } };
+  assert.deepEqual(route(net, "a", "d"), ["b", "d"]);
+  assert.deepEqual(route(net, "a", "b"), ["b"]);
+  assert.deepEqual(route(net, "a", "a"), []);
+  assert.deepEqual(route(net, "a", "x"), []);
+});
+
 for (const period of PERIODS) {
   describe(period.id, () => {
     const scene = JSON.parse(readFileSync(new URL(`scenes/${period.id}.json`, data), "utf8"));
@@ -47,13 +57,19 @@ for (const period of PERIODS) {
       checkTexts(scene, period.id);
     });
 
-    test("has six points, reachable from two standpoints", () => {
-      assert.equal(scene.spots.length, 6);
-      assert.equal(new Set(scene.spots.map((s) => s.id)).size, 6);
-      for (const node of ["a", "b"]) {
-        assert.ok(scene.nodes[node].go[node === "a" ? "b" : "a"], `no way back from ${node}`);
+    test("has ten points around four standpoints that are all within reach", () => {
+      assert.deepEqual(Object.keys(scene.nodes), NODES);
+      for (const node of NODES) {
+        const { eye, start, go } = scene.nodes[node];
+        assert.equal(eye.length, 3);
+        assert.equal(start.length, 2);
+        assert.ok(Object.keys(go).length, `no way out of ${node}`);
+        for (const to of Object.keys(go)) assert.ok(scene.nodes[to]?.go[node], `no way back from ${to} to ${node}`);
+        if (node !== "a") assert.equal(route(scene.nodes, "a", node).at(-1), node, `${node} cannot be reached`);
         assert.ok(scene.spots.filter((s) => s.node === node).length >= 2, `too few points at ${node}`);
       }
+      assert.equal(scene.spots.length, 10);
+      assert.equal(new Set(scene.spots.map((s) => s.id)).size, 10);
       for (const spot of scene.spots) {
         assert.ok(LEVELS.includes(spot.level), spot.id);
         assert.ok(spot.at || spot.dir, `${spot.id} has no position`);
@@ -74,11 +90,12 @@ for (const period of PERIODS) {
 
     test("has its coastlines and pictures", () => {
       assert.ok(existsSync(new URL(`coast/${scene.map.time}.json`, data)));
-      const files = ["a", "b"].flatMap((n) => [`${n}`, `${n}-s`, `${n}-vr`]).concat("thumb");
+      const files = NODES.flatMap((n) => [`${n}.webp`, `${n}-s.webp`, `${n}-vr.webp`, `${n}.bin`]).concat("thumb.webp");
       for (const name of files) {
-        const file = new URL(`${period.id}-${name}.webp`, images);
-        assert.ok(existsSync(file), `${period.id}-${name}.webp is missing`);
-        assert.ok(statSync(file).size < 5_000_000, `${period.id}-${name}.webp is too large`);
+        const file = new URL(`${period.id}-${name}`, images);
+        assert.ok(existsSync(file), `${period.id}-${name} is missing`);
+        assert.ok(statSync(file).size < 5_000_000, `${period.id}-${name} is too large`);
+        if (name.endsWith(".bin")) assert.equal(statSync(file).size, 384 * 192 * 2, `${period.id}-${name} has the wrong size`);
       }
     });
   });

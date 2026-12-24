@@ -4,14 +4,20 @@ import * as THREE from "three";
 // Plain three.js + WebXR. The visitor stands inside a picture sphere; there are
 // no 3D models to load. On a screen both eyes share one picture. In a headset
 // each eye gets its own half of a stacked stereo picture.
+// Every picture comes with a small file that holds the shape of its scene (how near
+// it is in each direction). With it, walking on a screen glides from one picture
+// into the next, and a click on the ground is a place in the scene.
 // This file knows nothing about periods or texts: tourStore.js tells it what to show.
 
 const RAD = Math.PI / 180;
 const RADIUS = 40;
+const EYE = 1.6; // height of the visitor's eye above the ground
 const FONT = 'Geist, "Segoe UI", system-ui, sans-serif';
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const ease = (t) => t * t * (3 - 2 * t);
-const turn = (a) => ((((a + 180) % 360) + 360) % 360) - 180;
+const inTime = (job, ms, otherwise) => Promise.race([job, new Promise((done) => { setTimeout(done, ms, otherwise); })]);
+/** An angle as a number from -180 to 180. */
+export const turn = (a) => ((((a + 180) % 360) + 360) % 360) - 180;
 const UP = new THREE.Vector3(0, 1, 0);
 
 /** Unit vector for a direction in the picture (0° = centre, + = right / up). */
@@ -24,8 +30,8 @@ export function direction(yaw, pitch = 0) {
 export const bearing = ([x, y, z]) => [Math.atan2(x, -z) / RAD, Math.atan2(y, Math.hypot(x, z)) / RAD];
 
 // Inside-out sphere. "top"/"bottom" pick half of a stacked stereo picture (top = left eye).
-function sphere(part) {
-  const g = new THREE.SphereGeometry(RADIUS, 96, 56);
+function sphere(part, across = 96, down = 56) {
+  const g = new THREE.SphereGeometry(RADIUS, across, down);
   g.scale(-1, 1, 1);
   g.rotateY(-Math.PI / 2);
   const uv = g.attributes.uv;
@@ -36,17 +42,76 @@ function sphere(part) {
   return g;
 }
 
+// ── Walking on a screen ──
+// -jr Both pictures are laid over the shape of the scene: every corner of the sphere is
+// moved to its real distance, and the visitor's eye moves through that shape. `eye`
+// is where the picture was taken, seen from the visitor. Between a near thing and
+// what lies behind it the shape is stretched like a rubber sheet, and a surface that
+// was seen edge-on is smeared. Such places get a low alpha, so that the other picture
+// can fill them. The sheet starts just outside the near thing (`high`), so it has the
+// colours of what lies behind.
+const SHELL_VERTEX = `
+uniform sampler2D nearness;
+uniform vec3 eye;
+varying vec3 ray;
+float cell(ivec2 at) {
+  ivec2 size = textureSize(nearness, 0);
+  return texelFetch(nearness, ivec2((at.x + size.x) % size.x, clamp(at.y, 0, size.y - 1)), 0).r;
+}
+void main() {
+  ivec2 at = ivec2(uv * vec2(textureSize(nearness, 0)) + 0.5);
+  vec4 n = vec4(cell(at), cell(at - ivec2(1, 0)), cell(at - ivec2(0, 1)), cell(at - 1));
+  float high = max(max(n.x, n.y), max(n.z, n.w));
+  float low = min(min(n.x, n.y), min(n.z, n.w));
+  ray = normalize(position) / (high > 1.4 * low ? high : dot(n, vec4(0.25)));
+  gl_Position = projectionMatrix * viewMatrix * vec4(ray + eye, 1.0);
+}`;
+const SHELL_FRAGMENT = `
+uniform sampler2D map;
+uniform sampler2D nearness;
+uniform float fine; // screen pixels per radian
+varying vec3 ray;
+void main() {
+  float z = length(ray);
+  vec3 d = ray / z;
+  vec2 at = vec2(atan(d.x, -d.z) / 6.283185307 + 0.5, 0.5 - asin(clamp(d.y, -1.0, 1.0)) / 3.141592654);
+  float stretch = smoothstep(0.04, 0.12, abs(texture2D(nearness, at).r * z - 1.0));
+  // How much of the picture one screen pixel sees in the narrowest direction: 1 = as sharp as taken, 0 = smeared.
+  vec3 dx = dFdx(d);
+  vec3 dy = dFdy(d);
+  float a = dot(dx, dx);
+  float b = dot(dx, dy);
+  float c = dot(dy, dy);
+  float detail = sqrt(max(0.0, 0.5 * (a + c) - sqrt(0.25 * (a - c) * (a - c) + b * b))) * fine;
+  gl_FragColor = vec4(sRGBTransferOETF(texture2D(map, at)).rgb, (1.0 - stretch) * smoothstep(0.03, 0.4, detail));
+}`;
+const MIX_VERTEX = "varying vec2 at; void main() { at = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }";
+const MIX_FRAGMENT = `
+uniform sampler2D from;
+uniform sampler2D to;
+uniform float done;
+uniform float fill;
+varying vec2 at;
+void main() {
+  vec4 a = texture2D(from, at);
+  vec4 b = texture2D(to, at);
+  float wa = (1.0 - done + fill) * (a.a + 0.002);
+  float wb = (done + fill) * (b.a + 0.002);
+  gl_FragColor = vec4((a.rgb * wa + b.rgb * wb) / (wa + wb), 1.0);
+}`;
+
 export function createTourWorld(canvas, on = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  const density = () => Math.min(window.devicePixelRatio || 1, 2); // changes with browser zoom and from screen to screen
   renderer.xr.enabled = true;
   renderer.xr.setReferenceSpaceType("local");
+  renderer.setClearColor(0x000000, 0); // drawWalk: nothing drawn = nothing seen
   const maxTexture = renderer.capabilities.maxTextureSize;
   const calm = window.matchMedia?.("(prefers-reduced-motion: reduce)");
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x0b0b0c);
-  const camera = new THREE.PerspectiveCamera(70, 1, 0.05, 1000);
+  const camera = new THREE.PerspectiveCamera(70, 1, 0.05, 5000);
   camera.layers.enable(1); // screens show the left-eye sphere
   scene.add(camera);
   const rig = new THREE.Group(); // pictures and markers: always centred on the visitor's head
@@ -81,9 +146,32 @@ export function createTourWorld(canvas, on = {}) {
   let front = makeBall(-10); // what the visitor sees now
   let back = makeBall(-20); // what is coming
 
+  const shellGeometry = sphere("full", 384, 192);
+  const makeShell = () => {
+    const uniforms = { map: { value: null }, nearness: { value: null }, fine: { value: 1 }, eye: { value: new THREE.Vector3() } };
+    const material = new THREE.ShaderMaterial({ uniforms, vertexShader: SHELL_VERTEX, fragmentShader: SHELL_FRAGMENT, side: THREE.DoubleSide, blending: THREE.NoBlending });
+    const mesh = new THREE.Mesh(shellGeometry, material);
+    mesh.frustumCulled = false;
+    const target = new THREE.WebGLRenderTarget(1, 1);
+    return { ...uniforms, material, target, stage: new THREE.Scene().add(mesh) };
+  };
+  const shells = [makeShell(), makeShell()]; // the picture we leave, the picture we come to
+  const blend = new THREE.ShaderMaterial({
+    uniforms: { from: { value: shells[0].target.texture }, to: { value: shells[1].target.texture }, done: { value: 0 }, fill: { value: 0 } },
+    vertexShader: MIX_VERTEX,
+    fragmentShader: MIX_FRAGMENT,
+    depthTest: false,
+    depthWrite: false,
+  });
+  const screen = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), blend);
+  screen.frustumCulled = false;
+  let walking = 0; // how many shells are in use
+
   // ── State ──
   const view = { yaw: 0, pitch: 0, fov: 70 };
-  let current = null; // { low, full, vr }: picture addresses of the standpoint on show
+  let turnNo = 0; // counts the turns of the view: only the newest one goes on
+  let current = null; // { low, full, vr, far, eye }: the standpoint on show: picture addresses and place
+  let here = null; // the shape of its scene, once it is loaded
   let ticket = 0;
   let dirty = true;
   let disposed = false;
@@ -94,9 +182,10 @@ export function createTourWorld(canvas, on = {}) {
   // ── Pictures ──
   const cache = new Map(); // url -> texture, most recent last
   const inflight = new Map();
+  const failed = new Set(); // urls: what the browser kept for them may be the wrong answer
 
   async function fetchPicture(url, report) {
-    const res = await fetch(url);
+    const res = await fetch(url, failed.delete(url) ? { cache: "reload" } : {});
     if (!res.ok) throw new Error(`${res.status} ${url}`);
     const total = Number(res.headers.get("content-length")) || 0;
     let blob;
@@ -154,22 +243,55 @@ export function createTourWorld(canvas, on = {}) {
       inflight.set(url, fetchPicture(url, report).then((t) => {
         inflight.delete(url);
         cache.set(url, t);
-        // Keep at most two large pictures; a headset has little memory to spare.
-        let large = [...cache.values()].filter((x) => x.userData.big).length;
-        for (const [key, old] of cache) {
-          if (large <= 2) break;
-          if (!old.userData.big || key === url || old === front.material.map || old === back.material.map) continue;
+        const spare = { true: room(), false: 12 }; // large ones, and the small ones of three scenes
+        for (const [key, old] of [...cache].reverse()) {
+          if (--spare[old.userData.big] >= 0 || old === front.material.map || old === back.material.map) continue;
           cache.delete(key);
           old.dispose();
-          large--;
         }
         return t;
       }, (e) => {
         inflight.delete(url);
+        failed.add(url);
         throw e;
       }));
     }
     return inflight.get(url);
+  }
+
+  // How many large pictures may stay on the graphics card (75 MB each). A computer
+  // keeps the neighbours ready; a phone or a headset has little memory to spare.
+  const plenty = navigator.deviceMemory >= 8 && !window.matchMedia?.("(pointer: coarse)").matches;
+  const room = () => (plenty && !xrOn() ? 4 : 2);
+
+  const shapes = new Map(); // url -> promise of the shape of the scene: 1 / distance in every direction
+  function shape(url) {
+    if (!url) return Promise.resolve(null);
+    if (!shapes.has(url)) {
+      shapes.set(url, fetch(url, { signal: AbortSignal.timeout?.(10000) }).then(async (res) => {
+        if (!res.ok) throw new Error(`${res.status} ${url}`);
+        const data = new Uint16Array(await res.arrayBuffer()); // half floats, twice as wide as high
+        const high = Math.sqrt(data.length / 2);
+        if (high % 1) throw new Error(`no shape: ${url}`); // the site's start page, sent for a file that is gone
+        const tex = new THREE.DataTexture(data, 2 * high, high, THREE.RedFormat, THREE.HalfFloatType);
+        tex.minFilter = tex.magFilter = THREE.LinearFilter;
+        tex.wrapS = THREE.RepeatWrapping;
+        tex.needsUpdate = true;
+        return tex;
+      }).catch(() => { // without the shape a walk is a simple fade
+        shapes.delete(url);
+        return null;
+      }));
+    }
+    return shapes.get(url);
+  }
+  /** How far away the scene is in a direction (unit vector). */
+  function reach(dir) {
+    if (!here) return dir.y < -0.03 ? EYE / -dir.y : 60;
+    const { data, width, height } = here.image;
+    const x = Math.floor((Math.atan2(dir.x, -dir.z) / (2 * Math.PI) + 0.5) * width) % width;
+    const y = Math.min(height - 1, Math.floor((0.5 - Math.asin(clamp(dir.y, -1, 1)) / Math.PI) * height));
+    return 1 / THREE.DataUtils.fromHalfFloat(data[y * width + x]);
   }
 
   // The graphics card can lose everything (a sleeping phone, a driver reset).
@@ -199,7 +321,7 @@ export function createTourWorld(canvas, on = {}) {
     tweens.clear();
   };
 
-  /** Go to a picture. `toward` (a yaw) adds the walking feel; without it the pictures dissolve. */
+  /** Go to a picture. With `walk` the visitor moves there through the scene; without it the pictures dissolve. */
   let queue = Promise.resolve();
   function show(set, options) {
     const mine = ++ticket;
@@ -211,19 +333,23 @@ export function createTourWorld(canvas, on = {}) {
       .then(() => (queue = queue.then(() => change(mine, set, options)).catch(fail)), fail);
   }
 
-  async function change(mine, set, { yaw, pitch, toward = null } = {}) {
+  async function change(mine, set, { yaw, pitch, walk = false } = {}) {
     if (mine !== ticket || disposed) return;
     const first = !current;
+    const way = walk && current ? new THREE.Vector3(...set.eye).sub(tmp.set(...current.eye)) : null;
     const wanted = xrOn() ? set.vr : set.full;
     const low = await picture(set.low).catch(() => picture(wanted)); // the small picture only hides the wait
+    const depths = way && !xrOn() && !calm?.matches ? await inTime(Promise.all([shape(current.far), shape(set.far)]), 1200, []) : [];
     if (mine !== ticket || disposed) return;
     const ready = cache.get(wanted);
     current = set;
+    here = null;
+    shape(set.far).then((t) => { if (set === current) here = t; });
     const apply = () => {
       if (!xrOn()) {
         if (yaw != null) view.yaw = yaw;
         if (pitch != null) view.pitch = pitch;
-      } else if (yaw != null && toward == null) {
+      } else if (yaw != null && !way) {
         heading = turn(yaw - headYaw() + heading);
       }
     };
@@ -233,19 +359,20 @@ export function createTourWorld(canvas, on = {}) {
       back.material.opacity = 1;
       swap();
       apply();
-      on.shown?.();
+      on.shown?.(set);
       front.material.color.setScalar(0);
       await tween(240, (t) => front.material.color.setScalar(t));
     } else if (first) {
       back.set(ready || low, false);
       swap();
       apply();
-      on.shown?.();
+      on.shown?.(set);
       // A short opening swing. It only adds to the view, so a visitor who drags at once is not fought.
+      const mineToTurn = ++turnNo;
       let was = 0;
       tween(2200, (t) => {
         const left = calm?.matches ? 0 : (1 - t) ** 3;
-        view.yaw -= 16 * (left - was);
+        if (mineToTurn === turnNo) view.yaw -= 16 * (left - was);
         view.fov += 12 * (left - was);
         was = left;
         front.material.color.setScalar(Math.min(1, t * 3));
@@ -254,28 +381,69 @@ export function createTourWorld(canvas, on = {}) {
       back.set(ready || low, false);
       back.material.opacity = 1;
       back.material.color.setScalar(1);
-      const d = toward == null ? null : direction(toward);
-      const from = { ...view };
-      const dy = yaw == null ? 0 : turn(yaw - from.yaw);
-      const dp = pitch == null ? 0 : pitch - from.pitch;
-      if (!d) apply();
+      const face = turning(yaw, pitch);
       on.leaving?.();
-      await tween(d ? 950 : 600, (t) => {
-        const k = ease(t);
-        front.material.opacity = 1 - ease(clamp((t - 0.12) / 0.76, 0, 1));
-        if (d && !calm?.matches) {
-          front.move(d.clone().multiplyScalar(-RADIUS * 0.62 * k));
-          back.move(d.clone().multiplyScalar(RADIUS * 0.3 * (1 - k)));
-        }
-        if (d) {
-          view.yaw = from.yaw + dy * k;
-          view.pitch = from.pitch + dp * k;
-        }
-      });
+      if (!way) {
+        apply();
+        await tween(600, (t) => { front.material.opacity = 1 - ease(t); });
+      } else if (depths[0] && depths[1]) {
+        dress(shells[0], front.material.map, depths[0]);
+        dress(shells[1], back.material.map, depths[1]);
+        walking = 2;
+        await tween(clamp(500 + 70 * way.length(), 800, 1600), (t) => {
+          const k = ease(t);
+          poseWalk(way, k);
+          face(k);
+        });
+        walking = 0;
+      } else {
+        const d = way.normalize();
+        await tween(950, (t) => {
+          const k = ease(t);
+          front.material.opacity = 1 - ease(clamp((t - 0.12) / 0.76, 0, 1));
+          if (!calm?.matches) {
+            front.move(d.clone().multiplyScalar(-RADIUS * 0.62 * k));
+            back.move(d.clone().multiplyScalar(RADIUS * 0.3 * (1 - k)));
+          }
+          face(k);
+        });
+      }
       swap();
-      on.shown?.();
+      on.shown?.(set);
     }
     if (mine === ticket && !disposed) sharpen(mine);
+  }
+
+  /** Lay a picture over its shape. */
+  function dress(shell, map, nearness) {
+    shell.map.value = map;
+    shell.nearness.value = nearness;
+    shell.target.setSize(canvas.width, canvas.height);
+  }
+  /** Put the eye at a part (0 to 1) of the way between the two pictures. */
+  function poseWalk(way, k) {
+    shells[0].eye.value.copy(way).multiplyScalar(-k);
+    shells[1].eye.value.copy(way).multiplyScalar(1 - k);
+    blend.uniforms.done.value = ease(clamp((k - 0.25) / 0.5, 0, 1));
+    blend.uniforms.fill.value = 0.03 * Math.min(1, 8 * k, 8 * (1 - k)); // at both ends one picture is exact
+  }
+  function drawWalk() {
+    for (const { target, stage, fine } of shells.slice(0, walking)) {
+      fine.value = target.height / (camera.fov * RAD);
+      renderer.setRenderTarget(target);
+      renderer.render(stage, camera);
+    }
+    renderer.setRenderTarget(null);
+    renderer.render(screen, camera);
+  }
+  /** There is no way in this direction: lean over and come back. */
+  function nudge(side) {
+    if (xrOn() || !here || calm?.matches || tweens.size) return;
+    const d = direction(view.yaw + side);
+    dress(shells[0], front.material.map, here);
+    blend.uniforms.done.value = blend.uniforms.fill.value = 0;
+    walking = 1;
+    tween(320, (t) => shells[0].eye.value.copy(d).multiplyScalar(-0.22 * Math.sin(Math.PI * t))).then(() => { walking = 0; });
   }
 
   function swap() {
@@ -313,15 +481,29 @@ export function createTourWorld(canvas, on = {}) {
     dirty = true;
   }
 
-  /** Put the next standpoint's pictures into the browser's cache, quietly. */
-  function prefetch(set) {
-    for (const url of xrOn() ? [set.low, set.vr] : [set.low]) {
-      if (!cache.has(url)) fetch(url, { priority: "low" }).then((r) => r.blob()).catch(() => {});
+  /** Get ready for the next steps: small pictures and shapes of the whole scene, large pictures of the neighbours. */
+  async function prefetch(all, next) {
+    const mine = ticket;
+    const stale = () => mine !== ticket || disposed;
+    const quietly = (url) => fetch(url, { priority: "low" }).then((r) => r.blob()).catch(() => {});
+    if (xrOn()) {
+      for (const set of all) if (!cache.has(set.low)) quietly(set.low);
+      for (const set of next) if (!cache.has(set.vr)) quietly(set.vr);
+      return;
+    }
+    await Promise.all(all.flatMap((set) => [shape(set.far), picture(set.low).catch(() => {})]));
+    if (navigator.connection?.saveData) return;
+    for (const set of next) {
+      while (plenty && (pointers.size || tweens.size) && !stale()) await new Promise((r) => { setTimeout(r, 200); }); // a large picture would make a turn stutter
+      if (stale()) return;
+      if (!plenty) await quietly(set.full);
+      else if (!cache.has(set.full)) await picture(set.full).catch(() => {});
     }
   }
 
   // ── Looking around on a screen ──
   const pointers = new Map();
+  let click = null; // a press that has not turned into a drag so far
   let spin = { x: 0, y: 0, t: 0 };
   let pinch = 0;
   const vfov = () => (camera.aspect < 0.8 ? Math.min(view.fov + 12, 95) : view.fov);
@@ -332,15 +514,24 @@ export function createTourWorld(canvas, on = {}) {
     view.pitch = clamp(pitch, -85, 85);
     dirty = true;
   }
+  /** A turn in small steps. Each one only adds to the view, so a visitor who drags is not fought. The newest turn ends the one before. */
+  function turning(yaw, pitch) {
+    const mine = ++turnNo;
+    const dy = yaw == null ? 0 : turn(yaw - view.yaw);
+    const dp = pitch == null ? 0 : pitch - view.pitch;
+    let was = 0;
+    return (k) => {
+      if (mine !== turnNo) return;
+      look(view.yaw + dy * (k - was), view.pitch + dp * (k - was));
+      was = k;
+    };
+  }
   /** Smoothly bring a direction into view. */
   function lookTo(yaw, pitch) {
-    if (calm?.matches) {
-      look(yaw, pitch);
-      return Promise.resolve();
-    }
-    const from = { ...view };
-    const dy = turn(yaw - from.yaw);
-    return tween(700, (t) => look(from.yaw + dy * ease(t), from.pitch + (pitch - from.pitch) * ease(t)));
+    const step = turning(yaw, pitch);
+    if (!calm?.matches) return tween(700, (t) => step(ease(t)));
+    step(1);
+    return Promise.resolve();
   }
   /** Turn so that a point in the picture comes to rest at (x, y) on the screen. */
   function bringTo(pos, x, y) {
@@ -354,6 +545,32 @@ export function createTourWorld(canvas, on = {}) {
     view.fov = clamp(view.fov * by, 32, 92);
     dirty = true;
   }
+  /** The place in the scene under a point of the screen, seen from the eye. */
+  function under(x, y) {
+    const dir = new THREE.Vector3((x / canvas.clientWidth) * 2 - 1, 1 - (y / canvas.clientHeight) * 2, 0.5).unproject(camera).normalize();
+    return dir.multiplyScalar(Math.min(reach(dir), 200)).toArray();
+  }
+
+  // A ring lies on the ground where a click would lead to another standpoint.
+  const ring = new THREE.Mesh(
+    new THREE.RingGeometry(0.78, 1, 48).rotateX(-Math.PI / 2),
+    new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.85, depthTest: false, depthWrite: false, toneMapped: false })
+  );
+  ring.renderOrder = 20;
+  ring.visible = false;
+  rig.add(ring);
+  let mouse = null; // where it rests on the picture
+  /** Show the ring at a place, or hide it (null). */
+  function ringAt(pos) {
+    const aim = on.aim?.(pos); // "walk", "look" (a thing with a point) or null
+    ring.visible = aim === "walk" && pos[1] < -0.45 * EYE && bearing(pos)[1] < -3;
+    if (ring.visible) {
+      ring.position.set(...pos);
+      ring.scale.setScalar(clamp(ring.position.length() * 0.032, 0.09, 3));
+    }
+    canvas.classList.toggle("is-target", ring.visible || aim === "look");
+  }
+
   const span = () => {
     const [a, b] = [...pointers.values()];
     return Math.hypot(a.x - b.x, a.y - b.y);
@@ -364,15 +581,23 @@ export function createTourWorld(canvas, on = {}) {
       pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       spin = { x: 0, y: 0, t: 0 };
       if (pointers.size === 2) pinch = span();
+      click = pointers.size === 1 && !e.button ? { x: e.clientX, y: e.clientY, t: e.timeStamp } : null;
       canvas.classList.add("is-grabbing");
       on.touched?.();
     },
     pointermove(e) {
       const p = pointers.get(e.pointerId);
+      if (e.pointerType !== "touch") {
+        mouse = { x: e.offsetX, y: e.offsetY };
+        dirty = true;
+      }
       if (!p) return;
       if (e.pointerType === "mouse" && !e.buttons) { // the release was lost, for example outside the window
         events.pointerup(e);
         return;
+      }
+      if (click && Math.hypot(e.clientX - click.x, e.clientY - click.y) > (e.pointerType === "mouse" ? 5 : 12)) {
+        click = null;
       }
       const dx = e.clientX - p.x;
       const dy = e.clientY - p.y;
@@ -394,6 +619,12 @@ export function createTourWorld(canvas, on = {}) {
       if (e.timeStamp - spin.t > 80) spin = { x: 0, y: 0, t: 0 }; // held still before letting go
       if (!pointers.size) canvas.classList.remove("is-grabbing");
       dirty = true;
+      if (click && e.type === "pointerup" && e.timeStamp - click.t < 500) on.ground?.(under(e.offsetX, e.offsetY), e.pointerType);
+      click = null;
+    },
+    pointerleave() {
+      mouse = null;
+      dirty = true;
     },
     wheel(e) {
       e.preventDefault();
@@ -401,6 +632,7 @@ export function createTourWorld(canvas, on = {}) {
       on.touched?.();
     },
     keydown(e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return; // the browser's own
       const step = { ArrowLeft: [-6, 0], ArrowRight: [6, 0], ArrowUp: [0, 5], ArrowDown: [0, -5] }[e.key];
       if (step) {
         look(view.yaw + step[0], view.pitch + step[1]);
@@ -418,6 +650,7 @@ export function createTourWorld(canvas, on = {}) {
     if (xrOn()) return;
     const w = canvas.clientWidth || 1;
     const h = canvas.clientHeight || 1;
+    renderer.setPixelRatio(density());
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
@@ -767,9 +1000,18 @@ export function createTourWorld(canvas, on = {}) {
     c.addEventListener("select", () => {
       const h = aim(c);
       if (h) press(h);
+      else if (!info.mesh.visible && footing()) on.ground?.(footing(), "headset");
     });
     return c;
   });
+
+  /** Where the ray that was aimed last meets the ground, in picture metres around the head. */
+  function footing() {
+    const { origin, direction: d } = ray.ray;
+    if (d.y > -0.08) return null;
+    const p = origin.clone().addScaledVector(d, (origin.y - head.y + EYE) / -d.y).sub(head).applyAxisAngle(UP, -heading * RAD);
+    return p.length() < 90 ? p.toArray() : null;
+  }
 
   function aim(c) {
     c.updateMatrixWorld(true);
@@ -803,12 +1045,14 @@ export function createTourWorld(canvas, on = {}) {
   }
 
   function hover() {
+    let ground = null;
     const hits = hands.map((c) => {
       if (!c.source || c.source.targetRayMode === "transient-pointer") {
         c.dot.visible = false;
         return null;
       }
       const h = aim(c);
+      if (!h) ground ||= footing();
       const far = h ? Math.min(h.far, 6) : 2.2;
       c.line.scale.z = far;
       c.dot.visible = !!h || c.source.targetRayMode === "gaze";
@@ -817,6 +1061,7 @@ export function createTourWorld(canvas, on = {}) {
       c.dot.scale.setScalar(Math.max(far / 1.6, 0.5));
       return h;
     }).filter(Boolean);
+    ringAt(hits.length || info.mesh.visible ? null : ground);
     const zone = (b) => hits.find((h) => h.board === b && h.index >= 0)?.index ?? -1;
     const hot = new Set(hits.filter((h) => h.marker).map((h) => h.marker.id));
     const key = `${zone(info)}|${zone(pill)}|${[...hot]}`;
@@ -835,14 +1080,23 @@ export function createTourWorld(canvas, on = {}) {
   }
 
   // Pushing a thumbstick sideways turns the visitor by 30°, for those who sit on a fixed chair.
+  // Pushing it forward or back is a step to the next standpoint.
   let stick = 0;
-  function snapTurn() {
-    let x = 0;
+  let stride = 0;
+  function readSticks() {
+    let [x, y] = [0, 0];
     for (const s of renderer.xr.getSession()?.inputSources || []) {
-      const v = s.gamepad?.axes?.[2] || 0;
-      if (Math.abs(v) > Math.abs(x)) x = v;
+      const [, , sx = 0, sy = 0] = s.gamepad?.axes || [];
+      if (Math.abs(sx) > Math.abs(x)) x = sx;
+      if (Math.abs(sy) > Math.abs(y)) y = sy;
     }
-    const now = Math.abs(x) > 0.7 ? Math.sign(x) : Math.abs(x) < 0.35 ? 0 : stick;
+    if (Math.abs(x) > Math.abs(y)) y = 0;
+    else x = 0;
+    const pushed = (v, before) => (Math.abs(v) > 0.7 ? Math.sign(v) : Math.abs(v) < 0.35 ? 0 : before);
+    const forth = pushed(y, stride);
+    if (forth && forth !== stride) on.stride?.(forth < 0 ? 0 : 180);
+    stride = forth;
+    const now = pushed(x, stick);
     if (now && now !== stick) {
       heading = turn(heading + 30 * now);
       pillYaw = turn(pillYaw + 30 * now);
@@ -922,7 +1176,7 @@ export function createTourWorld(canvas, on = {}) {
         pillYaw = headYaw();
         on.xrReady?.();
       }
-      snapTurn();
+      readSticks();
       rig.position.copy(head);
       rig.rotation.y = heading * RAD;
       const drift = turn(headYaw() - pillYaw);
@@ -934,7 +1188,7 @@ export function createTourWorld(canvas, on = {}) {
       return;
     }
     markerGroup.visible = false;
-    if (sized) {
+    if (sized || renderer.getPixelRatio() !== density()) {
       sized = false;
       resize();
     }
@@ -950,7 +1204,9 @@ export function createTourWorld(canvas, on = {}) {
     camera.lookAt(direction(view.yaw, view.pitch));
     camera.updateProjectionMatrix();
     camera.updateMatrixWorld(true);
-    renderer.render(scene, camera);
+    ringAt(mouse && !walking && (!pointers.size || click) ? under(mouse.x, mouse.y) : null);
+    if (walking) drawWalk();
+    else renderer.render(scene, camera);
     on.frame?.(view);
   }
   renderer.setAnimationLoop(frame);
@@ -968,7 +1224,10 @@ export function createTourWorld(canvas, on = {}) {
     lookTo,
     bringTo,
     zoom,
+    nudge,
     view,
+    /** The direction the visitor faces, in picture degrees. */
+    facing: () => (xrOn() ? headYaw() : view.yaw),
     exitVR: () => renderer.xr.getSession()?.end(),
     get presenting() { return xrOn(); },
     setMenuLabel(text) {
@@ -977,7 +1236,13 @@ export function createTourWorld(canvas, on = {}) {
     },
     refresh() { dirty = true; },
     // For checks in the browser
-    get inside() { return { markers, info, pill, rig, front, back, heading, cache, hands, headYaw: headYaw() }; },
+    checkWalk({ maps, shapes: both, way, k }) {
+      maps.forEach((map, i) => dress(shells[i], map, both[i]));
+      walking = 2;
+      poseWalk(new THREE.Vector3(...way), k);
+      dirty = true;
+    },
+    get inside() { return { markers, info, pill, rig, front, back, heading, cache, shapes, here, hands, ring, shells, blend, headYaw: headYaw() }; },
     dispose() {
       disposed = true;
       ticket++;
@@ -992,7 +1257,12 @@ export function createTourWorld(canvas, on = {}) {
       });
       [info, pill].forEach((b) => b.free());
       cache.forEach((t) => t.dispose());
-      [...Object.values(geometry), lineGeo, dotGeo, lineMat, dotMat, front.material, back.material].forEach((g) => g.dispose());
+      shapes.forEach((s) => s.then((t) => t?.dispose()));
+      shells.forEach((s) => {
+        s.material.dispose();
+        s.target.dispose();
+      });
+      [...Object.values(geometry), shellGeometry, screen.geometry, blend, ring.geometry, ring.material, lineGeo, dotGeo, lineMat, dotMat, front.material, back.material].forEach((g) => g.dispose());
       renderer.dispose();
       renderer.forceContextLoss(); // free the graphics memory at once; browsers allow only a few contexts
     },

@@ -1,14 +1,17 @@
 import { loadCoast, SCENES } from "../../data/geotime";
 import { drawGlobe, facing, readCoast } from "./globe";
 import { CARD_ROWS, TEXT } from "./tourText";
-import { bearing, createTourWorld, direction } from "./tourWorld";
+import { bearing, createTourWorld, direction, turn } from "./tourWorld";
+import { route, SIDES } from "./ways";
 
 // ─── THE VISIT ──────────────────────────────────────────────────────────────
 // Which period, standpoint and evidence card is open, what was examined so far.
-// It lives outside React because the engine and the headset panels need the
+//
+// -jr It lives outside React because the engine and the headset panels need the
 // current state between two renders. The page reads it with useSyncExternalStore.
 
 const KEY = "geoknow_vr_geotime";
+const RAD = Math.PI / 180;
 const EYE_TO_GROUND = 1.35; // the walking arrow stands on the ground of the other standpoint
 
 function readSaved() {
@@ -45,14 +48,17 @@ export const plain = (text) => text.replaceAll("*", "");
 
 export function createTour(canvas, { lang, sceneId, onScene }) {
   const listeners = new Set();
-  let placePins = () => {};
+  const watchers = new Set(); // run after every new picture on the screen
   let state = {
     lang,
     scene: null,
     node: "a",
     spot: null,
     markers: [],
-    notice: null, // { scale, how }: which hints to show
+    aim: null, // the marker a click would choose
+    notice: null, // { scale, how, noWay, look }: which hints to show
+    led: false, // the open point was chosen by "next point", not by the visitor
+    stop: null, // { label, points }: said by a screen reader after a walk
     progress: 0, // of the sharp picture, 0–1
     ready: false, // the first picture is on screen
     moving: false,
@@ -74,24 +80,74 @@ export function createTour(canvas, { lang, sceneId, onScene }) {
   };
   const text = () => TEXT[state.lang];
 
+  // Standpoints are a small net. `state.node` is where the visitor is or is going,
+  // `standing` is the one whose picture is on show.
+  let standing = null;
+  let plan = []; // standpoints still to pass on the way to a place that was clicked
+  let goal = null; // id of the point the visitor is being taken to
+  let wanted = false; // "next point" was pressed during a walk
+  /** The visitor does something else: stay at the next standpoint, open nothing. */
+  const halt = () => {
+    plan = [];
+    goal = null;
+    wanted = false;
+  };
+  const atRest = () => !state.moving && standing === state.scene.pictures[state.node];
+  let held = null; // the walking key that is down
+
   const world = createTourWorld(canvas, {
-    frame: () => placePins(),
+    frame: () => watchers.forEach((f) => f()),
     leaving: () => set({ moving: true }),
-    shown() {
+    shown(pictures) {
+      standing = pictures;
       set({ moving: false, ready: true });
       mark();
+      if (standing !== state.scene.pictures[state.node]) return; // the next picture is on its way
+      if (plan.length) onward();
+      else if (goal) press(goal, true);
+      else if (wanted) next();
+      else if (held) step(held, true);
+      if (walked && !world.presenting && standing === state.scene.pictures[state.node]) arrive();
     },
-    sharp: () => world.prefetch(state.scene.pictures[state.node === "a" ? "b" : "a"]),
-    touched: () => { if (state.notice) set({ notice: null }); },
+    sharp() {
+      failures = 0;
+      const { pictures, nodes } = state.scene;
+      world.prefetch(Object.values(pictures), Object.keys(nodes[state.node].go).map((to) => pictures[to]));
+    },
+    touched() {
+      goal = null; // the visitor looks around: no card opens by itself now
+      wanted = false;
+      if (state.notice && !state.notice.how) set({ notice: null }); // how to move stays until it was done once
+    },
     progress: (progress) => set({ progress }),
     error(e) {
       console.error(e);
-      set({ error: true, moving: false });
+      halt();
+      walked = null;
+      failures++;
+      missing = state.node;
+      // After a walk that failed the visitor still stands at the old place: everything there goes on working.
+      const { pictures } = state.scene;
+      const node = Object.keys(pictures).find((n) => pictures[n] === standing) || missing;
+      set({ error: true, moving: false, node });
+      if (node !== missing) mark();
       if (world.presenting) panelError();
     },
-    marker: press,
+    marker: (id) => press(id),
     action: act,
+    ground: walkTo,
+    aim(pos) {
+      const free = pos && atRest();
+      const spot = free ? spotAt(pos) : null;
+      const to = free && !spot ? goalOf(pos) : null;
+      const aim = spot || (to && `go:${to}`);
+      if (aim !== state.aim) set({ aim });
+      return spot ? "look" : to && "walk";
+    },
+    stride: (side) => stride(side ? "back" : "forward"),
     xr(presenting) {
+      halt();
+      held = null;
       set({ presenting, spot: null });
       if (!presenting) mark();
     },
@@ -106,6 +162,7 @@ export function createTour(canvas, { lang, sceneId, onScene }) {
   // ── Moving around ──
   function mark() {
     const { scene, node, found } = state;
+    if (standing !== scene.pictures[node]) return;
     const { eye, go } = scene.nodes[node];
     const paths = Object.entries(go).map(([to, label]) => {
       const [x, y, z] = scene.nodes[to].eye;
@@ -129,36 +186,200 @@ export function createTour(canvas, { lang, sceneId, onScene }) {
   function open(id, node = "a") {
     const scene = SCENES.find((s) => s.id === id) || SCENES[0];
     if (scene === state.scene && node === state.node && !state.error) return;
-    set({ scene, node, spot: null, error: false, notice: { scale: !!scene.notice, how: !state.found.length } });
+    if (state.scene) world.setMarkers([]); // they belong to the picture that is leaving
+    lesson = { scale: !!scene.notice, how: !moved };
+    set({ scene, node, spot: null, aim: null, stop: null, markers: [], error: false, notice: lesson });
     const [yaw, pitch] = firstView(scene.nodes[node]);
+    halt();
+    walked = null;
     world.show(scene.pictures[node], { yaw, pitch });
     if (world.presenting) panelIntro();
     onScene?.(scene);
   }
 
-  function walk(to) {
-    const { scene, node } = state;
-    const [toward] = bearing(fromEye(scene.nodes[node].eye, { at: scene.nodes[to].eye }));
-    const [yaw, pitch] = firstView(scene.nodes[to]);
-    set({ node: to, spot: null, notice: null });
-    world.show(scene.pictures[to], { toward, yaw, pitch });
+  const AHEAD = []; // keep looking where the visitor looks now
+
+  /** Move to another standpoint and turn to a view on the way: to what it is about, unless told otherwise. */
+  function walk(to, [yaw, pitch] = firstView(state.scene.nodes[to])) {
+    const { scene } = state;
+    moved = true;
+    walked = scene.nodes[state.node].go[to] || Object.values(scene.nodes).find((n) => n.go[to]).go[to];
+    keepFocus();
+    set({ node: to, spot: null, notice: null, aim: null, error: false });
+    world.show(scene.pictures[to], { walk: true, yaw, pitch });
     if (world.presenting) show(null);
   }
 
-  const retry = () => open(state.scene.id, state.node);
+  let setOff = 0; // when the present leg began
+  /** The next leg of a longer way. If it leads to a point, the last leg turns to it. */
+  function onward() {
+    setOff = performance.now();
+    const to = plan.shift();
+    const spot = !plan.length && state.scene.spots.find((p) => p.id === goal);
+    walk(to, spot ? bearing(fromEye(state.scene.nodes[to].eye, spot)) : AHEAD);
+  }
 
-  function press(id) {
+  /** Take the visitor to a point that was not opened yet: the nearest one here, else one at the nearest standpoint. */
+  function next() {
+    const { scene, node, found } = state;
+    if (goal) return; // on the way already
+    wanted = !atRest();
+    if (wanted) return;
+    const { eye } = scene.nodes[node];
+    const effort = (p) =>
+      p.node === node ? Math.abs(turn(bearing(fromEye(eye, p))[0] - world.facing())) / 360 : route(scene.nodes, node, p.node).length;
+    const left = scene.spots.filter((p) => !found.includes(spotKey(scene, p)));
+    if (!left.length) return;
+    const spot = left.reduce((a, b) => (effort(b) < effort(a) ? b : a));
+    keepFocus();
+    closeSpot();
+    goal = spot.id;
+    plan = route(scene.nodes, node, spot.node);
+    if (plan.length) onward();
+    else world.lookTo(...bearing(fromEye(eye, spot))).then(() => { if (goal === spot.id) press(goal, true); });
+  }
+
+  /** The neighbours of the standpoint on show and the direction in which each lies. */
+  function ways() {
+    const { nodes, pictures } = state.scene;
+    if (standing !== pictures[state.node]) return [];
+    const { eye, go } = nodes[state.node];
+    return Object.keys(go).map((to) => ({ to, yaw: bearing(fromEye(eye, { at: nodes[to].eye }))[0] }));
+  }
+  const closest = (yaw, limit) =>
+    ways().map((w) => ({ ...w, off: Math.abs(turn(w.yaw - yaw)) })).filter((w) => w.off < limit).sort((a, b) => a.off - b.off)[0]?.to || null;
+  const wayTo = (side) => closest(world.facing() + SIDES[side][0], SIDES[side][1]);
+
+  let moved = false; // has walked or opened a point: no more need to explain how
+  let lesson = null; // the first hint of a scene
+  let walked = null; // label of the way just taken
+  let missing = null; // the standpoint whose picture did not arrive
+  let failures = 0; // in a row
+  let forget = 0;
+  /** A hint that goes away by itself. */
+  function tell(notice, ms) {
+    set({ notice });
+    clearTimeout(forget);
+    forget = setTimeout(() => { if (state.notice === notice) set({ notice: moved ? null : lesson }); }, ms);
+  }
+
+  /** The end of a walk: say what is here, and show a hint when nothing of it is in view. */
+  function arrive() {
+    const points = state.markers.filter((m) => m.kind === "look");
+    const { clientWidth: w, clientHeight: h } = canvas;
+    const seen = points.some((m) => {
+      const at = world.project(m.pos);
+      return at && at.x > 20 && at.x < w - 20 && at.y > h * 0.12 && at.y < h * 0.76;
+    });
+    set({ stop: { label: walked, points: points.length } });
+    walked = null;
+    if (!seen && !state.spot) tell({ look: points.length }, 7000);
+  }
+
+  /** The point or the card that has the keyboard focus is about to go: the picture takes it. */
+  function keepFocus() {
+    if (document.activeElement?.closest(".vrg-pins, .vrg-evidence")) canvas.focus({ preventScroll: true });
+  }
+
+  /** Nothing to walk to in this direction (degrees from where the visitor looks). */
+  function noWay(side) {
+    world.nudge(side);
+    keepFocus();
+    set({ spot: null });
+    tell({ noWay: true }, 3000);
+  }
+
+  /** One step forward, back, left or right, seen from where the visitor looks. */
+  function step(side, quiet = false) {
+    if (!atRest()) return;
+    const to = wayTo(side);
+    if (to) walk(to, AHEAD);
+    else if (!quiet) noWay(SIDES[side][0]);
+  }
+  function stride(side) {
+    halt();
+    step(side);
+  }
+
+  /** A walking key goes down (a side) or up (null). While it is held, the walk goes on. */
+  function hold(side) {
+    if (side === held) return;
+    held = side;
+    if (side) stride(side);
+  }
+
+  /** The point whose thing is at this place: near it in the scene, and no arrow is nearer on the screen. */
+  function spotAt(pos) {
+    const here = Math.hypot(...pos);
+    let [best, least] = [null, 8]; // degrees
+    for (const m of state.markers) {
+      const far = Math.hypot(...m.pos);
+      const off = Math.acos(Math.min(1, m.pos.reduce((sum, v, i) => sum + v * pos[i], 0) / far / here)) / RAD;
+      const gap = Math.hypot(...m.pos.map((v, i) => v - pos[i]));
+      if (off < least && (m.kind === "go" || gap < 0.2 * far)) [best, least] = [m, off];
+    }
+    return best?.kind === "look" ? best.id : null;
+  }
+
+  /** The standpoint a click on this place leads to: the one nearest to it, or the neighbour in that direction. */
+  function goalOf([x, y, z]) {
+    const { nodes } = state.scene;
+    const [yaw, pitch] = bearing([x, y, z]);
+    if (pitch > 25) return null; // the sky
+    const { eye } = nodes[state.node];
+    let best = null;
+    let gap = Math.hypot(x, z);
+    for (const to of Object.keys(nodes)) {
+      const [nx, , nz] = fromEye(eye, { at: nodes[to].eye });
+      const d = Math.hypot(nx - x, nz - z);
+      if (to !== state.node && d < gap) [best, gap] = [to, d];
+    }
+    return best || closest(yaw, 40);
+  }
+
+  function walkTo(pos, pointer) {
+    if (!atRest()) {
+      if (performance.now() - setOff > 500) halt(); // not the second half of a double click
+      return;
+    }
+    halt();
+    if (state.spot && pointer === "touch") { // the first tap beside a card closes it
+      closeSpot();
+      return;
+    }
+    const spot = spotAt(pos);
+    const to = goalOf(pos);
+    if (spot) press(spot);
+    else if (!to) {
+      const [yaw, pitch] = bearing(pos);
+      if (state.spot || world.presenting || pitch > -3) closeSpot();
+      else noWay(turn(yaw - world.facing()));
+    } else if (world.presenting) walk(to);
+    else {
+      plan = route(state.scene.nodes, state.node, to);
+      if (plan.length) onward();
+    }
+  }
+
+  function retry() {
+    // Twice in vain: perhaps a new version of the site is online and the old pictures are gone.
+    if (failures > 1 && navigator.onLine && !world.presenting) window.location.reload();
+    else open(state.scene.id, missing);
+  }
+
+  function press(id, led = false) {
+    halt();
     if (id.startsWith("go:")) {
       const to = id.slice(3);
-      if (state.error) open(state.scene.id, to);
-      else if (to !== state.node) walk(to);
+      if (to !== state.node) walk(to);
       return;
     }
     // A press can arrive while the old picture still fades.
     const spot = state.scene.spots.find((p) => p.id === id && p.node === state.node);
     if (!spot) return;
     const key = spotKey(state.scene, spot);
-    set({ spot, notice: null, found: state.found.includes(key) ? state.found : [...state.found, key] });
+    moved = true;
+    set({ spot, led, notice: null, found: state.found.includes(key) ? state.found : [...state.found, key] });
     save();
     mark();
     if (world.presenting) panelEvidence(spot);
@@ -196,12 +417,17 @@ export function createTour(canvas, { lang, sceneId, onScene }) {
 
   function panelEvidence(spot) {
     const [yaw] = bearing(fromEye(state.scene.nodes[state.node].eye, spot));
+    const t = text();
+    const all = state.scene.spots.length;
+    const seen = examined(state, state.scene);
     show({
-      tag: text().level[spot.level],
+      tag: `${t.level[spot.level]}  ·  ${seen < all ? t.count(seen, all) : t.countDone}`,
       title: spot.title[state.lang],
       sub: spot.sci[state.lang],
       rows: evidenceRows(spot, state.lang),
-      buttons: [{ text: text().vr.close, act: "close", tone: "main" }],
+      buttons: seen < all
+        ? [{ text: t.vr.close, act: "close", tone: "main" }]
+        : [{ text: t.toQuiz, act: "quiz", tone: "main" }, { text: t.vr.close, act: "close" }],
     }, yaw);
   }
 
@@ -358,15 +584,21 @@ export function createTour(canvas, { lang, sceneId, onScene }) {
     },
     /** `f` runs after every new picture on the screen: the page moves its buttons then. */
     onFrame(f) {
-      placePins = f;
+      watchers.add(f);
       world.refresh();
-      return () => { placePins = () => {}; };
+      return () => watchers.delete(f);
     },
     project: world.project,
     lookAt: (pos) => world.lookTo(...bearing(pos)),
     bringTo: world.bringTo,
     open,
-    press,
+    press: (id) => press(id),
+    next,
+    halt,
+    step: stride,
+    hold,
+    wayTo,
+    facing: world.facing,
     retry,
     closeSpot,
     answer,
@@ -378,6 +610,7 @@ export function createTour(canvas, { lang, sceneId, onScene }) {
       mark();
     },
     dispose() {
+      clearTimeout(forget);
       navigator.xr?.removeEventListener?.("devicechange", checkSupport);
       listeners.clear();
       world.dispose();

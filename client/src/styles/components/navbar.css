@@ -463,6 +463,36 @@
   }
 }
 
+/* The longer English button must fit on the narrowest phones. */
+@media (max-width: 380px) {
+  .dk-nav-logo {
+    height: 30px;
+  }
+
+  .dk-nav-actions {
+    gap: 5px;
+  }
+
+  .dk-nav-primary-btn {
+    padding: 0 9px;
+  }
+}
+
+@media (max-width: 340px) {
+  .dk-nav-logo {
+    height: 22px;
+  }
+
+  .dk-nav-actions {
+    gap: 3px;
+  }
+
+  .dk-nav-primary-btn {
+    padding: 0 7px;
+    font-size: 12px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .dk-mega-panel,
   .dk-mobile-drawer {

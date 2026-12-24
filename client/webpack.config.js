@@ -39,10 +39,11 @@ module.exports = {
         type: "asset/resource",
       },
 
-      // VR GeoTime: the 360° pictures get a folder of their own, so that
-      // public/_headers can let browsers keep them.
+      // VR GeoTime: the 360° pictures and their distances get a folder of their
+      // own, so that public/_headers can let browsers keep them.
       {
-        test: /\.webp$/i,
+        test: /\.(webp|bin)$/i,
+        include: path.resolve(__dirname, "src/assets/geotime"),
         type: "asset/resource",
         generator: { filename: "assets/geotime/[name].[contenthash:8][ext]" },
       },
@@ -57,6 +58,7 @@ module.exports = {
 
       {
         test: /\.(glb|gltf|bin)$/i,
+        exclude: path.resolve(__dirname, "src/assets/geotime"),
         type: "asset/resource",
       },
     ],

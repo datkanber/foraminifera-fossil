@@ -1,0 +1,19 @@
+/* Shown in place of a page that could not be loaded. */
+.page-error {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  min-height: 70vh;
+  padding: 120px 24px 60px;
+  text-align: center;
+}
+
+.page-error :is(h1, p) {
+  margin: 0;
+}
+
+.page-error h1 {
+  font-size: 32px;
+  font-weight: 500;
+}

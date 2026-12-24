@@ -33,7 +33,7 @@ export default function GlobeView({ scene, lang }) {
   useEffect(draw);
 
   const drag = (e) => {
-    if (!e.buttons || !shown) return;
+    if (!grip.current || !shown) return;
     const k = 120 / SIZE;
     turn.current.lon -= (e.clientX - grip.current.x) * k;
     turn.current.lat = Math.max(-85, Math.min(85, turn.current.lat + (e.clientY - grip.current.y) * k));
@@ -55,6 +55,7 @@ export default function GlobeView({ scene, lang }) {
           grip.current = { x: e.clientX, y: e.clientY };
         }}
         onPointerMove={drag}
+        onLostPointerCapture={() => { grip.current = null; }}
       />
       <div>
         <button type="button" aria-pressed={when === "then"} onClick={() => setWhen("then")}>

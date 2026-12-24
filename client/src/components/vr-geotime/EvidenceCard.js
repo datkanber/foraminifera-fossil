@@ -7,8 +7,8 @@ export const Rich = ({ text }) => text.split("*").map((part, i) => (i % 2 ? <i k
 /** How sure we are: evidence, inference, guess or nothing found. */
 export const Level = ({ level, lang }) => <span className={`vrg-level is-${level}`}>{TEXT[lang].level[level]}</span>;
 
-/** One point in the picture: what you see, the evidence, what follows, what we made up. */
-export default function EvidenceCard({ spot, lang, onClose }) {
+/** One point in the picture: what you see, the evidence, what follows, what we made up. Then the button given as children. */
+export default function EvidenceCard({ spot, lang, onClose, children }) {
   return (
     <div className="vrg-evidence">
       <Level level={spot.level} lang={lang} />
@@ -22,6 +22,7 @@ export default function EvidenceCard({ spot, lang, onClose }) {
           </div>
         ))}
       </dl>
+      {children}
       <button type="button" className="vrg-close" onClick={onClose} aria-label={TEXT[lang].close}>×</button>
     </div>
   );

@@ -51,6 +51,10 @@
   outline-offset: -4px;
 }
 
+.vrg-view.is-target { /* a click leads somewhere: to another standpoint, or to the evidence about this thing */
+  cursor: pointer;
+}
+
 .vrg-view.is-grabbing {
   cursor: grabbing;
 }
@@ -173,14 +177,52 @@
   margin-top: 4px !important;
 }
 
-.vrg-count {
-  width: fit-content;
-  margin-top: 10px !important;
-  padding: 3px 10px;
+.vrg-found {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.vrg-count,
+.vrg-next {
+  padding: 4px 10px;
   border-radius: 6px;
   background: rgba(11, 11, 12, 0.82);
   font-size: 13px;
   font-weight: 500;
+  line-height: 20px;
+}
+
+/* To the next point that was not opened yet, or to the question at the end. */
+.vrg-next {
+  border: 0;
+  color: #FFFFFF;
+  font-weight: 600;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.vrg-next::after {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 2px 1px 8px;
+  border: solid currentColor;
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+}
+
+.vrg-next:hover {
+  background: #3A3A3E;
+}
+
+.vrg-evidence .vrg-next {
+  margin-top: 14px;
+  padding: 7px 14px;
+  border: 1px solid var(--line);
 }
 
 .vrg-tools {
@@ -289,11 +331,11 @@
   pointer-events: none;
 }
 
-.vrg-pin:is(:hover, :focus-visible, .is-open) i {
+.vrg-pin:is(:hover, :focus-visible, .is-open, .is-aim) i {
   transform: scale(1.16);
 }
 
-.vrg-pin:is(:hover, :focus-visible, .is-go) span {
+.vrg-pin:is(:hover, :focus-visible, .is-go, .is-aim) span {
   opacity: 1;
 }
 
@@ -301,6 +343,96 @@
 .vrg-pins.is-moving .vrg-pin {
   opacity: 0;
   pointer-events: none;
+}
+
+/* ── Walking: W A S D around a compass ── */
+.vrg-pad {
+  --key: 28px;
+  --dial: 76px;
+
+  position: absolute;
+  right: var(--edge);
+  bottom: var(--dock);
+  display: grid;
+  grid-template: var(--key) var(--dial) var(--key) / var(--key) var(--dial) var(--key);
+  gap: 4px;
+  place-items: center;
+  pointer-events: none;
+}
+
+.vrg-pad svg {
+  grid-area: 2 / 2;
+  width: var(--dial);
+  height: var(--dial);
+}
+
+.vrg-pad svg > circle {
+  fill: rgba(11, 11, 12, 0.72);
+  stroke: rgba(255, 255, 255, 0.4);
+}
+
+.vrg-pad-view {
+  fill: rgba(255, 255, 255, 0.2);
+}
+
+.vrg-pad g :is(circle, path) {
+  fill: none;
+  stroke: #FFFFFF;
+  stroke-width: 1.8;
+}
+
+.vrg-pad .is-go path {
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.vrg-pad .is-done circle {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+
+.vrg-pad button {
+  width: var(--key);
+  height: var(--key);
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 7px;
+  background: rgba(11, 11, 12, 0.72);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.vrg-pad button:hover {
+  background: #2A2A2E;
+}
+
+.vrg-pad button[data-off] {
+  border-color: rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.vrg-pad .is-forward { grid-area: 1 / 2; }
+.vrg-pad .is-left { grid-area: 2 / 1; }
+.vrg-pad .is-back { grid-area: 3 / 2; }
+.vrg-pad .is-right { grid-area: 2 / 3; }
+
+/* Fingers walk by tapping the ground: only the compass stays. */
+@media (pointer: coarse) {
+  .vrg-pad {
+    --key: 0px;
+    --dial: 60px;
+
+    gap: 0;
+  }
+
+  .vrg-pad button {
+    display: none;
+  }
 }
 
 /* ── Hint line ── */
@@ -742,12 +874,27 @@
     width: auto;
   }
 
+  .has-card > .vrg-pad {
+    right: calc(var(--card) + var(--edge));
+  }
+
   .has-card > .vrg-view {
     width: calc(100% - var(--card));
   }
 
   .has-card > .vrg-dock {
     padding-right: var(--edge);
+  }
+}
+
+/* The scene card leaves little room for the picture here. */
+@media (min-width: 1000px) and (max-width: 1210px) {
+  .has-card > .vrg-pad {
+    display: none;
+  }
+
+  .has-card .vrg-evidence { /* below the buttons of the title line */
+    max-height: calc(100% - var(--dock) - var(--top) - 50px);
   }
 }
 
@@ -780,6 +927,10 @@
   .vrg-dock {
     padding-right: 92px;
   }
+
+  .vrg-pad { /* the assistant button is at the edge */
+    right: calc(var(--edge) + 52px);
+  }
 }
 
 @media (max-width: 999px) {
@@ -792,7 +943,7 @@
     border-radius: var(--radius-card) var(--radius-card) 0 0;
   }
 
-  .has-card .vrg-tools {
+  .has-card :is(.vrg-tools, .vrg-pins, .vrg-pad, .vrg-dock) { /* the card lies on them */
     visibility: hidden;
   }
 }
@@ -849,7 +1000,24 @@
   }
 
   .vrg-notice {
-    max-width: calc(100% - 2 * var(--edge) - 54px); /* the assistant button is beside it */
+    max-width: calc(100% - 2 * var(--edge) - 58px); /* the assistant button and the compass are beside it */
+  }
+
+  .vrg-pad {
+    --key: 0px;
+    --dial: 50px;
+
+    right: var(--edge);
+    bottom: calc(var(--dock) + 62px);
+    gap: 0;
+  }
+
+  .vrg-pad button {
+    display: none;
+  }
+
+  .has-evidence > .vrg-pad {
+    display: none;
   }
 
   .vrg-evidence {
@@ -860,6 +1028,13 @@
 
   .has-evidence .vrg-head > div:first-child {
     visibility: visible;
+  }
+}
+
+/* The smallest phones: the first hint would lie on the button to the next point. */
+@media (max-width: 340px) {
+  .vrg-stage:has(.vrg-notice) .vrg-when {
+    display: none;
   }
 }
 
@@ -886,6 +1061,20 @@
   .vrg-evidence {
     top: var(--top);
     max-height: none;
+  }
+
+  .has-card .vrg-evidence {
+    top: calc(var(--top) + 50px);
+  }
+
+  .vrg-notice {
+    padding: 6px 12px;
+    font-size: 13.5px;
+    line-height: 1.4;
+  }
+
+  .vrg-stage:has(.vrg-notice) :is(.vrg-when, .vrg-found) { /* no room for both */
+    display: none;
   }
 }
 
@@ -914,6 +1103,12 @@
 
   .app-layout:has(.vrg-evidence) .geoknow-chat:not(:has(.geoknow-chat-panel)) {
     display: none;
+  }
+}
+
+@media (max-height: 560px) and (max-width: 1099px) {
+  .app-layout:has(.vrg-stage) .geoknow-chat:not(:has(.geoknow-chat-panel)) {
+    bottom: calc(84px + 8px);
   }
 }
 

@@ -6,14 +6,15 @@ import HelpDialog from "../components/vr-geotime/HelpDialog";
 import Markers from "../components/vr-geotime/Markers";
 import PeriodDock from "../components/vr-geotime/PeriodDock";
 import SceneCard from "../components/vr-geotime/SceneCard";
-import { createTour, examined } from "../components/vr-geotime/tourStore";
+import WalkPad from "../components/vr-geotime/WalkPad";
+import { createTour, examined, plain } from "../components/vr-geotime/tourStore";
 import { TEXT } from "../components/vr-geotime/tourText";
 import "../styles/pages/vr-geotime.css";
 
 // ─── VR GEOTIME ─────────────────────────────────────────────────────────────
 // Twelve geological periods as 360° pictures, on a screen or in a headset.
-//   components/vr-geotime/tourWorld.js  the engine: pictures, looking, WebXR
-//   components/vr-geotime/tourStore.js  the visit: what is open, headset panels
+//   components/vr-geotime/tourWorld.js  the engine: pictures, looking, walking, WebXR
+//   components/vr-geotime/tourStore.js  the visit: where we are, what is open, headset panels
 //   data/geotime/                       periods, texts, drawings, coastlines
 // This file puts the buttons and cards around the picture.
 
@@ -30,12 +31,16 @@ function Icon({ name }) {
 
 function Tour({ tour, stage }) {
   const state = useSyncExternalStore(tour.subscribe, tour.getState);
-  const { scene, spot, notice, lang } = state;
+  const { scene, spot, notice, stop, lang } = state;
   const t = TEXT[lang];
   const [cardOpen, setCardOpen] = useState(false);
   const [help, setHelp] = useState(null);
   const [full, setFull] = useState(false);
   const seen = examined(state, scene);
+  const all = scene.spots.length;
+  const opener = useRef(null); // the button of the scene card
+  const wasOpen = useRef(false);
+  const [toQuiz, setToQuiz] = useState(0); // counts the presses of "go to the question"
 
   useEffect(() => {
     const onChange = () => setFull(!!document.fullscreenElement);
@@ -51,20 +56,45 @@ function Tour({ tour, stage }) {
     stage.classList.toggle("is-presenting", state.presenting);
   });
 
+  // Keyboard focus follows the scene card: into it where it covers its own button, and back when it closes.
+  useEffect(() => {
+    if (cardOpen && getComputedStyle(opener.current).visibility === "hidden") {
+      stage.querySelector(".vrg-card .vrg-close").focus({ preventScroll: true });
+    }
+    if (!cardOpen && wasOpen.current && document.activeElement === document.body) opener.current.focus({ preventScroll: true });
+    wasOpen.current = cardOpen;
+  }, [cardOpen]);
+
+  // The question stands far down in the scene card.
+  useEffect(() => {
+    if (!toQuiz) return;
+    const quiz = stage.querySelector(".vrg-quiz");
+    quiz.parentElement.scrollTop += quiz.getBoundingClientRect().top - quiz.parentElement.getBoundingClientRect().top - 12;
+    quiz.querySelector("button").focus({ preventScroll: true });
+  }, [toQuiz]);
+
   // An opened card must not lie on the thing it is about: turn the view until it stands beside (or above) it.
   useEffect(() => {
     if (!spot || state.presenting) return;
     const view = stage.getBoundingClientRect();
     const card = stage.querySelector(".vrg-evidence").getBoundingClientRect();
-    const pin = stage.querySelector(`[data-id="${spot.id}"]`).getBoundingClientRect();
-    const [x, y] = [(pin.left + pin.right) / 2, (pin.top + pin.bottom) / 2];
+    const { pos } = state.markers.find((m) => m.id === spot.id);
+    const at = tour.project(pos);
+    if (!at) return;
+    const [x, y] = [view.left + at.x, view.top + at.y];
     const near = 40;
     if (x > card.right + near || y < card.top - near || y > card.bottom + near) return;
     const beside = card.width < view.width * 0.6;
-    const { pos } = state.markers.find((m) => m.id === spot.id);
     const head = stage.querySelector(".vrg-head > div").getBoundingClientRect().bottom;
     if (beside) tour.bringTo(pos, (card.right + stage.querySelector("canvas").getBoundingClientRect().right) / 2 - view.left, y - view.top);
     else tour.bringTo(pos, view.width / 2, (head + card.top) / 2 - view.top);
+  }, [spot]);
+
+  // Who goes from card to card with the keyboard finds the button of the new card under their finger.
+  useEffect(() => {
+    const at = document.activeElement;
+    const free = at === document.body || at.matches(".vrg-view, .vrg-next");
+    if (spot && state.led && free && !state.presenting) stage.querySelector(".vrg-evidence .vrg-next").focus({ preventScroll: true });
   }, [spot]);
 
   function closeSpot() {
@@ -77,7 +107,7 @@ function Tour({ tour, stage }) {
 
   useEffect(() => {
     const onKey = (e) => {
-      if (e.key !== "Escape" || e.defaultPrevented) return;
+      if (e.key !== "Escape" || e.defaultPrevented || e.target.closest("dialog")) return;
       if (spot) closeSpot();
       else setCardOpen(false);
     };
@@ -85,7 +115,35 @@ function Tour({ tour, stage }) {
     return () => stage.removeEventListener("keydown", onKey);
   });
 
-  const hints = [notice?.scale && scene.notice[lang], notice?.how && t.how].filter(Boolean);
+  function toggleCard() {
+    tour.halt();
+    setCardOpen(!cardOpen);
+  }
+  function enterVR() {
+    tour.halt();
+    tour.enterVR().then(setHelp);
+  }
+  function goOn() {
+    if (seen < all) tour.next();
+    else {
+      tour.closeSpot();
+      setCardOpen(true);
+      setToQuiz(toQuiz + 1);
+    }
+  }
+  const onward = (
+    <button type="button" className="vrg-next" onClick={goOn}>
+      {seen < all ? t.next : t.toQuiz}
+    </button>
+  );
+
+  const fingers = window.matchMedia?.("(pointer: coarse)").matches;
+  const hints = [
+    notice?.scale && scene.notice[lang],
+    notice?.how && (fingers ? t.howTouch : t.how),
+    notice?.noWay && t.noWay,
+    notice?.look && t.look(notice.look),
+  ].filter(Boolean);
 
   return (
     <>
@@ -96,16 +154,19 @@ function Tour({ tour, stage }) {
           <p className="vrg-period-name">{scene.period.name[lang]}</p>
           <h1><Rich text={scene.title[lang]} /></h1>
           <p className="vrg-when">{scene.when[lang]}, {scene.where[lang]}</p>
-          <p className="vrg-count" role="status">
-            {!state.ready ? t.loading : seen === scene.spots.length ? t.countDone : t.count(seen, scene.spots.length)}
-          </p>
+          <div className="vrg-found">
+            <p className="vrg-count" role="status">
+              {!state.ready ? t.loading : seen === all ? t.countDone : t.count(seen, all)}
+            </p>
+            {state.ready && onward}
+          </div>
         </div>
         <div className="vrg-tools">
-          <button type="button" className="vrg-button" aria-expanded={cardOpen} aria-controls="vrg-card" onClick={() => setCardOpen(!cardOpen)}>
+          <button type="button" className="vrg-button" ref={opener} aria-expanded={cardOpen} aria-controls="vrg-card" onClick={toggleCard}>
             <Icon name="card" />
             {t.cardButton}
           </button>
-          <button type="button" className="vrg-button is-main" onClick={() => tour.enterVR().then(setHelp)}>
+          <button type="button" className="vrg-button is-main" onClick={enterVR}>
             <Icon name="headset" />
             {t.vrButton}
           </button>
@@ -123,7 +184,7 @@ function Tour({ tour, stage }) {
         </div>
       </header>
 
-      {state.error ? (
+      {state.error && !spot ? (
         <p className="vrg-notice" role="alert">
           {t.failedPicture} <button type="button" onClick={tour.retry}>{t.retry}</button>
         </p>
@@ -131,9 +192,11 @@ function Tour({ tour, stage }) {
         !spot && hints.length > 0 && <p className="vrg-notice" role="status">{hints.join(" ")}</p>
       )}
 
-      <div aria-live="polite">{spot && <EvidenceCard key={spot.id} spot={spot} lang={lang} onClose={closeSpot} />}</div>
+      <p className="vrg-hidden" role="status">{stop && plain(t.stop(stop.label[lang], stop.points))}</p>
+      <div aria-live="polite">{spot && <EvidenceCard key={spot.id} spot={spot} lang={lang} onClose={closeSpot}>{onward}</EvidenceCard>}</div>
       {cardOpen && <SceneCard tour={tour} state={state} onClose={() => setCardOpen(false)} />}
 
+      <WalkPad tour={tour} state={state} />
       <PeriodDock state={state} onOpen={(id) => tour.open(id)} />
       <div className="vrg-progress" style={{ transform: `scaleX(${state.progress})`, opacity: state.progress < 1 ? 1 : 0 }} aria-hidden="true" />
       {help && <HelpDialog reason={help} lang={lang} onClose={() => setHelp(null)} />}
@@ -143,7 +206,7 @@ function Tour({ tour, stage }) {
 
 export default function VRGeoTime() {
   const { lang } = useLanguage();
-  const { hash } = useLocation();
+  const location = useLocation();
   const stage = useRef(null);
   const canvas = useRef(null);
   const [tour, setTour] = useState(null);
@@ -154,7 +217,7 @@ export default function VRGeoTime() {
     try {
       made = createTour(canvas.current, {
         lang,
-        sceneId: hash.slice(1),
+        sceneId: location.hash.slice(1),
         // The address names the period, so that a teacher can send a link to it.
         onScene: (scene) => window.history.replaceState(window.history.state, "", `#${scene.id}`),
       });
@@ -169,7 +232,22 @@ export default function VRGeoTime() {
   }, []);
 
   useEffect(() => { tour?.setLanguage(lang); }, [tour, lang]);
-  useEffect(() => { if (hash) tour?.open(hash.slice(1)); }, [tour, hash]);
+  // A link to a period, a typed address, the back button. Anything else after the "#" is not
+  // for the tour (the site has a link to its main content): the address then names the period again.
+  useEffect(() => {
+    if (!tour) return undefined;
+    const follow = () => {
+      if (window.location.pathname !== location.pathname) return; // on the way to another page
+      const id = window.location.hash.slice(1);
+      const shown = tour.getState().scene.id;
+      if (!tour.SCENES.some((s) => s.id === id)) window.history.replaceState(window.history.state, "", `#${shown}`);
+      else if (id !== shown) tour.open(id);
+    };
+    follow();
+    // The router does not know the addresses written by the tour, so it can miss a typed one.
+    window.addEventListener("popstate", follow);
+    return () => window.removeEventListener("popstate", follow);
+  }, [tour, location]);
   useEffect(() => {
     const before = document.title;
     document.title = TEXT[lang].pageTitle;
