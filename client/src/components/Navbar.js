@@ -38,8 +38,8 @@ const MEGA_MENUS = {
         to: "/vr-geotime",
         title: { tr: "VR GeoTime", en: "VR GeoTime" },
         desc: {
-          tr: "Jeolojik zaman dönemleri boyunca etkileşimli 3B/WebXR keşif.",
-          en: "Interactive 3D/WebXR exploration across geological epochs.",
+          tr: "12 jeolojik dönemi 360° sahnelerde, ekranda ya da VR gözlükle gez.",
+          en: "Visit 12 geological periods in 360° scenes, on screen or with a VR headset.",
         },
         badge: "NEW",
       },
@@ -88,10 +88,10 @@ const MEGA_MENUS = {
 const ALL_NAV_LINKS = [
   { to: "/", key: "nav.home" },
   { to: "/tani", key: "nav.diagnose", badge: "NEW" },
+  { to: "/vr-geotime", key: "nav.vrGeotime", badge: "NEW" },
   { to: "/vlm", key: "nav.vlm" },
   { to: "/jeoloji", key: "nav.geology" },
   { to: "/lab", key: "nav.lab" },
-  { to: "/vr-geotime", key: "nav.vrGeotime", badge: "NEW" },
   { to: "/haberler", key: "nav.news" },
   { to: "/hakkinda", key: "nav.about" },
   { to: "/iletisim", key: "nav.contact" },
@@ -286,8 +286,18 @@ export default function Navbar() {
                   {t("nav.diagnose")}
                 </Link>
                 <Link
-                  to="/jeoloji"
+                  to="/vr-geotime"
                   className="dk-nav-item"
+                  aria-current={isActive("/vr-geotime") ? "page" : undefined}
+                  onMouseEnter={() => setOpenMega(null)}
+                  onClick={closeAll}
+                >
+                  {t("nav.vrGeotime")}{" "}
+                  <span className="dk-mega-new">NEW</span>
+                </Link>
+                <Link
+                  to="/jeoloji"
+                  className="dk-nav-item dk-nav-item-wide"
                   aria-current={isActive("/jeoloji") ? "page" : undefined}
                   onMouseEnter={() => setOpenMega(null)}
                   onClick={closeAll}
@@ -296,7 +306,7 @@ export default function Navbar() {
                 </Link>
                 <Link
                   to="/haberler"
-                  className="dk-nav-item"
+                  className="dk-nav-item dk-nav-item-wide"
                   aria-current={isActive("/haberler") ? "page" : undefined}
                   onMouseEnter={() => setOpenMega(null)}
                   onClick={closeAll}

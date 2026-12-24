@@ -1,0 +1,85 @@
+// Checks the texts and pictures of the VR GeoTime page: node --test (npm test)
+import assert from "node:assert/strict";
+import { existsSync, readFileSync, statSync } from "node:fs";
+import { describe, test } from "node:test";
+import { PERIODS } from "../src/data/geotime/periods.js";
+import { CARD_ROWS, TEXT } from "../src/components/vr-geotime/tourText.js";
+
+const data = new URL("../src/data/geotime/", import.meta.url);
+const images = new URL("../src/assets/geotime/", import.meta.url);
+const LEVELS = ["evidence", "inference", "artistic", "none"];
+
+/** Every object with a "tr" key, wherever it is, must be a complete pair of texts. */
+function checkTexts(value, path) {
+  if (!value || typeof value !== "object") return;
+  if ("tr" in value || "en" in value) {
+    for (const lang of ["tr", "en"]) {
+      assert.ok(typeof value[lang] === "string" && value[lang].trim(), `${path}.${lang} is missing`);
+      assert.equal(value[lang].split("*").length % 2, 1, `${path}.${lang}: an italic mark (*) is not closed`);
+      assert.doesNotMatch(value[lang], /[<>&]/, `${path}.${lang} contains markup`);
+    }
+    return;
+  }
+  for (const [key, child] of Object.entries(value)) checkTexts(child, `${path}.${key}`);
+}
+
+const shape = (value) =>
+  value && typeof value === "object" ? Object.fromEntries(Object.entries(value).map(([k, v]) => [k, shape(v)])) : typeof value;
+
+test("the periods follow each other without gaps", () => {
+  assert.equal(PERIODS.length, 12);
+  PERIODS.slice(1).forEach((p, i) => assert.equal(p.from, PERIODS[i].to, p.id));
+  assert.equal(PERIODS.at(-1).to, 0);
+});
+
+test("the page has the same words in both languages", () => {
+  assert.deepEqual(shape(TEXT.en), shape(TEXT.tr));
+});
+
+for (const period of PERIODS) {
+  describe(period.id, () => {
+    const scene = JSON.parse(readFileSync(new URL(`scenes/${period.id}.json`, data), "utf8"));
+    const drawing = readFileSync(new URL(`scenes/${period.id}.svg`, data), "utf8");
+
+    test("lies in its period and has complete texts", () => {
+      assert.equal(scene.id, period.id);
+      assert.ok(scene.age <= period.from && scene.age >= period.to, `${scene.age} is outside the period`);
+      checkTexts(scene, period.id);
+    });
+
+    test("has six points, reachable from two standpoints", () => {
+      assert.equal(scene.spots.length, 6);
+      assert.equal(new Set(scene.spots.map((s) => s.id)).size, 6);
+      for (const node of ["a", "b"]) {
+        assert.ok(scene.nodes[node].go[node === "a" ? "b" : "a"], `no way back from ${node}`);
+        assert.ok(scene.spots.filter((s) => s.node === node).length >= 2, `too few points at ${node}`);
+      }
+      for (const spot of scene.spots) {
+        assert.ok(LEVELS.includes(spot.level), spot.id);
+        assert.ok(spot.at || spot.dir, `${spot.id} has no position`);
+        for (const key of ["title", "sci", "see", "proof", "infer"]) assert.ok(spot[key], `${spot.id}.${key}`);
+      }
+    });
+
+    test("has a complete card, drawing and question", () => {
+      assert.deepEqual(Object.keys(scene.card), CARD_ROWS);
+      for (const row of Object.values(scene.card)) assert.ok(LEVELS.includes(row.level));
+      const used = [...drawing.matchAll(/\{(\d+)\}/g)].map((m) => Number(m[1]));
+      assert.deepEqual([...new Set(used)].sort((a, b) => a - b), scene.figure.labels.map((_, i) => i));
+      assert.match(drawing, /^<svg viewBox="0 0 \d+ \d+">/);
+      assert.equal(scene.quiz.options.length, 3);
+      assert.ok(scene.quiz.options[scene.quiz.right]);
+      for (const source of scene.sources) assert.match(source.url, /^https:\/\//);
+    });
+
+    test("has its coastlines and pictures", () => {
+      assert.ok(existsSync(new URL(`coast/${scene.map.time}.json`, data)));
+      const files = ["a", "b"].flatMap((n) => [`${n}`, `${n}-s`, `${n}-vr`]).concat("thumb");
+      for (const name of files) {
+        const file = new URL(`${period.id}-${name}.webp`, images);
+        assert.ok(existsSync(file), `${period.id}-${name}.webp is missing`);
+        assert.ok(statSync(file).size < 5_000_000, `${period.id}-${name}.webp is too large`);
+      }
+    });
+  });
+}

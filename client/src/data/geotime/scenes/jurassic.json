@@ -1,0 +1,229 @@
+{
+  "id": "jurassic",
+  "age": 150,
+  "color": "#5CCBE0",
+  "title": { "tr": "Jura ırmak ovası", "en": "Jurassic floodplain" },
+  "when": { "tr": "150 milyon yıl önce", "en": "150 million years ago" },
+  "where": { "tr": "Morrison Formasyonu, ABD", "en": "Morrison Formation, USA" },
+  "map": { "time": 150, "then": [-36.5, 38.1], "now": [-109.3, 40.44] },
+  "thumb": [-52, 4, 56],
+  "nodes": {
+    "a": {
+      "eye": [0, 0, 1.7],
+      "start": [-22, -7],
+      "narrow": [-50, -3],
+      "go": { "b": { "tr": "Irmağa, sauropodun yanına git", "en": "Walk to the river and the sauropod" } }
+    },
+    "b": {
+      "eye": [15, 19, 1.4],
+      "start": [-14, 6],
+      "go": { "a": { "tr": "Ayak izlerine dön", "en": "Back to the footprints" } }
+    }
+  },
+  "spots": [
+    {
+      "id": "theropod-track",
+      "node": "a",
+      "dir": [-116, -25, 3.6],
+      "level": "evidence",
+      "title": { "tr": "Üç parmaklı izler", "en": "Three-toed tracks" },
+      "sci": { "tr": "Teropod izi", "en": "Theropod tracks" },
+      "see": {
+        "tr": "Üç sivri parmaklı izler düzgün bir çizgide ilerliyor.",
+        "en": "Tracks with three pointed toes run in a straight line."
+      },
+      "proof": {
+        "tr": "Morrison Formasyonu’nda etçillerin de uzun boyunlu otçulların da ayak izleri var.",
+        "en": "The Morrison Formation holds tracks of both meat-eaters and long-necked plant-eaters."
+      },
+      "infer": {
+        "tr": "İki ayaklı bir etçil geçti. İz yaklaşık 50 cm; kalça yüksekliği kabaca bunun dört katı: 2 m.",
+        "en": "A two-legged meat-eater walked here. The print is about 50 cm long; the hip was roughly four times as high: 2 m."
+      },
+      "guess": { "tr": "İzlerin bu noktada olması ve yönü.", "en": "That the tracks lie at this spot, and their direction." }
+    },
+    {
+      "id": "sauropod-track",
+      "node": "a",
+      "at": [3.45, -1.05, 0],
+      "level": "evidence",
+      "title": { "tr": "Yuvarlak, büyük izler", "en": "Large round tracks" },
+      "sci": { "tr": "Sauropod izi", "en": "Sauropod tracks" },
+      "see": {
+        "tr": "Büyük yuvarlak izlerin önünde daha küçük izler var.",
+        "en": "Smaller prints lie in front of the large round ones."
+      },
+      "proof": {
+        "tr": "Büyük iz arka ayağın, küçük iz ön ayağındır. Sauropod izleri genellikle böyledir.",
+        "en": "The large print is the hind foot, the small one the front foot. Sauropod tracks usually look like this."
+      },
+      "infer": {
+        "tr": "Dört ayak üzerinde yürüyen çok ağır bir otçul geçti.",
+        "en": "A very heavy plant-eater walked here on four legs."
+      }
+    },
+    {
+      "id": "stegosaurus",
+      "node": "a",
+      "at": [-10.2, 7.6, 2.9],
+      "level": "evidence",
+      "title": { "tr": "*Stegosaurus*", "en": "*Stegosaurus*" },
+      "sci": { "tr": "Plakalı otçul dinozor", "en": "Plated plant-eating dinosaur" },
+      "see": {
+        "tr": "Sırtında plakalar, kuyruğunda dört diken var.",
+        "en": "It has plates on its back and four spikes on its tail."
+      },
+      "proof": {
+        "tr": "Kemikleri Dinozor Ulusal Anıtı’nda *Allosaurus* ve sauropodlarla aynı yerde bulundu.",
+        "en": "Its bones were found at Dinosaur National Monument together with *Allosaurus* and sauropods."
+      },
+      "infer": {
+        "tr": "Dikenler savunmaya yarıyordu. Plakaların görevi hâlâ tartışılıyor.",
+        "en": "The spikes were for defence. What the plates were for is still debated."
+      },
+      "guess": { "tr": "Derisinin ve plakalarının rengi.", "en": "The colour of its skin and plates." }
+    },
+    {
+      "id": "no-grass",
+      "node": "a",
+      "dir": [9, -17, 6],
+      "level": "inference",
+      "title": { "tr": "Çim neden yok?", "en": "Why is there no grass?" },
+      "sci": { "tr": "Eğrelti örtüsü", "en": "Fern cover" },
+      "see": {
+        "tr": "Zeminde eğreltiler ve çıplak toprak var. Çim ve çiçek yok.",
+        "en": "Ferns and bare soil cover the ground. There is no grass and no flower."
+      },
+      "proof": {
+        "tr": "Kretase’den yaşlı kayaçlarda genel kabul gören çim veya çiçek fosili yok.",
+        "en": "No generally accepted fossil of grass or flowers comes from rocks older than the Cretaceous."
+      },
+      "infer": {
+        "tr": "Bir Jura resminde çayır görürsen resim yanlıştır.",
+        "en": "If a picture of the Jurassic shows a meadow, the picture is wrong."
+      }
+    },
+    {
+      "id": "sauropod",
+      "node": "b",
+      "at": [11.5, 27, 3.6],
+      "level": "evidence",
+      "title": { "tr": "Uzun boyunlu otçul", "en": "Long-necked plant-eater" },
+      "sci": { "tr": "*Diplodocus* tipi sauropod", "en": "*Diplodocus*-type sauropod" },
+      "see": { "tr": "Boynu ve kuyruğu gövdesinden uzun.", "en": "Its neck and tail are longer than its body." },
+      "proof": {
+        "tr": "Dinozor Ulusal Anıtı’nda *Diplodocus*, *Apatosaurus* ve *Camarasaurus* kemikleri bulundu.",
+        "en": "Bones of *Diplodocus*, *Apatosaurus* and *Camarasaurus* were found at Dinosaur National Monument."
+      },
+      "infer": {
+        "tr": "Uzun boynuyla az adım atıp geniş bir alandan beslenebiliyordu.",
+        "en": "With its long neck it could feed over a wide area while taking few steps."
+      },
+      "guess": { "tr": "Derisinin rengi ve boynunun duruşu.", "en": "The colour of its skin and the pose of its neck." }
+    },
+    {
+      "id": "sand-bar",
+      "node": "b",
+      "dir": [48, -7, 14],
+      "level": "inference",
+      "title": { "tr": "Kemikleri toplayan ırmak", "en": "The river that gathered bones" },
+      "sci": { "tr": "Kum seti", "en": "Sand bar" },
+      "see": { "tr": "Irmak kıyısında kum ve çamur birikiyor.", "en": "Sand and mud build up along the river." },
+      "proof": {
+        "tr": "Dinozor Ulusal Anıtı’nın kaya duvarında 1.500’den fazla kemik, ırmak kumtaşının içinde karışık duruyor.",
+        "en": "In the rock wall of Dinosaur National Monument, more than 1,500 bones lie mixed in river sandstone."
+      },
+      "infer": {
+        "tr": "Taşkınlar leşleri ve kemikleri taşıdı, kum setlerinde biriktirdi.",
+        "en": "Floods carried carcasses and bones and dropped them on sand bars."
+      },
+      "guess": { "tr": "Ağaçların yeri ve sıklığı.", "en": "The place and number of the trees." }
+    }
+  ],
+  "card": {
+    "date": {
+      "level": "evidence",
+      "tr": "Geç Jura, yaklaşık 150 milyon yıl önce. Bugün ABD’de Utah–Colorado sınırı, Dinozor Ulusal Anıtı.",
+      "en": "Late Jurassic, about 150 million years ago. Today the Utah–Colorado border in the USA, Dinosaur National Monument."
+    },
+    "continents": {
+      "level": "inference",
+      "tr": "Orta Atlantik dar bir okyanustu. Kullandığımız modelde bölge yaklaşık 38° kuzey enleminde. Başka modeller 27–38° arasında sonuç veriyor.",
+      "en": "The Central Atlantic was a narrow ocean. In the model we use, the area lies at about 38° north. Other models give 27–38°."
+    },
+    "climate": {
+      "level": "inference",
+      "tr": "Yarı kurak ve mevsimlik: uzun kuraklıklar, ardından yağış ve taşkın.",
+      "en": "Semi-arid and seasonal: long dry spells, then rain and floods."
+    },
+    "land": {
+      "level": "evidence",
+      "tr": "Geniş taşkın ovası, ırmaklar, küçük göller. Bugün kumtaşı ve renkli çamurtaşı.",
+      "en": "A wide floodplain with rivers and small lakes. Today sandstone and colourful mudstone."
+    },
+    "plants": {
+      "level": "evidence",
+      "tr": "Kozalaklılar, ginkgolar, sikaslar, eğreltiler, atkuyrukları. Çim ve çiçek yok.",
+      "en": "Conifers, ginkgos, cycads, ferns and horsetails. No grass and no flowers."
+    },
+    "animals": {
+      "level": "evidence",
+      "tr": "*Allosaurus*, *Stegosaurus*, *Camarasaurus*, *Apatosaurus* ve *Diplodocus* aynı yerde bulundu.",
+      "en": "*Allosaurus*, *Stegosaurus*, *Camarasaurus*, *Apatosaurus* and *Diplodocus* were found at the same site."
+    },
+    "change": {
+      "level": "evidence",
+      "tr": "Sauropodlar karada yaşamış en büyük hayvanlar arasına girdi. İlk kuşlar da Geç Jura’da ortaya çıktı.",
+      "en": "Sauropods became some of the largest animals ever to live on land. The first birds also appeared in the Late Jurassic."
+    },
+    "turkiye": {
+      "level": "evidence",
+      "tr": "Gümüşhane ve Erzurum’da Jura’dan kalma taşlaşmış kozalaklı ağaç odunları bulundu.",
+      "en": "Petrified conifer wood from the Jurassic was found in Gümüşhane and Erzurum."
+    }
+  },
+  "figure": {
+    "title": { "tr": "İzden kalça yüksekliği", "en": "Hip height from a footprint" },
+    "alt": { "tr": "Üç parmaklı izler ve ölçüleri.", "en": "Three-toed tracks with their measurements." },
+    "note": {
+      "tr": "Dört kat kuralı kaba bir tahmindir. Türü değil, kalça yüksekliğini verir.",
+      "en": "The rule of four is a rough estimate. It gives the hip height, not the species."
+    },
+    "labels": [
+      { "tr": "iki adım", "en": "two steps" },
+      { "tr": "iz boyu: 50 cm", "en": "print: 50 cm" },
+      { "tr": "50 cm × 4 = yaklaşık 2 m kalça yüksekliği", "en": "50 cm × 4 = hip height of about 2 m" }
+    ]
+  },
+  "quiz": {
+    "q": {
+      "tr": "Irmak kumtaşında farklı hayvanların yüzlerce kemiği karışık duruyor. En olası açıklama hangisi?",
+      "en": "Hundreds of bones of different animals lie mixed in river sandstone. Which explanation is most likely?"
+    },
+    "options": [
+      { "tr": "Hepsi burada, aynı anda öldü", "en": "They all died here at the same moment" },
+      { "tr": "Kemikleri insanlar topladı", "en": "People gathered the bones" },
+      { "tr": "Irmak kemikleri taşıyıp biriktirdi", "en": "The river carried the bones and piled them up" }
+    ],
+    "right": 2,
+    "why": {
+      "tr": "Karışık kemikler ve ırmak kumu taşınmayı gösterir. Kimi iskelet dağılmış, kimi bütün: aynı anda ölmemişler. İnsanlar çok daha sonra ortaya çıktı.",
+      "en": "Mixed bones in river sand show transport. Some skeletons are scattered, some whole, so the animals did not die at once. Humans appeared much later."
+    }
+  },
+  "sources": [
+    {
+      "title": "U.S. National Park Service, Morrison Formation",
+      "url": "https://www.nps.gov/dino/learn/nature/morrison-formation.htm"
+    },
+    { "title": "Turner & Peterson 2004, Sedimentary Geology", "url": "https://pubs.usgs.gov/publication/70027121" },
+    {
+      "title": "Foster & Lockley 2006, NMMNHS Bulletin 36",
+      "url": "https://npshistory.com/publications/colm/nmmnhs-36-2006-203.pdf"
+    },
+    {
+      "title": "Akkemik et al. 2022, Acta Palaeontologica Polonica",
+      "url": "https://app.pan.pl/article/item/app009622021.html"
+    }
+  ]
+}

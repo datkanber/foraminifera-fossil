@@ -1,458 +1,925 @@
-.vr-geotime-page {
-  --geo-ink: #eaf5f8;
-  --geo-muted: #a7c0cc;
-  --geo-line: rgb(206 235 242 / 18%);
-  --geo-panel: #102b3b;
-  --geo-accent: #67d7c3;
-  width: 100%;
-  overflow: hidden;
-  background: var(--color-surface);
-  color: var(--color-text);
-}
+/* VR GeoTime: a 360° visit to the twelve geological periods.
+   The picture fills the window, everything else floats above it. */
 
-.vr-geotime-page :is(button, a):focus-visible {
-  outline: 2px solid var(--ms-blue);
-  outline-offset: 3px;
-}
+.vrg-stage {
+  --accent: #C7CCFF; /* colour of the period on show, set by the page */
+  --panel: #161618;
+  --line: rgba(255, 255, 255, 0.15);
+  --soft: #C9C9D0;
+  --top: 92px; /* below the floating navbar */
+  --edge: 24px;
+  --card: 408px;
+  --dock: 196px;
 
-.vr-geotime-hero {
   position: relative;
+  isolation: isolate;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 340px;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse at 82% 50%, rgb(33 120 137 / 40%), transparent 34%),
-    linear-gradient(118deg, #071b2a 0%, #0c2d40 55%, #174554 100%);
-  color: #f3fbff;
+  background: var(--bg-ink);
+  color: #FFFFFF;
+  color-scheme: dark;
+  font-size: 15px;
+  line-height: 1.5;
 }
 
-.vr-geotime-hero::after {
-  position: absolute;
-  inset: auto -8% -190px 37%;
-  height: 310px;
-  border: 1px solid rgb(125 215 210 / 16%);
-  border-radius: 50%;
-  content: "";
-  transform: rotate(-7deg);
+.vrg-stage:fullscreen {
+  --top: 20px;
 }
 
-.vr-geotime-hero-inner {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(260px, 0.72fr);
-  align-items: center;
-  gap: 48px;
-  width: min(100% - 2 * var(--content-gutter), var(--page-max-width));
-  min-height: 420px;
-  margin-inline: auto;
-  padding-top: calc(var(--header-height) + 56px);
-  padding-bottom: 72px;
-}
-
-.vr-geotime-hero-copy { max-width: 760px; }
-.vr-geotime-eyebrow,
-.vr-geotime-kicker {
-  margin: 0 0 12px;
-  color: var(--color-accent-text);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  line-height: 1.4;
-  text-transform: uppercase;
-}
-
-.vr-geotime-eyebrow { color: #8be3d3; }
-.vr-geotime-hero h1 {
+.vrg-stage :is(h1, h2, h3, p, dl, dd, ol, ul, figure) {
   margin: 0;
-  color: #f8fcff;
-  font-size: clamp(42px, 7vw, 78px);
-  font-weight: 650;
-  letter-spacing: -0.06em;
-  line-height: 1;
 }
 
-.vr-geotime-intro {
-  max-width: 650px;
-  margin: 22px 0 0;
-  color: #c9dce6;
-  font-size: clamp(17px, 2vw, 21px);
-  line-height: 1.65;
+.vrg-stage :is(button, a, canvas):focus-visible {
+  outline: 2px solid var(--accent-lavender);
+  outline-offset: 2px;
 }
 
-.vr-geotime-hero-facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 30px;
-}
-
-.vr-geotime-hero-facts span {
-  padding: 8px 12px;
-  border: 1px solid rgb(198 231 239 / 20%);
-  border-radius: 999px;
-  background: rgb(255 255 255 / 5%);
-  color: #d7ecf2;
-  font-size: 13px;
-}
-
-.vr-geotime-hero-mark {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: min(100%, 360px);
-  aspect-ratio: 1;
-  margin-inline: auto;
-}
-
-.vr-geotime-planet {
+.vrg-view {
   position: absolute;
-  width: 46%;
-  aspect-ratio: 1;
-  border: 1px solid rgb(209 247 239 / 72%);
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 32% 26%, #daf7d8 0 3%, transparent 3.5%),
-    radial-gradient(ellipse at 60% 33%, #6eb394 0 9%, transparent 9.5%),
-    radial-gradient(ellipse at 38% 64%, #5d987f 0 12%, transparent 12.5%),
-    radial-gradient(circle at 36% 32%, #60b7b2, #1d5e75 74%);
-  box-shadow: 0 0 70px rgb(83 203 194 / 24%), inset -14px -10px 24px rgb(5 29 47 / 50%);
-}
-
-.vr-geotime-orbit {
-  position: absolute;
-  width: 90%;
-  height: 36%;
-  border: 1px solid rgb(137 231 210 / 46%);
-  border-radius: 50%;
-  transform: rotate(-26deg);
-}
-
-.vr-geotime-orbit-two {
-  width: 105%;
-  height: 53%;
-  border-color: rgb(183 221 239 / 24%);
-  transform: rotate(38deg);
-}
-
-.vr-geotime-mark-caption {
-  position: absolute;
-  right: 3%;
-  bottom: 11%;
-  color: #f4fbff;
-  font-size: 21px;
-  font-weight: 700;
-}
-
-.vr-geotime-mark-caption small {
+  inset: 0;
   display: block;
-  color: #a9c5d0;
-  font-size: 11px;
-  font-weight: 500;
-  text-align: right;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none; /* a drag turns the view, it does not scroll the page */
 }
 
-.vr-geotime-explorer,
-.vr-geotime-learning { padding-block: var(--section-space); }
-
-.vr-geotime-section-heading {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 24px;
-  margin-bottom: 26px;
+.vrg-view:focus-visible {
+  outline-offset: -4px;
 }
 
-.vr-geotime-section-heading > div:first-child { max-width: 780px; }
-.vr-geotime-section-heading h2 {
-  margin: 0;
-  font-size: clamp(28px, 3.2vw, 40px);
-  letter-spacing: -0.04em;
-  line-height: 1.16;
+.vrg-view.is-grabbing {
+  cursor: grabbing;
 }
 
-.vr-geotime-section-heading p:not(.vr-geotime-kicker) {
-  margin: 12px 0 0;
-  color: var(--color-text-muted);
-  line-height: 1.7;
-}
-
-.vr-geotime-vr-control { min-width: 180px; }
-.vr-geotime-vr-control button {
-  min-height: 44px;
-  padding: 10px 18px !important;
-  border: 1px solid #197e72 !important;
-  border-radius: 4px !important;
-  background: #126a63 !important;
-  color: #fff !important;
-  font: 700 13px var(--font-base) !important;
-  letter-spacing: 0.04em;
-  cursor: pointer;
-}
-
-.vr-geotime-vr-control button:hover:not(:disabled) { background: #0e5853 !important; }
-.vr-geotime-scene-tabs {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
-  margin-bottom: 14px;
-}
-
-.vr-geotime-scene-tab {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 58px;
-  padding: 10px 14px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-  color: var(--color-text);
-  font-size: 14px;
-  font-weight: 600;
-  text-align: left;
-  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
-}
-
-.vr-geotime-scene-tab:hover { border-color: var(--ms-blue); background: var(--ms-blue-tint); }
-.vr-geotime-scene-tab.is-active { border-color: #1d897e; background: #e7f6f1; color: #135c57; }
-:root[data-theme="dark"] .vr-geotime-scene-tab.is-active { background: #143b3a; color: #a6ebd6; }
-.vr-geotime-scene-tab-index {
-  color: var(--color-accent-text);
-  font-family: var(--font-mono);
-  font-size: 12px;
-}
-
-.vr-geotime-scene-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.7fr) minmax(260px, 0.8fr);
-  overflow: hidden;
-  border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-4);
-}
-
-.vr-geotime-canvas-wrap {
-  position: relative;
-  min-width: 0;
-  min-height: 470px;
-  overflow: hidden;
-  background: #a9e3ed;
-}
-
-.vr-geotime-canvas-wrap canvas { display: block; width: 100%; height: 100%; }
-.vr-geotime-canvas-label {
+.vrg-failed {
   position: absolute;
-  top: 16px;
-  left: 16px;
+  inset: 0;
   display: grid;
-  gap: 4px;
-  max-width: calc(100% - 32px);
-  padding: 10px 14px;
-  border: 1px solid rgb(255 255 255 / 36%);
-  border-radius: 4px;
-  background: rgb(7 29 41 / 78%);
-  color: #f4fbff;
-  pointer-events: none;
-  backdrop-filter: blur(8px);
-}
-
-.vr-geotime-canvas-label span:first-child { font-size: 14px; font-weight: 700; }
-.vr-geotime-canvas-label span:last-child { color: #c7dce5; font-size: 12px; }
-.vr-geotime-scene-disclaimer {
-  position: absolute;
-  right: 12px;
-  bottom: 10px;
-  padding: 4px 8px;
-  border-radius: 3px;
-  background: rgb(7 29 41 / 68%);
-  color: #e8f4f8;
-  font-size: 11px;
-  pointer-events: none;
-}
-
-.vr-geotime-canvas-fallback {
-  display: grid;
-  min-height: 470px;
   place-items: center;
-  padding: 24px;
-  background: var(--ms-gray-20);
-  color: var(--color-text-muted);
+  padding: var(--top) var(--edge) var(--edge);
   text-align: center;
 }
 
-.vr-geotime-scene-info {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: clamp(22px, 3vw, 36px);
+.vrg-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
-.vr-geotime-scene-info h3 {
-  margin: 0;
-  font-size: 26px;
-  letter-spacing: -0.03em;
+.vrg-progress {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--accent);
+  transform-origin: left;
+  transition: opacity 400ms ease;
+  pointer-events: none;
+}
+
+/* ── Buttons ── */
+.vrg-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-btn);
+  background: rgba(22, 22, 24, 0.9);
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--motion-btn) ease, border-color var(--motion-btn) ease;
+}
+
+.vrg-button:hover {
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.vrg-button.is-main {
+  border-color: var(--primary);
+  background: var(--primary);
+}
+
+.vrg-button.is-main:hover {
+  border-color: var(--primary-hover);
+  background: var(--primary-hover);
+}
+
+.vrg-button.is-icon {
+  width: 42px;
+  padding: 0;
+}
+
+.vrg-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: var(--panel);
+  color: #FFFFFF;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.vrg-close:hover {
+  background: #2A2A2E;
+}
+
+/* ── Title ── */
+.vrg-head {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: var(--top) var(--edge) 56px;
+  background: linear-gradient(rgba(11, 11, 12, 0.66) 40%, rgba(11, 11, 12, 0));
+  pointer-events: none;
+}
+
+.vrg-period-name {
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.vrg-head h1 {
+  font-size: clamp(24px, 2.5vw, 34px);
+  font-weight: 500;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.vrg-when {
+  margin-top: 4px !important;
+}
+
+.vrg-count {
+  width: fit-content;
+  margin-top: 10px !important;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: rgba(11, 11, 12, 0.82);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.vrg-tools {
+  display: flex;
+  flex: none;
+  gap: 8px;
+}
+
+.vrg-tools button {
+  pointer-events: auto;
+}
+
+/* ── Points in the picture ── */
+.vrg-pins {
+  position: absolute;
+  inset: 0;
+  isolation: isolate; /* below the title and the buttons */
+  overflow: clip;
+  pointer-events: none;
+}
+
+.vrg-pin {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: #FFFFFF;
+  cursor: pointer;
+  pointer-events: auto;
+  will-change: transform;
+}
+
+.vrg-pin i {
+  position: absolute;
+  inset: 6px;
+  display: grid;
+  place-items: center;
+  border: 2.5px solid #FFFFFF;
+  border-radius: 50%;
+  background: rgba(11, 11, 12, 0.62);
+  transition: transform var(--motion-btn) ease;
+}
+
+.vrg-pin i::after {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  content: "";
+}
+
+.vrg-pin.is-done i {
+  background: var(--accent);
+}
+
+.vrg-pin.is-done i::after {
+  width: 11px;
+  height: 6px;
+  border: solid #0B0B0C;
+  border-width: 0 0 2.5px 2.5px;
+  border-radius: 0;
+  background: none;
+  transform: translateY(-2px) rotate(-45deg);
+}
+
+.vrg-pin.is-go {
+  z-index: 1;
+}
+
+.vrg-pin.is-go i {
+  inset: 2px;
+  border-color: #FFFFFF;
+  background: #FFFFFF;
+}
+
+.vrg-pin.is-go i::after {
+  width: 11px;
+  height: 11px;
+  border: solid #0B0B0C;
+  border-width: 3px 0 0 3px;
+  border-radius: 0;
+  background: none;
+  transform: translateY(3px) rotate(45deg);
+}
+
+.vrg-pin span {
+  position: absolute;
+  bottom: 48px;
+  left: 50%;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(11, 11, 12, 0.88);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  white-space: nowrap;
+  opacity: 0;
+  translate: -50% 0;
+  transition: opacity var(--motion-btn) ease;
+  pointer-events: none;
+}
+
+.vrg-pin:is(:hover, :focus-visible, .is-open) i {
+  transform: scale(1.16);
+}
+
+.vrg-pin:is(:hover, :focus-visible, .is-go) span {
+  opacity: 1;
+}
+
+.vrg-pin[data-off],
+.vrg-pins.is-moving .vrg-pin {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ── Hint line ── */
+.vrg-notice {
+  position: absolute;
+  bottom: var(--dock);
+  left: var(--edge);
+  max-width: min(420px, calc(100% - 2 * var(--edge)));
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: rgba(11, 11, 12, 0.86);
+  pointer-events: none;
+}
+
+.vrg-notice button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+/* ── How sure we are: full, half or empty dot ── */
+.vrg-level {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--soft);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.vrg-level::before {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  content: "";
+}
+
+.vrg-level.is-evidence::before {
+  background: var(--accent);
+}
+
+.vrg-level.is-inference::before {
+  background: linear-gradient(90deg, var(--accent) 50%, transparent 50%);
+}
+
+.vrg-level.is-none::before {
+  border-radius: 2px;
+}
+
+/* ── One point ── */
+.vrg-evidence {
+  position: absolute;
+  bottom: var(--dock);
+  left: var(--edge);
+  z-index: 2;
+  width: min(410px, calc(100% - 2 * var(--edge)));
+  max-height: calc(100% - var(--top) - var(--dock) - 12px);
+  padding: 18px 20px 20px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--panel);
+  scrollbar-width: thin;
+}
+
+.vrg-evidence h2 {
+  margin-top: 4px;
+  padding-right: 36px;
+  font-size: 22px;
+  font-weight: 500;
   line-height: 1.2;
 }
 
-.vr-geotime-scene-info > p:not(.vr-geotime-kicker) {
-  margin: 16px 0 0;
-  color: var(--color-text-muted);
-  font-size: 15px;
-  line-height: 1.7;
+.vrg-sci {
+  color: var(--soft);
 }
 
-.vr-geotime-scene-info .vr-geotime-scene-period { margin-top: 8px !important; color: var(--color-accent-text) !important; font-size: 13px !important; font-weight: 600; }
-.vr-geotime-mission {
-  margin-top: 22px;
-  padding: 14px 16px;
-  border-left: 3px solid #248f82;
-  background: var(--color-surface-subtle);
-  font-size: 14px;
-  line-height: 1.65;
-}
-
-.vr-geotime-control-note {
+.vrg-evidence dl {
   display: grid;
-  gap: 6px;
-  margin-top: auto;
-  padding-top: 24px;
-  color: var(--color-text-muted);
-  font-size: 12px;
-  line-height: 1.6;
+  gap: 9px;
+  margin-top: 12px;
 }
 
-.vr-geotime-control-note strong { color: var(--color-text); font-size: 13px; }
-.vr-geotime-time-section { padding-block: var(--section-space); background: var(--color-surface-subtle); }
-.vr-geotime-age-key { display: inline-flex; align-items: center; gap: 8px; color: var(--color-text-muted); font-size: 12px; white-space: nowrap; }
-.vr-geotime-age-key span { width: 8px; height: 8px; border-radius: 50%; background: #2a9183; }
-
-.vr-geotime-groups { display: grid; gap: 14px; }
-.vr-geotime-precambr-card,
-.vr-geotime-era-card {
+.vrg-evidence dl > div {
   display: grid;
-  grid-template-columns: minmax(200px, 0.72fr) minmax(0, 1.5fr);
-  gap: 10px 30px;
-  padding: 24px;
-  border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 10px;
 }
 
-.vr-geotime-precambr-card { grid-template-columns: 30px minmax(0, 1fr); align-items: start; border-left: 4px solid #4d899b; }
-.vr-geotime-era-card.is-paleozoic { border-left: 4px solid #629a66; }
-.vr-geotime-era-card.is-mesozoic { border-left: 4px solid #d18a4d; }
-.vr-geotime-era-card.is-cenozoic { border-left: 4px solid #5486b0; }
-.vr-geotime-group-index { color: var(--color-accent-text); font: 600 12px var(--font-mono); }
-.vr-geotime-era-heading { display: flex; align-items: start; gap: 12px; }
-.vr-geotime-era-heading h3,
-.vr-geotime-precambr-card h3 { margin: 0; font-size: 20px; }
-.vr-geotime-group-meaning { margin: 4px 0 0; color: var(--color-text-muted); font-size: 13px; }
-.vr-geotime-era-intro,
-.vr-geotime-precambr-card > div > p:not(.vr-geotime-group-meaning) {
-  align-self: center;
-  margin: 0;
-  color: var(--color-text-muted);
-  font-size: 13px;
-  line-height: 1.65;
+.vrg-evidence dt {
+  color: var(--accent);
+  font-weight: 600;
 }
 
-.vr-geotime-period-list {
+/* ── Scene card ── */
+.vrg-card {
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: 3;
   display: flex;
-  grid-column: 1 / -1;
-  gap: 8px;
-  overflow-x: auto;
-  padding: 8px 2px 3px;
-  scrollbar-color: var(--color-border) transparent;
+  flex-direction: column;
+  width: var(--card);
+  padding-top: calc(var(--top) - 6px);
+  border-left: 1px solid var(--line);
+  background: var(--panel);
 }
 
-.vr-geotime-period {
-  position: relative;
+.vrg-card > header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 10px 6px 24px;
+}
+
+.vrg-card > header .vrg-close {
+  position: static;
+}
+
+.vrg-card > div {
+  flex: 1;
+  min-height: 0;
+  padding: 10px 24px 32px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.vrg-card h2 {
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.vrg-card h3 {
+  margin-top: 30px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.vrg-card a {
+  color: var(--accent-lavender);
+  text-underline-offset: 3px;
+}
+
+.vrg-facts {
   display: grid;
-  flex: 1 0 145px;
-  gap: 7px;
-  justify-items: start;
-  min-height: 76px;
-  padding: 12px 13px 10px;
-  border: 1px solid var(--color-border-subtle);
-  border-radius: 4px;
-  background: var(--color-surface);
-  color: var(--color-text);
+  gap: 16px;
+}
+
+.vrg-facts dt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 12px;
+  font-weight: 600;
+}
+
+.vrg-facts dd {
+  color: #E7E7EB;
+}
+
+.vrg-globe {
+  display: grid;
+  grid-template-columns: 148px minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+  margin-top: 12px;
+}
+
+.vrg-globe canvas {
+  width: 148px;
+  height: 148px;
+  cursor: grab;
+  touch-action: none;
+}
+
+.vrg-globe p,
+.vrg-made {
+  color: var(--soft);
+  font-size: 13.5px;
+}
+
+.vrg-globe button,
+.vrg-quiz button {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-bottom: 8px;
+  padding: 9px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: transparent;
+  color: #FFFFFF;
+  font-weight: 500;
+  line-height: 1.35;
+  cursor: pointer;
+}
+
+.vrg-globe button:hover,
+.vrg-quiz button:hover {
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.vrg-globe button[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.vrg-card figure {
+  margin-top: 12px;
+}
+
+.vrg-card figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: #FFFFFF;
+  font: 500 13.5px "Segoe UI", Roboto, sans-serif; /* the labels were measured with this font */
+}
+
+.vrg-card figcaption {
+  margin-top: 8px;
+  color: #E7E7EB;
+}
+
+.vrg-quiz p {
+  margin: 6px 0 10px;
+}
+
+.vrg-quiz p[role="status"] {
+  min-height: 3em;
+}
+
+.vrg-quiz button {
   text-align: left;
 }
 
-.vr-geotime-period:hover { border-color: var(--ms-blue); background: var(--ms-blue-tint); }
-.vr-geotime-period.is-active { border-color: #248f82; box-shadow: inset 0 0 0 1px #248f82; }
-.vr-geotime-period-dot { position: absolute; top: -4px; left: 12px; width: 8px; height: 8px; border: 2px solid var(--color-surface); border-radius: 50%; background: #6f9da2; }
-.vr-geotime-period.is-active .vr-geotime-period-dot { background: #248f82; }
-.vr-geotime-period-name { font-size: 14px; font-weight: 700; }
-.vr-geotime-period-age { color: var(--color-text-muted); font-size: 11px; line-height: 1.4; }
-.vr-geotime-age-range { display: inline-block; margin-top: 12px; color: var(--color-accent-text); font-size: 12px; font-weight: 600; }
-
-.vr-geotime-period-detail {
-  display: grid;
-  grid-template-columns: auto auto minmax(0, 1fr);
-  align-items: center;
-  gap: 8px 18px;
-  margin-top: 14px;
-  padding: 20px 24px;
-  border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
+.vrg-quiz button.is-right {
+  border-color: #3FAE78;
+  background: #12482F;
 }
 
-.vr-geotime-period-detail-label { grid-column: 1 / -1; color: var(--color-text-muted); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
-.vr-geotime-period-detail h3 { margin: 0; font-size: 18px; }
-.vr-geotime-period-detail > span:not(.vr-geotime-period-detail-label) { color: var(--color-accent-text); font-size: 12px; font-weight: 600; white-space: nowrap; }
-.vr-geotime-period-detail > p { grid-column: 1 / -1; margin: 2px 0 0; color: var(--color-text-muted); font-size: 14px; line-height: 1.65; }
-.vr-geotime-open-scene { display: inline-flex; grid-column: 1 / -1; justify-self: start; gap: 8px; padding: 0; border: 0; background: transparent; color: var(--color-accent-text); font-size: 13px; font-weight: 700; }
+.vrg-quiz button.is-wrong {
+  border-color: #C4596A;
+  background: #4D1F28;
+}
 
-.vr-geotime-learning-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.vr-geotime-learning-step { min-height: 160px; padding: 22px; border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); background: var(--color-surface); }
-.vr-geotime-learning-step > span { color: var(--color-accent-text); font: 600 12px var(--font-mono); }
-.vr-geotime-learning-step h3 { margin: 18px 0 6px; font-size: 18px; }
-.vr-geotime-learning-step p { margin: 0; color: var(--color-text-muted); font-size: 14px; line-height: 1.65; }
-.vr-geotime-science-note { display: flex; align-items: start; gap: 14px; margin-top: 24px; padding: 18px 20px; border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); background: var(--color-surface-subtle); }
-.vr-geotime-science-note > span { display: grid; flex: 0 0 24px; width: 24px; height: 24px; place-items: center; border: 1px solid var(--color-border); border-radius: 50%; color: var(--color-accent-text); font-size: 13px; font-weight: 700; }
-.vr-geotime-science-note p { margin: 0; color: var(--color-text-muted); font-size: 13px; line-height: 1.7; }
+.vrg-sources {
+  display: grid;
+  gap: 6px;
+  margin-top: 8px !important;
+  padding: 0;
+  font-size: 14px;
+  list-style: none;
+}
 
-@media (max-width: 900px) {
-  .vr-geotime-hero-inner { grid-template-columns: minmax(0, 1fr) minmax(180px, 0.55fr); gap: 20px; min-height: 340px; }
-  .vr-geotime-scene-layout { grid-template-columns: minmax(0, 1.3fr) minmax(230px, 0.8fr); }
-  .vr-geotime-canvas-wrap { min-height: 410px; }
-  .vr-geotime-era-card { grid-template-columns: 1fr; gap: 12px; }
-  .vr-geotime-era-intro { padding-left: 28px; }
+.vrg-made {
+  margin-top: 20px !important;
+}
+
+/* ── Periods ── */
+.vrg-dock {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 40px 92px 14px var(--edge); /* right: room for the assistant button */
+  background: linear-gradient(rgba(11, 11, 12, 0), rgba(11, 11, 12, 0.84) 44%);
+  pointer-events: none; /* its upper part is transparent: points there stay usable */
+}
+
+.vrg-dock > * {
+  pointer-events: auto;
+}
+
+.vrg-eras,
+.vrg-era > div {
+  display: flex;
+  gap: 8px;
+}
+
+.vrg-eras {
+  gap: 18px;
+}
+
+.vrg-era {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.vrg-era > p {
+  margin-bottom: 5px;
+  color: var(--soft);
+  font-size: 12.5px;
+  line-height: 1.3;
+}
+
+.vrg-period {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: center;
+  cursor: pointer;
+}
+
+.vrg-period img {
+  display: block;
+  width: 100%;
+  height: 52px;
+  margin-bottom: 5px;
+  border-radius: 8px;
+  background: #2A2A2E;
+  object-fit: cover;
+  opacity: 0.8;
+  transition: opacity var(--motion-btn) ease;
+}
+
+.vrg-period:hover img,
+.vrg-period[aria-current] img {
+  opacity: 1;
+}
+
+.vrg-period[aria-current] {
+  color: var(--accent);
+}
+
+.vrg-period[aria-current] img {
+  box-shadow: 0 0 0 2px var(--bg-ink), 0 0 0 4px var(--accent);
+}
+
+.vrg-period.is-done > span:first-of-type::before {
+  display: inline-block;
+  width: 9px;
+  height: 5px;
+  margin-right: 6px;
+  border: solid var(--accent);
+  border-width: 0 0 2px 2px;
+  content: "";
+  transform: translateY(-3px) rotate(-45deg);
+}
+
+.vrg-strip {
+  position: relative;
+  display: flex;
+  gap: 1px;
+  height: 7px;
+  margin-top: 13px;
+}
+
+.vrg-strip span {
+  flex: 1 1 0;
+  opacity: 0.42;
+}
+
+.vrg-strip span.is-now {
+  opacity: 1;
+}
+
+.vrg-strip i {
+  position: absolute;
+  top: -4px;
+  width: 3px;
+  height: 15px;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: #FFFFFF;
+  box-shadow: 0 0 0 2px var(--bg-ink);
+}
+
+.vrg-ends {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 6px !important;
+  color: var(--soft);
+  font-size: 12.5px;
+  line-height: 1.3;
+}
+
+/* ── Help ── */
+.vrg-help {
+  max-width: min(500px, calc(100% - 32px));
+  padding: 26px 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--panel);
+  color: #FFFFFF;
+}
+
+.vrg-help::backdrop {
+  background: rgba(11, 11, 12, 0.7);
+}
+
+.vrg-help h2 {
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.vrg-help :is(p, ol) {
+  margin-top: 12px !important;
+}
+
+.vrg-help ol {
+  display: grid;
+  gap: 6px;
+  padding-left: 20px;
+}
+
+.vrg-help button {
+  margin-top: 20px;
+}
+
+/* ── While the picture is in a headset the screen only shows the picture ── */
+.is-presenting > :not(canvas) {
+  visibility: hidden;
+}
+
+/* ── Widths and heights ── */
+@media (min-width: 1000px) {
+  .has-card > :is(.vrg-view, .vrg-pins, .vrg-head, .vrg-dock) {
+    right: var(--card);
+    width: auto;
+  }
+
+  .has-card > .vrg-view {
+    width: calc(100% - var(--card));
+  }
+
+  .has-card > .vrg-dock {
+    padding-right: var(--edge);
+  }
+}
+
+@media (max-width: 1180px) {
+  .vrg-ends span:nth-child(2) {
+    display: none;
+  }
+}
+
+/* The twelve periods no longer fit side by side: they scroll. */
+@media (max-width: 1099px) {
+  .vrg-eras {
+    margin-inline: calc(-1 * var(--edge)) -92px;
+    padding: 0 var(--edge) 5px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+
+  .vrg-era {
+    flex: none;
+  }
+
+  .vrg-period {
+    flex: none;
+    width: 92px;
+    scroll-snap-align: center;
+  }
+
+  .vrg-dock {
+    padding-right: 92px;
+  }
+}
+
+@media (max-width: 999px) {
+  .vrg-card {
+    inset: var(--top) 0 0;
+    width: auto;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+    border-left: 0;
+    border-radius: var(--radius-card) var(--radius-card) 0 0;
+  }
+
+  .has-card .vrg-tools {
+    visibility: hidden;
+  }
+}
+
+/* No room for title and evidence at the same time */
+@media (max-height: 780px) {
+  .has-evidence .vrg-head > div:first-child {
+    visibility: hidden;
+  }
 }
 
 @media (max-width: 640px) {
-  .vr-geotime-hero-inner { grid-template-columns: 1fr; min-height: 0; padding-block: 54px 38px; }
-  .vr-geotime-hero-mark { position: absolute; top: 30px; right: -112px; width: 240px; opacity: 0.34; }
-  .vr-geotime-hero-copy { position: relative; z-index: 1; }
-  .vr-geotime-hero-facts { max-width: 370px; }
-  .vr-geotime-hero-facts span { font-size: 11px; }
-  .vr-geotime-section-heading { align-items: flex-start; flex-direction: column; }
-  .vr-geotime-vr-control { min-width: 0; }
-  .vr-geotime-scene-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .vr-geotime-scene-tab { min-height: 52px; padding: 9px; font-size: 12px; }
-  .vr-geotime-scene-layout { grid-template-columns: 1fr; }
-  .vr-geotime-canvas-wrap,
-  .vr-geotime-canvas-fallback { min-height: 340px; }
-  .vr-geotime-scene-info { min-height: 0; }
-  .vr-geotime-control-note { margin-top: 18px; padding-top: 16px; }
-  .vr-geotime-precambr-card { grid-template-columns: 22px 1fr; padding: 18px; }
-  .vr-geotime-era-card { padding: 18px; }
-  .vr-geotime-period { flex-basis: 135px; }
-  .vr-geotime-period-detail { grid-template-columns: 1fr; gap: 7px; padding: 18px; }
-  .vr-geotime-period-detail-label,
-  .vr-geotime-period-detail > p,
-  .vr-geotime-open-scene { grid-column: 1; }
-  .vr-geotime-period-detail > span:not(.vr-geotime-period-detail-label) { white-space: normal; }
-  .vr-geotime-learning-steps { grid-template-columns: 1fr; }
-  .vr-geotime-learning-step { min-height: 0; }
-  .vr-geotime-learning-step h3 { margin-top: 10px; }
+  .vrg-stage {
+    --top: 78px;
+    --edge: 14px;
+    --dock: 176px;
+  }
+
+  .vrg-head {
+    gap: 10px;
+  }
+
+  .vrg-tools {
+    flex-direction: column;
+  }
+
+  .vrg-tools .is-icon {
+    align-self: flex-end;
+  }
+
+  .vrg-button {
+    padding: 0 12px;
+    font-size: 13.5px;
+  }
+
+  .vrg-when {
+    font-size: 14px;
+    line-height: 1.35;
+  }
+
+  .vrg-dock {
+    padding-right: var(--edge);
+  }
+
+  .vrg-eras {
+    margin-inline: calc(-1 * var(--edge));
+  }
+
+  .vrg-pin span {
+    width: max-content;
+    max-width: 150px;
+    text-align: center;
+    white-space: normal;
+  }
+
+  .vrg-notice {
+    max-width: calc(100% - 2 * var(--edge) - 54px); /* the assistant button is beside it */
+  }
+
+  .vrg-evidence {
+    inset: auto 10px 10px;
+    width: auto;
+    max-height: 62%;
+  }
+
+  .has-evidence .vrg-head > div:first-child {
+    visibility: visible;
+  }
+}
+
+@media (max-height: 560px) {
+  .vrg-stage {
+    --dock: 84px;
+  }
+
+  .vrg-dock {
+    padding-top: 18px;
+  }
+
+  .vrg-period img,
+  .vrg-era > p,
+  .vrg-strip,
+  .vrg-ends {
+    display: none;
+  }
+
+  .vrg-period {
+    min-height: 44px;
+  }
+
+  .vrg-evidence {
+    top: var(--top);
+    max-height: none;
+  }
+}
+
+/* ── The rest of the site around this page ── */
+/* The footer normally slides over the end of a page by its corner radius: here it would cover the periods. */
+.app-layout:has(.vrg-stage) .site-footer {
+  margin-top: 0;
+  border-radius: 0;
+}
+
+/* The assistant button must not lie on the periods or the cards. */
+.app-layout:has(.vrg-card) .geoknow-chat:not(:has(.geoknow-chat-panel)) {
+  display: none;
+}
+
+@media (max-width: 1099px) {
+  .app-layout:has(.vrg-stage) .geoknow-chat:not(:has(.geoknow-chat-panel)) {
+    bottom: calc(196px + 8px);
+  }
+}
+
+@media (max-width: 640px) {
+  .app-layout:has(.vrg-stage) .geoknow-chat:not(:has(.geoknow-chat-panel)) {
+    bottom: calc(176px + 4px);
+  }
+
+  .app-layout:has(.vrg-evidence) .geoknow-chat:not(:has(.geoknow-chat-panel)) {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .vr-geotime-page *,
-  .vr-geotime-page *::before,
-  .vr-geotime-page *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+  .vrg-stage *,
+  .vrg-stage *::after {
+    transition: none !important;
+  }
 }

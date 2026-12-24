@@ -1,0 +1,224 @@
+{
+  "id": "carboniferous",
+  "age": 318.5,
+  "color": "#8CC7BB",
+  "title": { "tr": "Kömür bataklığı", "en": "Coal swamp" },
+  "when": { "tr": "319–318 milyon yıl önce", "en": "319–318 million years ago" },
+  "where": { "tr": "Kozlu, Zonguldak", "en": "Kozlu, Zonguldak, Türkiye" },
+  "map": { "time": 319, "then": [34.1, -8.9], "now": [31.75, 41.44] },
+  "thumb": [-10, 2, 78],
+  "nodes": {
+    "a": {
+      "eye": [0, 0, 2],
+      "start": [-6, -4],
+      "narrow": [-20, -4],
+      "go": { "b": { "tr": "Ormanın içine ilerle", "en": "Walk into the forest" } }
+    },
+    "b": {
+      "eye": [-7.5, 13, 2.1],
+      "start": [-4, -5],
+      "go": { "a": { "tr": "Su kenarına dön", "en": "Back to the water" } }
+    }
+  },
+  "spots": [
+    {
+      "id": "lepidodendron",
+      "node": "a",
+      "at": [-2.75, 5.2, 3.5],
+      "level": "evidence",
+      "title": { "tr": "Pullu ağaç", "en": "Scale tree" },
+      "sci": { "tr": "*Lepidodendron*", "en": "*Lepidodendron*" },
+      "see": {
+        "tr": "Gövde baklava desenli. Dallar yalnızca en tepede.",
+        "en": "The trunk has a diamond pattern. Branches grow only at the very top."
+      },
+      "proof": {
+        "tr": "Desen, dökülen yaprakların yeridir. Kozlu Formasyonu’ndan altı *Lepidodendron* türü biliniyor.",
+        "en": "The pattern marks where leaves fell off. Six *Lepidodendron* species are known from the Kozlu Formation."
+      },
+      "infer": {
+        "tr": "Bugünkü küçük kibrit otunun ağaç boyundaki akrabasıydı.",
+        "en": "It was a tree-sized relative of today’s small clubmosses."
+      },
+      "guess": {
+        "tr": "Ağaçların ve yerdeki eğreltilerin sıklığı ve yeri.",
+        "en": "How close together the trees and ground ferns stand."
+      }
+    },
+    {
+      "id": "sigillaria",
+      "node": "a",
+      "at": [6.6, 7.4, 2],
+      "level": "evidence",
+      "title": { "tr": "*Sigillaria*", "en": "*Sigillaria*" },
+      "sci": { "tr": "Pullu ağaç", "en": "Scale tree" },
+      "see": { "tr": "Yaprak izleri dikey sıralar hâlinde.", "en": "The leaf scars run in vertical rows." },
+      "proof": {
+        "tr": "Kabuktaki iz düzeni onu *Lepidodendron*’dan ayırır. İkisi de Kozlu Formasyonu’ndan biliniyor.",
+        "en": "The pattern of scars on the bark tells it apart from *Lepidodendron*. Both are known from the Kozlu Formation."
+      },
+      "infer": {
+        "tr": "Kömür ormanı tek tür ağaçtan oluşmuyordu.",
+        "en": "The coal forest was not made of a single kind of tree."
+      }
+    },
+    {
+      "id": "peat",
+      "node": "a",
+      "at": [3.2, 4.3, 0.35],
+      "level": "inference",
+      "title": { "tr": "Kömürün ilk hâli", "en": "How coal begins" },
+      "sci": { "tr": "Turba", "en": "Peat" },
+      "see": {
+        "tr": "Gövdeler ve yapraklar koyu, durgun suda birikiyor.",
+        "en": "Trunks and leaves pile up in dark, still water."
+      },
+      "proof": {
+        "tr": "Kozlu Formasyonu’nda bol kömür damarı ve bitki izli katman var.",
+        "en": "The Kozlu Formation holds many coal seams and layers with plant fossils."
+      },
+      "infer": {
+        "tr": "Oksijeni az suda bitkiler tam çürümedi. Biriken turba gömüldü, ısı ve basınçla kömürleşti.",
+        "en": "In water with little oxygen the plants did not rot fully. The peat was buried, and heat and pressure turned it into coal."
+      }
+    },
+    {
+      "id": "seed-fern",
+      "node": "a",
+      "at": [-4.5, 1.2, 3.1],
+      "level": "evidence",
+      "title": { "tr": "Tohumlu eğrelti", "en": "Seed fern" },
+      "sci": { "tr": "*Medullosa* tipi", "en": "*Medullosa* type" },
+      "see": {
+        "tr": "Yaprakları eğreltiye benziyor. Gövdede eski yaprak sapları duruyor.",
+        "en": "Its leaves look like fern leaves. Old leaf stalks still cover the stem."
+      },
+      "proof": {
+        "tr": "Kozlu’da bu gruptan yapraklar bol; *Alethopteris* ve *Neuropteris* bunlardan ikisi.",
+        "en": "Leaves of this group are common at Kozlu; *Alethopteris* and *Neuropteris* are two of them."
+      },
+      "infer": {
+        "tr": "Eğrelti değildi: sporla değil, tohumla çoğalıyordu. Yaprak biçimi tek başına akrabalığı göstermez.",
+        "en": "It was no fern: it grew from seeds, not spores. Leaf shape alone does not show who is related."
+      },
+      "guess": { "tr": "Ağacın boyu ve biçimi.", "en": "The height and shape of the whole tree." }
+    },
+    {
+      "id": "calamites",
+      "node": "b",
+      "at": [-10.4, 14.6, 2.4],
+      "level": "evidence",
+      "title": { "tr": "Dev atkuyruğu", "en": "Giant horsetail" },
+      "sci": { "tr": "*Calamites*", "en": "*Calamites*" },
+      "see": {
+        "tr": "Gövde boğumlu; dallar boğumlarda halka oluşturuyor.",
+        "en": "The stem is jointed, and branches form rings at the joints."
+      },
+      "proof": {
+        "tr": "Çamurla dolan gövde boşlukları, boğumlu taş kalıplar bırakır.",
+        "en": "Hollow stems filled with mud leave jointed stone casts."
+      },
+      "infer": {
+        "tr": "Bugünkü atkuyruğunun ağaç boyundaki akrabasıydı.",
+        "en": "It was a tree-sized relative of today’s horsetails."
+      },
+      "guess": { "tr": "Gövdenin yeşil rengi.", "en": "The green colour of the stem." }
+    },
+    {
+      "id": "roots",
+      "node": "b",
+      "dir": [-13, -22, 3.2],
+      "level": "evidence",
+      "title": { "tr": "Sığ kökler", "en": "Shallow roots" },
+      "sci": { "tr": "*Stigmaria*", "en": "*Stigmaria*" },
+      "see": { "tr": "Kalın kökler gövdeden yana doğru uzanıyor.", "en": "Thick roots spread sideways from the trunk." },
+      "proof": {
+        "tr": "Bu kök fosilleri Kozlu’da da var. Karbonifer kömürlerinin altındaki kiltaşında sık görülür.",
+        "en": "These root fossils occur at Kozlu too. They are common in the claystone under Carboniferous coals."
+      },
+      "infer": {
+        "tr": "Zemin suya doymuştu. Bitkiler, kömürün oluştuğu yerde büyüdü.",
+        "en": "The ground was soaked with water. The plants grew where the coal later formed."
+      }
+    }
+  ],
+  "card": {
+    "date": {
+      "level": "evidence",
+      "tr": "Geç Karbonifer, yaklaşık 319–318 milyon yıl önce. Kayaçlar bugün Zonguldak’taki Kozlu Formasyonu.",
+      "en": "Late Carboniferous, about 319–318 million years ago. The rocks are today’s Kozlu Formation in Zonguldak."
+    },
+    "continents": {
+      "level": "inference",
+      "tr": "Kullandığımız modelde Zonguldak yaklaşık 9° güney enleminde, Ekvator’a yakın. Kıtalar Pangea’da birleşiyordu.",
+      "en": "In the model we use, Zonguldak lies at about 9° south, near the equator. The continents were joining to form Pangaea."
+    },
+    "climate": {
+      "level": "inference",
+      "tr": "Bu kuşak sıcak ve nemliydi. Aynı dönemde Güney Kutbu çevresinde büyük buzullar vardı.",
+      "en": "This belt was warm and humid. At the same time large ice sheets lay around the South Pole."
+    },
+    "land": {
+      "level": "evidence",
+      "tr": "Irmak ve delta taşkın ovası: su, çamur, kum ve kalın turba. Bugün kömür, şeyl ve kumtaşı.",
+      "en": "River and delta floodplain: water, mud, sand and thick peat. Today coal, shale and sandstone."
+    },
+    "plants": {
+      "level": "evidence",
+      "tr": "Kozlu Formasyonu’ndan 76 bitki türü bildirilmiş: pullu ağaçlar, atkuyruğu akrabaları, tohumlu eğreltiler.",
+      "en": "76 plant species are reported from the Kozlu Formation: scale trees, horsetail relatives and seed ferns."
+    },
+    "animals": {
+      "level": "none",
+      "tr": "Kozlu’dan kara hayvanı fosili kaydı bulamadık. Bu yüzden sahneye hayvan koymadık.",
+      "en": "We found no record of land animal fossils from Kozlu, so the scene has no animals."
+    },
+    "change": {
+      "level": "inference",
+      "tr": "Büyük kömür bataklıkları yayıldı; Zonguldak taşkömürü de böyle oluştu. İlk sürüngenler bu dönemde ortaya çıktı.",
+      "en": "Huge coal swamps spread; the coal of Zonguldak formed this way. The first reptiles appeared in this period."
+    },
+    "turkiye": {
+      "level": "evidence",
+      "tr": "Bu sahne Türkiye’den. Zonguldak Havzası’nın kömür damarları arasındaki kayaçlarda yaprak ve gövde fosilleri bulunuyor.",
+      "en": "This scene is in Türkiye. Leaf and stem fossils are found in the rocks between the coal seams of the Zonguldak Basin."
+    }
+  },
+  "figure": {
+    "title": { "tr": "Katman kesiti", "en": "Layers in section" },
+    "alt": {
+      "tr": "Alttan üste: köklü kiltaşı, kömür, yaprak izli şeyl, kumtaşı.",
+      "en": "From bottom to top: claystone with roots, coal, shale with leaf fossils, sandstone."
+    },
+    "note": {
+      "tr": "Alttan üste oku: önce bitkiler kök saldı, sonra turba birikti, ardından çamur ve kum üstünü örttü. Şemadır, ölçekli değil.",
+      "en": "Read it from the bottom up: plants took root, peat piled up, then mud and sand covered it. A diagram, not to scale."
+    },
+    "labels": [
+      { "tr": "Kumtaşı: ırmak kumu", "en": "Sandstone: river sand" },
+      { "tr": "Şeyl: yaprak izleri", "en": "Shale: leaf fossils" },
+      { "tr": "Kömür: sıkışmış turba", "en": "Coal: pressed peat" },
+      { "tr": "Kiltaşı: kök izleri", "en": "Claystone: root traces" }
+    ]
+  },
+  "quiz": {
+    "q": {
+      "tr": "Kömür damarının hemen üstündeki kayaçta yaprak izleri var. Bu neyi gösterir?",
+      "en": "The rock right above a coal seam holds leaf fossils. What does this show?"
+    },
+    "options": [
+      { "tr": "Kömürün lavdan oluştuğunu", "en": "That the coal formed from lava" },
+      { "tr": "Kömürün bitki kalıntılarından oluştuğunu", "en": "That the coal formed from plant remains" },
+      { "tr": "Burada dinozorların yaşadığını", "en": "That dinosaurs lived here" }
+    ],
+    "right": 1,
+    "why": {
+      "tr": "Aynı kesitte bitki fosili ve kömür bir arada. Dinozorlar bu sahneden 80–90 milyon yıl sonra ortaya çıktı.",
+      "en": "Plant fossils and coal lie together in the same layers. Dinosaurs appeared 80–90 million years after this scene."
+    }
+  },
+  "sources": [
+    { "title": "Cleal & van Waveren 2012, Geologia Croatica", "url": "https://hrcak.srce.hr/file/183449" },
+    { "title": "Zeiller 1899, Flore fossile d’Héraclée", "url": "https://archive.org/details/Etudesurlaflore00Zeil" }
+  ]
+}

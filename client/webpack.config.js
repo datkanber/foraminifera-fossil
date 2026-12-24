@@ -35,7 +35,24 @@ module.exports = {
 
       {
         test: /\.(png|jpg|jpeg|gif|svg|woff2)$/i,
+        exclude: path.resolve(__dirname, "src/data/geotime"),
         type: "asset/resource",
+      },
+
+      // VR GeoTime: the 360° pictures get a folder of their own, so that
+      // public/_headers can let browsers keep them.
+      {
+        test: /\.webp$/i,
+        type: "asset/resource",
+        generator: { filename: "assets/geotime/[name].[contenthash:8][ext]" },
+      },
+
+      // VR GeoTime: drawings go into the page as markup, because their labels
+      // are translated.
+      {
+        test: /\.svg$/i,
+        include: path.resolve(__dirname, "src/data/geotime"),
+        type: "asset/source",
       },
 
       {

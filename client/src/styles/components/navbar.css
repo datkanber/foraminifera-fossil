@@ -142,6 +142,10 @@
   font-weight: 600;
 }
 
+.dk-nav-item .dk-mega-new {
+  margin-left: 7px;
+}
+
 /* ── Actions ── */
 .dk-nav-actions {
   display: flex;
@@ -415,6 +419,13 @@
 }
 
 /* ── Responsive Breakpoints ── */
+/* Both of these are in the Research menu too, so they may go when the bar gets tight. */
+@media (max-width: 1160px) {
+  .dk-nav-item-wide {
+    display: none;
+  }
+}
+
 @media (max-width: 960px) {
   .dk-nav-links,
   .dk-nav-lang-btn {

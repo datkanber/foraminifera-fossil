@@ -1,218 +1,186 @@
-import { useMemo, useRef, useState } from "react";
-import { PERIOD_GROUPS, VR_SCENES } from "../data/geologicTime";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useLocation } from "react-router-dom";
 import { useLanguage } from "../contexts/LanguageContext";
-import GeoTimeScene from "../components/vr-geotime/GeoTimeScene";
+import EvidenceCard, { Rich } from "../components/vr-geotime/EvidenceCard";
+import HelpDialog from "../components/vr-geotime/HelpDialog";
+import Markers from "../components/vr-geotime/Markers";
+import PeriodDock from "../components/vr-geotime/PeriodDock";
+import SceneCard from "../components/vr-geotime/SceneCard";
+import { createTour, examined } from "../components/vr-geotime/tourStore";
+import { TEXT } from "../components/vr-geotime/tourText";
 import "../styles/pages/vr-geotime.css";
 
-const LEARNING_STEPS = {
-  tr: [
-    { number: "01", title: "Gözlemle", text: "Canlıları, fosilleri, kayaçları ve yer şekillerini dikkatle incele." },
-    { number: "02", title: "Kanıt bul", text: "Gördüğün özelliği geçmiş çevreyle ilişkilendirecek bir kanıt seç." },
-    { number: "03", title: "Çıkarım yap", text: "Kanıtın neyi gösterdiğini ve nelerin hâlâ belirsiz olduğunu açıkla." },
-  ],
-  en: [
-    { number: "01", title: "Observe", text: "Look closely at organisms, fossils, rocks and landforms." },
-    { number: "02", title: "Find evidence", text: "Choose an observation that can connect the scene to a past environment." },
-    { number: "03", title: "Infer", text: "Explain what the evidence suggests and what remains uncertain." },
-  ],
-};
+// ─── VR GEOTIME ─────────────────────────────────────────────────────────────
+// Twelve geological periods as 360° pictures, on a screen or in a headset.
+//   components/vr-geotime/tourWorld.js  the engine: pictures, looking, WebXR
+//   components/vr-geotime/tourStore.js  the visit: what is open, headset panels
+//   data/geotime/                       periods, texts, drawings, coastlines
+// This file puts the buttons and cards around the picture.
 
-function VRGeoTime() {
-  const { lang } = useLanguage();
-  const [activeSceneId, setActiveSceneId] = useState(VR_SCENES[0].id);
-  const [activePeriodId, setActivePeriodId] = useState("cambrian");
-  const vrButtonTarget = useRef(null);
-  const activeScene = VR_SCENES.find((scene) => scene.id === activeSceneId) || VR_SCENES[0];
-  const activePeriod = useMemo(
-    () => PERIOD_GROUPS.flatMap((group) => group.periods).find((period) => period.id === activePeriodId),
-    [activePeriodId]
-  );
-  const tr = lang === "tr";
-
-  function chooseScene(scene) {
-    setActiveSceneId(scene.id);
-    setActivePeriodId(scene.periodId);
-  }
-
+function Icon({ name }) {
   return (
-    <main className="vr-geotime-page">
-      <header className="vr-geotime-hero">
-        <div className="vr-geotime-hero-inner">
-          <div className="vr-geotime-hero-copy">
-            <p className="vr-geotime-eyebrow">{tr ? "Dijital jeoloji · etkileşimli keşif" : "Digital geology · interactive exploration"}</p>
-            <h1>VR GeoTime</h1>
-            <p className="vr-geotime-intro">
-              {tr
-                ? "Dünya’nın geçmişinde yolculuk et. Jeolojik zamanı, değişen yaşamı ve kayaçlarda saklı kanıtları 3D sahnelerde keşfet."
-                : "Travel through Earth’s past. Explore geological time, changing life and clues preserved in rocks through 3D scenes."}
-            </p>
-            <div className="vr-geotime-hero-facts">
-              <span>{tr ? "4 prototip ortam" : "4 prototype environments"}</span>
-              <span>{tr ? "12 jeolojik periyot" : "12 geological periods"}</span>
-              <span>{tr ? "Gözlem → kanıt → çıkarım" : "Observe → evidence → infer"}</span>
-            </div>
-          </div>
-          <div className="vr-geotime-hero-mark" aria-hidden="true">
-            <span className="vr-geotime-orbit vr-geotime-orbit-one" />
-            <span className="vr-geotime-orbit vr-geotime-orbit-two" />
-            <span className="vr-geotime-planet" />
-            <span className="vr-geotime-mark-caption">4.54 <small>{tr ? "milyar yıl" : "billion years"}</small></span>
-          </div>
-        </div>
-      </header>
-
-      <section className="vr-geotime-explorer ms-container" aria-labelledby="vr-geotime-explorer-title">
-        <div className="vr-geotime-section-heading">
-          <div>
-            <p className="vr-geotime-kicker">{tr ? "Sanal arazi çalışması" : "Virtual field study"}</p>
-            <h2 id="vr-geotime-explorer-title">{tr ? "Geçmiş ortamı keşfet" : "Explore a past environment"}</h2>
-            <p>{tr ? "Bir sahne seç, çevreyi fareyle döndür ve ayrıntıları incele. Uyumlu bir başlıkla VR moduna geçebilirsin." : "Choose a scene, rotate the view with your mouse and inspect the details. Enter VR with a compatible headset."}</p>
-          </div>
-          <div className="vr-geotime-vr-control" ref={vrButtonTarget} aria-label={tr ? "VR başlatma kontrolü" : "VR launch control"} />
-        </div>
-
-        <div className="vr-geotime-scene-tabs" role="tablist" aria-label={tr ? "VR sahneleri" : "VR scenes"}>
-          {VR_SCENES.map((scene, index) => (
-            <button
-              type="button"
-              role="tab"
-              aria-selected={scene.id === activeSceneId}
-              className={`vr-geotime-scene-tab${scene.id === activeSceneId ? " is-active" : ""}`}
-              key={scene.id}
-              onClick={() => chooseScene(scene)}
-            >
-              <span className="vr-geotime-scene-tab-index">0{index + 1}</span>
-              <span>{scene.title[lang]}</span>
-            </button>
-          ))}
-        </div>
-
-        <div className="vr-geotime-scene-layout">
-          <div className={`vr-geotime-canvas-wrap is-${activeScene.id}`} aria-label={activeScene.title[lang]}>
-            <GeoTimeScene
-              sceneId={activeScene.id}
-              buttonTarget={vrButtonTarget}
-              fallbackLabel={tr ? "3D sahne bu tarayıcıda görüntülenemiyor." : "The 3D scene cannot be displayed in this browser."}
-            />
-            <div className="vr-geotime-canvas-label" aria-hidden="true">
-              <span>{activeScene.environment[lang]}</span>
-              <span>{activeScene.age[lang]}</span>
-            </div>
-            <span className="vr-geotime-scene-disclaimer">{tr ? "Şematik 3D görselleştirme" : "Schematic 3D visualization"}</span>
-          </div>
-          <aside className="vr-geotime-scene-info" aria-live="polite">
-            <p className="vr-geotime-kicker">{tr ? "Sahne görevi" : "Scene mission"}</p>
-            <h3>{activeScene.title[lang]}</h3>
-            <p className="vr-geotime-scene-period">{activeScene.age[lang]}</p>
-            <p>{activeScene.description[lang]}</p>
-            <div className="vr-geotime-mission">{activeScene.task[lang]}</div>
-            <div className="vr-geotime-control-note">
-              <strong>{tr ? "Kontroller" : "Controls"}</strong>
-              <span>{tr ? "Fareyle sürükle: bakışı döndür · Tekerlek: yakınlaş/uzaklaş · VR butonu: başlığı bağla" : "Drag: rotate view · Scroll: zoom · VR button: enter with headset"}</span>
-            </div>
-          </aside>
-        </div>
-      </section>
-
-      <section className="vr-geotime-time-section" aria-labelledby="vr-geotime-time-title">
-        <div className="ms-container">
-          <div className="vr-geotime-section-heading">
-            <div>
-              <p className="vr-geotime-kicker">{tr ? "Jeolojik zamanın ölçeği" : "The scale of geological time"}</p>
-              <h2 id="vr-geotime-time-title">{tr ? "Bir zaman çizelgesinde milyarlarca yıl" : "Billions of years on one timeline"}</h2>
-              <p>{tr ? "Era ve periyotları seçerek ana değişimleri oku. Yaşlar yaklaşık milyon yıl öncesidir." : "Select eras and periods to explore key changes. Ages are approximate millions of years ago."}</p>
-            </div>
-            <div className="vr-geotime-age-key"><span aria-hidden="true" />{tr ? "Günümüz" : "Present day"}</div>
-          </div>
-
-          <div className="vr-geotime-groups">
-            <article className="vr-geotime-precambr-card">
-              <span className="vr-geotime-group-index">01</span>
-              <div>
-                <h3>{tr ? "Kambriyen Öncesi" : "Precambrian"}</h3>
-                <p className="vr-geotime-group-meaning">{tr ? "Dünya’nın ilk bölümü" : "Earth’s earliest history"}</p>
-                <p>{tr ? "Tek bir periyot değildir; Hadeen, Arkeen ve Proterozoyik eonlarını kapsar. Dünya tarihinin yaklaşık %88’ini oluşturur." : "Not a single period; it spans the Hadean, Archean and Proterozoic eons and represents about 88% of Earth’s history."}</p>
-                <span className="vr-geotime-age-range">{tr ? "4,54 milyar–539 milyon yıl önce" : "4.54 billion–539 million years ago"}</span>
-              </div>
-            </article>
-
-            {PERIOD_GROUPS.map((group, index) => (
-              <article className={`vr-geotime-era-card is-${group.id}`} key={group.id}>
-                <div className="vr-geotime-era-heading">
-                  <span className="vr-geotime-group-index">0{index + 2}</span>
-                  <div>
-                    <h3>{group.name[lang]}</h3>
-                    <p className="vr-geotime-group-meaning">{group.meaning[lang]}</p>
-                  </div>
-                </div>
-                <p className="vr-geotime-era-intro">{group.intro[lang]}</p>
-                <div className="vr-geotime-period-list">
-                  {group.periods.map((period) => (
-                    <button
-                      type="button"
-                      key={period.id}
-                      className={`vr-geotime-period${period.id === activePeriodId ? " is-active" : ""}`}
-                      aria-pressed={period.id === activePeriodId}
-                      onClick={() => setActivePeriodId(period.id)}
-                    >
-                      <span className="vr-geotime-period-dot" aria-hidden="true" />
-                      <span className="vr-geotime-period-name">{period.name[lang]}</span>
-                      <span className="vr-geotime-period-age">{period.age[lang]}</span>
-                    </button>
-                  ))}
-                </div>
-              </article>
-            ))}
-          </div>
-
-          {activePeriod && (
-            <div className="vr-geotime-period-detail" aria-live="polite">
-              <span className="vr-geotime-period-detail-label">{tr ? "Zaman çizelgesinde seçili" : "Selected on the timeline"}</span>
-              <h3>{activePeriod.name[lang]}</h3>
-              <span>{activePeriod.age[lang]}</span>
-              <p>{activePeriod.summary[lang]}</p>
-              {VR_SCENES.some((scene) => scene.periodId === activePeriod.id) && (
-                <button
-                  type="button"
-                  className="vr-geotime-open-scene"
-                  onClick={() => chooseScene(VR_SCENES.find((scene) => scene.periodId === activePeriod.id))}
-                >
-                  {tr ? "Bu dönem sahnesini aç" : "Open this period’s scene"} <span aria-hidden="true">→</span>
-                </button>
-              )}
-            </div>
-          )}
-        </div>
-      </section>
-
-      <section className="vr-geotime-learning ms-container" aria-labelledby="vr-geotime-learning-title">
-        <div className="vr-geotime-section-heading">
-          <div>
-            <p className="vr-geotime-kicker">{tr ? "Keşiften öğrenmeye" : "From exploration to learning"}</p>
-            <h2 id="vr-geotime-learning-title">{tr ? "Bir jeolojik dedektif gibi düşün" : "Think like a geological detective"}</h2>
-            <p>{tr ? "Her sahne, gözlemden kanıta ve oradan gerekçeli bir çıkarıma ilerleyen bir öğrenme görevi sunar." : "Each scene offers a learning task that moves from observation to evidence and a reasoned inference."}</p>
-          </div>
-        </div>
-        <div className="vr-geotime-learning-steps">
-          {LEARNING_STEPS[lang].map((step) => (
-            <article className="vr-geotime-learning-step" key={step.number}>
-              <span>{step.number}</span>
-              <h3>{step.title}</h3>
-              <p>{step.text}</p>
-            </article>
-          ))}
-        </div>
-        <aside className="vr-geotime-science-note">
-          <span aria-hidden="true">i</span>
-          <p>
-            {tr
-              ? "Bilimsel not: Jeolojik periyotlar eşit uzunlukta değildir ve sınır yaşları yeni ölçümlerle güncellenebilir. Bir periyot boyunca iklim ve canlı toplulukları dünyanın her yerinde aynı olmaz. Sahnelerdeki kesin bilinmeyen renk ve çevre ayrıntıları bilimsel bulgulardan ayrılmalıdır; seçilen dört ortam, eğitim amaçlı şematik tasarımlardır."
-              : "Science note: Geological periods are not equal in length, and boundary ages may be revised as measurements improve. Climate and communities varied across regions within each period. Uncertain colors and environmental details should be distinguished from evidence; these four scenes are schematic educational designs."}
-          </p>
-        </aside>
-      </section>
-    </main>
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {name === "card" && <><rect x="4" y="3.5" width="16" height="17" rx="2" /><path d="M8 8.5h8M8 12.5h8M8 16.5h5" /></>}
+      {name === "headset" && <path d="M4.5 7h15A1.5 1.5 0 0 1 21 8.5v7a1.5 1.5 0 0 1-1.5 1.5h-3.6a2 2 0 0 1-1.6-.8l-1.1-1.5a1.5 1.5 0 0 0-2.4 0l-1.1 1.5a2 2 0 0 1-1.6.8H4.5A1.5 1.5 0 0 1 3 15.5v-7A1.5 1.5 0 0 1 4.5 7Z" />}
+      {name === "full" && <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />}
+      {name === "small" && <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" />}
+    </svg>
   );
 }
 
-export default VRGeoTime;
+function Tour({ tour, stage }) {
+  const state = useSyncExternalStore(tour.subscribe, tour.getState);
+  const { scene, spot, notice, lang } = state;
+  const t = TEXT[lang];
+  const [cardOpen, setCardOpen] = useState(false);
+  const [help, setHelp] = useState(null);
+  const [full, setFull] = useState(false);
+  const seen = examined(state, scene);
+
+  useEffect(() => {
+    const onChange = () => setFull(!!document.fullscreenElement);
+    document.addEventListener("fullscreenchange", onChange);
+    return () => document.removeEventListener("fullscreenchange", onChange);
+  }, []);
+
+  // The stage carries what the styles need: the period's colour and which cards are open.
+  useEffect(() => {
+    stage.style.setProperty("--accent", scene.color);
+    stage.classList.toggle("has-card", cardOpen);
+    stage.classList.toggle("has-evidence", !!spot);
+    stage.classList.toggle("is-presenting", state.presenting);
+  });
+
+  // An opened card must not lie on the thing it is about: turn the view until it stands beside (or above) it.
+  useEffect(() => {
+    if (!spot || state.presenting) return;
+    const view = stage.getBoundingClientRect();
+    const card = stage.querySelector(".vrg-evidence").getBoundingClientRect();
+    const pin = stage.querySelector(`[data-id="${spot.id}"]`).getBoundingClientRect();
+    const [x, y] = [(pin.left + pin.right) / 2, (pin.top + pin.bottom) / 2];
+    const near = 40;
+    if (x > card.right + near || y < card.top - near || y > card.bottom + near) return;
+    const beside = card.width < view.width * 0.6;
+    const { pos } = state.markers.find((m) => m.id === spot.id);
+    const head = stage.querySelector(".vrg-head > div").getBoundingClientRect().bottom;
+    if (beside) tour.bringTo(pos, (card.right + stage.querySelector("canvas").getBoundingClientRect().right) / 2 - view.left, y - view.top);
+    else tour.bringTo(pos, view.width / 2, (head + card.top) / 2 - view.top);
+  }, [spot]);
+
+  function closeSpot() {
+    // Give a keyboard visitor their place back.
+    if (stage.querySelector(".vrg-evidence")?.contains(document.activeElement)) {
+      stage.querySelector(`[data-id="${spot.id}"]`)?.focus({ preventScroll: true });
+    }
+    tour.closeSpot();
+  }
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key !== "Escape" || e.defaultPrevented) return;
+      if (spot) closeSpot();
+      else setCardOpen(false);
+    };
+    stage.addEventListener("keydown", onKey);
+    return () => stage.removeEventListener("keydown", onKey);
+  });
+
+  const hints = [notice?.scale && scene.notice[lang], notice?.how && t.how].filter(Boolean);
+
+  return (
+    <>
+      <Markers tour={tour} state={state} />
+
+      <header className="vrg-head">
+        <div>
+          <p className="vrg-period-name">{scene.period.name[lang]}</p>
+          <h1><Rich text={scene.title[lang]} /></h1>
+          <p className="vrg-when">{scene.when[lang]}, {scene.where[lang]}</p>
+          <p className="vrg-count" role="status">
+            {!state.ready ? t.loading : seen === scene.spots.length ? t.countDone : t.count(seen, scene.spots.length)}
+          </p>
+        </div>
+        <div className="vrg-tools">
+          <button type="button" className="vrg-button" aria-expanded={cardOpen} aria-controls="vrg-card" onClick={() => setCardOpen(!cardOpen)}>
+            <Icon name="card" />
+            {t.cardButton}
+          </button>
+          <button type="button" className="vrg-button is-main" onClick={() => tour.enterVR().then(setHelp)}>
+            <Icon name="headset" />
+            {t.vrButton}
+          </button>
+          {document.fullscreenEnabled && (
+            <button
+              type="button"
+              className="vrg-button is-icon"
+              aria-label={full ? t.fullOff : t.fullOn}
+              title={full ? t.fullOff : t.fullOn}
+              onClick={() => (full ? document.exitFullscreen() : stage.requestFullscreen()).catch(() => {})}
+            >
+              <Icon name={full ? "small" : "full"} />
+            </button>
+          )}
+        </div>
+      </header>
+
+      {state.error ? (
+        <p className="vrg-notice" role="alert">
+          {t.failedPicture} <button type="button" onClick={tour.retry}>{t.retry}</button>
+        </p>
+      ) : (
+        !spot && hints.length > 0 && <p className="vrg-notice" role="status">{hints.join(" ")}</p>
+      )}
+
+      <div aria-live="polite">{spot && <EvidenceCard key={spot.id} spot={spot} lang={lang} onClose={closeSpot} />}</div>
+      {cardOpen && <SceneCard tour={tour} state={state} onClose={() => setCardOpen(false)} />}
+
+      <PeriodDock state={state} onOpen={(id) => tour.open(id)} />
+      <div className="vrg-progress" style={{ transform: `scaleX(${state.progress})`, opacity: state.progress < 1 ? 1 : 0 }} aria-hidden="true" />
+      {help && <HelpDialog reason={help} lang={lang} onClose={() => setHelp(null)} />}
+    </>
+  );
+}
+
+export default function VRGeoTime() {
+  const { lang } = useLanguage();
+  const { hash } = useLocation();
+  const stage = useRef(null);
+  const canvas = useRef(null);
+  const [tour, setTour] = useState(null);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    let made;
+    try {
+      made = createTour(canvas.current, {
+        lang,
+        sceneId: hash.slice(1),
+        // The address names the period, so that a teacher can send a link to it.
+        onScene: (scene) => window.history.replaceState(window.history.state, "", `#${scene.id}`),
+      });
+    } catch (e) { // no WebGL, or a browser that is too old
+      console.error(e);
+      setFailed(true);
+      return undefined;
+    }
+    setTour(made);
+    if (process.env.NODE_ENV !== "production") window.geotime = made; // for checks in the browser
+    return () => made.dispose();
+  }, []);
+
+  useEffect(() => { tour?.setLanguage(lang); }, [tour, lang]);
+  useEffect(() => { if (hash) tour?.open(hash.slice(1)); }, [tour, hash]);
+  useEffect(() => {
+    const before = document.title;
+    document.title = TEXT[lang].pageTitle;
+    return () => { document.title = before; };
+  }, [lang]);
+
+  return (
+    <section className="vrg-stage" ref={stage} aria-label="VR GeoTime">
+      <canvas className="vrg-view" ref={canvas} tabIndex={0} aria-label={TEXT[lang].canvas} />
+      {failed && <p className="vrg-failed" role="alert">{TEXT[lang].failedStart}</p>}
+      {tour && <Tour tour={tour} stage={stage.current} />}
+    </section>
+  );
+}

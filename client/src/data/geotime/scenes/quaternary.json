@@ -1,0 +1,221 @@
+{
+  "id": "quaternary",
+  "age": 0.022,
+  "color": "#EFEF8A",
+  "title": { "tr": "Kaçkar buzul vadisi", "en": "Kaçkar glacier valley" },
+  "when": { "tr": "22 bin yıl önce", "en": "22,000 years ago" },
+  "where": { "tr": "Kavron Vadisi, Rize", "en": "Kavron Valley, Rize, Türkiye" },
+  "map": { "time": 0, "then": [41.1, 40.9], "now": [41.1, 40.9] },
+  "thumb": [0, -2, 60],
+  "nodes": {
+    "a": {
+      "eye": [0, 0, 13.5],
+      "start": [-4, -7],
+      "narrow": [-28, -9],
+      "go": { "b": { "tr": "Göl kıyısına in", "en": "Go down to the lake shore" } }
+    },
+    "b": {
+      "eye": [-123.5, 128, 3.8],
+      "start": [34, 0],
+      "go": { "a": { "tr": "Moren sırtına çık", "en": "Climb the moraine ridge" } }
+    }
+  },
+  "spots": [
+    {
+      "id": "striations",
+      "node": "a",
+      "at": [-4.4, 4.6, 11],
+      "level": "evidence",
+      "title": { "tr": "Çizikli kaya", "en": "Scratched rock" },
+      "sci": { "tr": "Buzul çiziği", "en": "Glacial striations" },
+      "see": {
+        "tr": "Kaya pürüzsüz. Çizikler aynı yönde uzanıyor.",
+        "en": "The rock is smooth. The scratches all run the same way."
+      },
+      "proof": {
+        "tr": "Buzulun tabanındaki taşlar, altındaki kayayı zımpara gibi çizer.",
+        "en": "Stones in the base of a glacier scratch the rock below like sandpaper."
+      },
+      "infer": {
+        "tr": "Çizikler buzulun hangi doğrultuda aktığını gösterir.",
+        "en": "The scratches show along which line the glacier flowed."
+      }
+    },
+    {
+      "id": "erratic",
+      "node": "a",
+      "at": [5.4, 6.4, 11.6],
+      "level": "evidence",
+      "title": { "tr": "Taşınmış blok", "en": "Carried boulder" },
+      "sci": { "tr": "Eratik blok", "en": "Glacial erratic" },
+      "see": {
+        "tr": "Çevresindeki taşlardan çok daha büyük bir kaya tek başına duruyor.",
+        "en": "A rock much larger than the stones around it stands alone."
+      },
+      "proof": {
+        "tr": "Kavron’daki bloklarda kozmik ışınların oluşturduğu bir izotop ölçüldü. İzotop yaşı verir: en eskisi 27,3 ± 1,7 bin yıl.",
+        "en": "An isotope made by cosmic rays was measured in boulders at Kavron. It gives their age: the oldest is 27,300 ± 1,700 years."
+      },
+      "infer": {
+        "tr": "Buz eriyince blok burada kaldı. Yüzeyi açığa çıkınca izotop saati işlemeye başladı.",
+        "en": "When the ice melted, the boulder stayed here. Once its surface was exposed, the isotope clock began to run."
+      }
+    },
+    {
+      "id": "moraine",
+      "node": "a",
+      "dir": [92, -12, 16],
+      "level": "evidence",
+      "title": { "tr": "Moren sırtı", "en": "Moraine ridge" },
+      "sci": { "tr": "Buzulun bıraktığı yığın", "en": "Debris left by a glacier" },
+      "see": {
+        "tr": "Üzerinde durduğun sırtta çamur, çakıl ve iri taş karışık.",
+        "en": "On the ridge you stand on, mud, gravel and large stones are mixed."
+      },
+      "proof": {
+        "tr": "Akarsu malzemeyi boyuna göre ayırır. Buzul ayırmaz.",
+        "en": "A river sorts what it carries by size. A glacier does not."
+      },
+      "infer": {
+        "tr": "Sırt, buzulun bir zamanlar ulaştığı sınırı gösterir.",
+        "en": "The ridge marks how far the glacier once reached."
+      }
+    },
+    {
+      "id": "u-valley",
+      "node": "a",
+      "dir": [-172, 1, 400],
+      "level": "evidence",
+      "title": { "tr": "U biçimli vadi", "en": "U-shaped valley" },
+      "sci": { "tr": "Buzul vadisi", "en": "Glacial valley" },
+      "see": {
+        "tr": "Vadinin tabanı geniş ve düz, yamaçları dik.",
+        "en": "The valley floor is wide and flat. Its walls are steep."
+      },
+      "proof": { "tr": "Kavron Vadisi bugün de U biçimli.", "en": "Kavron Valley is still U-shaped today." },
+      "infer": {
+        "tr": "Kalın buzullar vadinin tabanını ve yamaçlarını birlikte aşındırdı.",
+        "en": "Thick glaciers wore down the floor and the walls of the valley together."
+      }
+    },
+    {
+      "id": "ice-front",
+      "node": "b",
+      "dir": [38, 3, 170],
+      "level": "inference",
+      "title": { "tr": "Buzulun ucu", "en": "End of the glacier" },
+      "sci": { "tr": "Buzul cephesi", "en": "Glacier front" },
+      "see": {
+        "tr": "Buz dik bir duvarla bitiyor. Sıkışmış buz mavi görünüyor.",
+        "en": "The ice ends in a steep wall. Dense ice looks blue."
+      },
+      "proof": {
+        "tr": "Kavron’da ön moren 2020 metrede duruyor. Buzulun ucu oraya kadar inmişti.",
+        "en": "At Kavron the front moraine lies at 2,020 metres. The end of the glacier reached down to there."
+      },
+      "infer": {
+        "tr": "Kaçkarlar’da vadi buzulları vardı, ama Anadolu buz örtüsüyle kaplı değildi.",
+        "en": "The Kaçkar Mountains had valley glaciers, but Anatolia was not covered by an ice sheet."
+      },
+      "guess": { "tr": "Göle inen buz duvarı ve boyu.", "en": "The ice wall standing in a lake, and its height." }
+    },
+    {
+      "id": "lake",
+      "node": "b",
+      "dir": [78, -9, 26],
+      "level": "artistic",
+      "title": { "tr": "Göl gerçekten var mıydı?", "en": "Was there really a lake?" },
+      "sci": { "tr": "Moren gölü", "en": "Moraine lake" },
+      "see": { "tr": "Erime suyu morenin arkasında birikmiş.", "en": "Meltwater has gathered behind the moraine." },
+      "proof": {
+        "tr": "Bugünkü buzul vadilerinde böyle göller yaygın. Kavron’da o sırada göl olduğuna dair kanıt bulamadık.",
+        "en": "Such lakes are common in glacier valleys today. We found no evidence for a lake at Kavron at that time."
+      },
+      "infer": {
+        "tr": "Göl olası, ama kesin değil. Bu yüzden sanatsal tahmin sayıyoruz.",
+        "en": "A lake is possible but not certain, so we count it as an artistic guess."
+      }
+    }
+  ],
+  "card": {
+    "date": {
+      "level": "evidence",
+      "tr": "Son buzullaşmanın en geniş evresi. Kavron’da bu evreden kalan birikintiler yaklaşık 27–20 bin yıllık.",
+      "en": "The widest phase of the last glaciation. Deposits of this phase at Kavron are about 27,000 to 20,000 years old."
+    },
+    "continents": {
+      "level": "inference",
+      "tr": "Kıtalar bugünkü yerindeydi. Buzullar su tuttuğu için deniz seviyesi 100 m’den fazla düşüktü.",
+      "en": "The continents were where they are today. Glaciers held so much water that sea level was more than 100 m lower."
+    },
+    "climate": {
+      "level": "inference",
+      "tr": "Modellere göre Türkiye bugünden 8–11 °C daha soğuktu. Kaçkarlar’da yağış yaklaşık %30 daha azdı.",
+      "en": "According to models, Türkiye was 8–11 °C colder than today. The Kaçkar Mountains had about 30% less rain and snow."
+    },
+    "land": {
+      "level": "evidence",
+      "tr": "U biçimli vadi, moren sırtları, çizikli ve cilalı kayalar, iri bloklar.",
+      "en": "A U-shaped valley, moraine ridges, scratched and polished rocks, large boulders."
+    },
+    "plants": {
+      "level": "inference",
+      "tr": "Soğuk bozkır bitkileri. Buzulun önüne yalnızca seyrek ot ve yosun koyduk.",
+      "en": "Plants of a cold steppe. We placed only sparse grass and moss in front of the glacier."
+    },
+    "animals": {
+      "level": "none",
+      "tr": "Bu vadiden aynı yaşta hayvan fosili kaydı bulamadık. Mamut gibi hayvanları bu yüzden eklemedik.",
+      "en": "We found no record of animal fossils of this age from the valley, so we did not add animals such as mammoths."
+    },
+    "change": {
+      "level": "evidence",
+      "tr": "Buzul çağları defalarca gelip geçti. Homo sapiens de bu dönemde ortaya çıktı. Buzullar çekilince U biçimli vadiler ve morenler kaldı.",
+      "en": "Ice ages came and went many times. Homo sapiens also appeared in this period. The retreating glaciers left U-shaped valleys and moraines."
+    },
+    "turkiye": {
+      "level": "evidence",
+      "tr": "Bu sahne Türkiye’den. Kavron Vadisi’nde morenleri ve U biçimli vadiyi bugün de görebilirsin.",
+      "en": "This scene is in Türkiye. In Kavron Valley you can still see the moraines and the U-shaped valley today."
+    }
+  },
+  "figure": {
+    "title": { "tr": "Vadinin biçimi", "en": "The shape of a valley" },
+    "alt": {
+      "tr": "Solda V biçimli akarsu vadisi, sağda U biçimli buzul vadisi.",
+      "en": "Left: a V-shaped river valley. Right: a U-shaped glacial valley."
+    },
+    "note": {
+      "tr": "Akarsu en çok yatağını kazar. Buzul ise hem tabanı hem yamaçları aşındırır.",
+      "en": "A river cuts mostly into its bed. A glacier wears down both the floor and the walls."
+    },
+    "labels": [{ "tr": "V: akarsu", "en": "V: river" }, { "tr": "U: buzul", "en": "U: glacier" }]
+  },
+  "quiz": {
+    "q": {
+      "tr": "Bir vadinin tabanı geniş ve düz, yamaçları dik. Kayalarda aynı yönde çizikler var. Vadiyi ne biçimlendirdi?",
+      "en": "A valley has a wide, flat floor and steep walls. Its rocks carry scratches that run the same way. What shaped the valley?"
+    },
+    "options": [
+      { "tr": "Yalnızca bir akarsu", "en": "Only a river" },
+      { "tr": "Kalın bir buzul", "en": "A thick glacier" },
+      { "tr": "Bir yanardağ patlaması", "en": "A volcanic eruption" }
+    ],
+    "right": 1,
+    "why": {
+      "tr": "Akarsu çoğunlukla V biçimli vadi açar. U biçimi ve paralel çizikler birlikte buzulu gösterir.",
+      "en": "A river usually cuts a V-shaped valley. A U shape together with parallel scratches points to a glacier."
+    }
+  },
+  "sources": [
+    {
+      "title": "Sarıkaya & Çiner 2015, MTA Dergisi 151",
+      "url": "https://dergipark.org.tr/en/download/article-file/44798"
+    },
+    {
+      "title": "Doğu et al. 1993, Kaçkar Dağında Buzul Şekilleri",
+      "url": "https://dergipark.org.tr/en/download/article-file/2153048"
+    },
+    { "title": "Geosciences 12, 257 (2022), Kaçkar glaciers", "url": "https://www.mdpi.com/2076-3263/12/7/257" }
+  ]
+}

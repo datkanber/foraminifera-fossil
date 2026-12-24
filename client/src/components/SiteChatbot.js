@@ -147,12 +147,12 @@ export default function SiteChatbot() {
     inputRef.current?.focus();
   }
 
-  // Keep launcher compact in the interactive 3D Lab so corner controls stay clear.
-  const isLabRoute = location.pathname.startsWith("/lab");
+  // Keep launcher compact on the full-window pages so corner controls stay clear.
+  const isImmersiveRoute = /^\/(lab|vr-geotime)/.test(location.pathname);
 
   return (
     <div
-      className={`geoknow-chat${isLabRoute ? " is-compact-route" : ""}`}
+      className={`geoknow-chat${isImmersiveRoute ? " is-compact-route" : ""}`}
       lang={lang}
       onKeyDown={(event) => {
         if (event.key === "Escape" && isOpen) {

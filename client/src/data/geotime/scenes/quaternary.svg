@@ -1,0 +1,5 @@
+<svg viewBox="0 0 320 132"><rect width="320" height="132" rx="10" fill="#15233d"/>
+<path d="M8 28L78 100 148 28V122H8Z" fill="#8b8a86"/><path d="M71 92.8L78 100 85 92.8Z" fill="#5fb6d9"/>
+<path d="M172 52H312V122H172Z" fill="#d6ecf5"/>
+<path d="M172 28C178 82 188 98 212 100H272C296 98 306 82 312 28V122H172Z" fill="#8b8a86"/>
+<text x="78" y="20" text-anchor="middle">{0}</text><text x="242" y="20" text-anchor="middle">{1}</text></svg>

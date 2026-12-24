@@ -1,0 +1,234 @@
+{
+  "id": "cambrian",
+  "age": 518,
+  "color": "#A7C97E",
+  "title": { "tr": "Kambriyen denizi", "en": "Cambrian sea" },
+  "when": { "tr": "518 milyon yıl önce", "en": "518 million years ago" },
+  "where": { "tr": "Chengjiang, Güney Çin", "en": "Chengjiang, South China" },
+  "notice": {
+    "tr": "Burada 10 kat küçüldün: 8 santimetrelik trilobit sana 80 santimetre görünür.",
+    "en": "You are 10 times smaller here: a trilobite 8 centimetres long looks 80 centimetres long."
+  },
+  "map": { "time": 518, "then": [99.3, -21.4], "now": [102.97, 24.67] },
+  "thumb": [22, -13, 62],
+  "nodes": {
+    "a": {
+      "eye": [0, 0, 1.6],
+      "start": [13, -7],
+      "narrow": [34, -12],
+      "go": { "b": { "tr": "Süngerlerin arasına ilerle", "en": "Move in among the sponges" } }
+    },
+    "b": {
+      "eye": [7.5, 8, 1.6],
+      "start": [-96, -3],
+      "narrow": [-82, 0],
+      "go": { "a": { "tr": "Trilobitin yanına dön", "en": "Back to the trilobite" } }
+    }
+  },
+  "spots": [
+    {
+      "id": "trilobite",
+      "node": "a",
+      "at": [1.75, 2.45, 0.35],
+      "level": "evidence",
+      "title": { "tr": "Trilobit", "en": "Trilobite" },
+      "sci": { "tr": "Eoredlichia intermedia", "en": "Eoredlichia intermedia" },
+      "see": {
+        "tr": "Gövdesi boydan boya üç şerit. Başında iki göz var.",
+        "en": "Its body is divided into three strips from front to back. It has two eyes on its head."
+      },
+      "proof": {
+        "tr": "Sert dış kabuk kolay fosilleşir. Chengjiang’da bu türün bacakları ve antenleri de korunmuş.",
+        "en": "The hard outer shell fossilises easily. At Chengjiang even the legs and antennae of this species are preserved."
+      },
+      "infer": {
+        "tr": "Eklem bacaklıydı; deniz tabanında yürüyordu.",
+        "en": "It was an arthropod and walked on the sea floor."
+      },
+      "guess": { "tr": "Kabuğun rengi.", "en": "The colour of the shell." }
+    },
+    {
+      "id": "trail",
+      "node": "a",
+      "at": [-1.7, 1.95, 0.05],
+      "level": "inference",
+      "title": { "tr": "Hareket izi", "en": "Walking trail" },
+      "sci": { "tr": "Cruziana tipi iz fosili", "en": "Trace fossil, Cruziana type" },
+      "see": {
+        "tr": "Trilobitin arkasında iki şeritli, çizikli bir oluk uzanıyor.",
+        "en": "Behind the trilobite runs a scratched furrow with two lanes."
+      },
+      "proof": {
+        "tr": "Bu tip izler Kambriyen deniz tabanı kayaçlarında yaygındır.",
+        "en": "Traces of this type are common in rocks from Cambrian sea floors."
+      },
+      "infer": {
+        "tr": "Hayvanın kendisi korunmasa da iz, nasıl hareket ettiğini gösterir.",
+        "en": "Even when the animal itself is not preserved, the trail shows how it moved."
+      },
+      "guess": { "tr": "İzin yeri ve bu türe ait olması.", "en": "The place of the trail, and that this species made it." }
+    },
+    {
+      "id": "amplectobelua",
+      "node": "a",
+      "at": [-1.6, 6.5, 3.3],
+      "level": "evidence",
+      "title": { "tr": "Yüzen avcı", "en": "Swimming hunter" },
+      "sci": { "tr": "Amplectobelua symbrachiata", "en": "Amplectobelua symbrachiata" },
+      "see": {
+        "tr": "Yanlarında kanatçıklar, ağzının önünde içe kıvrılan iki dikenli kol var.",
+        "en": "It has flaps along its sides and two spiny arms that curl in front of its mouth."
+      },
+      "proof": {
+        "tr": "Kolları, yan kanatçıkları ve kuyruk uzantıları Chengjiang fosillerinden biliniyor.",
+        "en": "Its arms, side flaps and tail streamers are known from Chengjiang fossils."
+      },
+      "infer": {
+        "tr": "Kollarıyla avını yakalıyordu. Çağının iri avcılarındandı.",
+        "en": "It caught prey with its arms. It was one of the large hunters of its time."
+      },
+      "guess": { "tr": "Rengi ve yüzerken duruşu.", "en": "Its colour and its swimming pose." }
+    },
+    {
+      "id": "sponges",
+      "node": "a",
+      "at": [4.5, 3.4, 0.9],
+      "level": "evidence",
+      "title": { "tr": "Süngerler", "en": "Sponges" },
+      "sci": { "tr": "Porifera", "en": "Porifera" },
+      "see": {
+        "tr": "Vazo, boru ve dal biçimli; hepsi sünger.",
+        "en": "Vases, tubes and branches: all of them are sponges."
+      },
+      "proof": {
+        "tr": "İskelet iğnelerinin ağ düzeni çamurtaşında iz bırakır.",
+        "en": "The mesh of their skeleton needles leaves an imprint in mudstone."
+      },
+      "infer": {
+        "tr": "Suyu süzerek beslenirler. Bitkiye benzeseler de hayvandırlar.",
+        "en": "They feed by filtering water. They look like plants but are animals."
+      },
+      "guess": { "tr": "Renkleri, sıklıkları ve yerleri.", "en": "Their colours, number and places." }
+    },
+    {
+      "id": "haikouichthys",
+      "node": "b",
+      "dir": [-67, 14, 3],
+      "level": "evidence",
+      "title": { "tr": "Omurgalıların erken akrabası", "en": "Early relative of vertebrates" },
+      "sci": { "tr": "Haikouichthys ercaicunensis", "en": "Haikouichthys ercaicunensis" },
+      "see": {
+        "tr": "Balığa benziyorlar. Gerçek boyları iki üç santimetre.",
+        "en": "They look like fish. Their real length is two to three centimetres."
+      },
+      "proof": {
+        "tr": "Fosillerinde baş, solungaç yapıları ve sırt ipliği görülüyor.",
+        "en": "Their fossils show a head, gill structures and a stiff rod along the back."
+      },
+      "infer": {
+        "tr": "Balıklar da biz de omurgalıyız. Bunlar omurgalıların erken akrabaları.",
+        "en": "Fish and humans are both vertebrates. These are early relatives of the vertebrates."
+      },
+      "guess": { "tr": "Birlikte yüzmeleri.", "en": "That they swam together." }
+    },
+    {
+      "id": "burrows",
+      "node": "b",
+      "at": [9.3, 6, 0.35],
+      "level": "inference",
+      "title": { "tr": "Yuva ağızları", "en": "Burrow openings" },
+      "sci": { "tr": "İz fosili", "en": "Trace fossil" },
+      "see": { "tr": "Küçük tümseklerin ortasında birer delik var.", "en": "Small mounds, each with a hole in the middle." },
+      "proof": {
+        "tr": "Kambriyen kayaçlarında yuva izleri, önceki döneme göre çoğalır ve derinleşir.",
+        "en": "In Cambrian rocks, burrows become more common and deeper than in the period before."
+      },
+      "infer": {
+        "tr": "Canlılar çamuru kazıp karıştırarak deniz tabanını değiştirmeye başladı.",
+        "en": "By digging and stirring the mud, animals began to change the sea floor."
+      },
+      "guess": { "tr": "Tümseklerin biçimi ve sıklığı.", "en": "The shape and number of the mounds." }
+    }
+  ],
+  "card": {
+    "date": {
+      "level": "evidence",
+      "tr": "Erken Kambriyen, yaklaşık 518 milyon yıl önce. Fosiller Çin’in Yunnan eyaletindeki Chengjiang çevresinden.",
+      "en": "Early Cambrian, about 518 million years ago. The fossils come from around Chengjiang in Yunnan, China."
+    },
+    "continents": {
+      "level": "inference",
+      "tr": "Güney Çin, dev Gondvana kıtasına yakın küçük bir kıtaydı. Kullandığımız modelde 21° güney enleminde. Modeller çok farklı sonuç veriyor.",
+      "en": "South China was a small continent near giant Gondwana. In the model we use, it lies at 21° south. Models give very different results."
+    },
+    "climate": {
+      "level": "inference",
+      "tr": "Bugünkünden sıcak bir dünya. Büyük kutup buzulları olduğuna dair kesin kanıt yok.",
+      "en": "A world warmer than today. There is no firm evidence of large polar ice sheets."
+    },
+    "land": {
+      "level": "inference",
+      "tr": "Irmak deltasının önünde sığ deniz. Çamur akıntıları çoğu canlıyı derine taşıyıp gömdü; çamurtaşı yumuşak dokuları bile korudu.",
+      "en": "A shallow sea in front of a river delta. Mud flows carried most animals deeper and buried them; the mudstone preserved even soft tissue."
+    },
+    "plants": {
+      "level": "inference",
+      "tr": "Karada ağaç, ot, çiçek yok. Denizde algler, bakteri örtüleri var.",
+      "en": "No trees, grass or flowers on land. The sea has algae and mats of bacteria."
+    },
+    "animals": {
+      "level": "evidence",
+      "tr": "Trilobitler, yüzen avcılar, süngerler ve omurgalıların erken akrabaları.",
+      "en": "Trilobites, swimming hunters, sponges and early relatives of the vertebrates."
+    },
+    "change": {
+      "level": "evidence",
+      "tr": "Başlıca hayvan gruplarının çoğu fosil kaydında bu dönemde belirir: Kambriyen patlaması.",
+      "en": "Most major animal groups first appear in the fossil record in this period: the Cambrian explosion."
+    },
+    "turkiye": {
+      "level": "evidence",
+      "tr": "Konya’nın Seydişehir ilçesi yakınındaki Çal Tepe Formasyonu’nun kireçtaşlarında Kambriyen trilobitleri bulunuyor.",
+      "en": "Cambrian trilobites are found in limestones of the Çal Tepe Formation near Seydişehir, Konya."
+    }
+  },
+  "figure": {
+    "title": { "tr": "İz ne anlatır?", "en": "What does the trail tell?" },
+    "alt": {
+      "tr": "Üstten görünüş: iki sıra çizik, sağ uçta trilobit.",
+      "en": "Seen from above: two rows of scratches with a trilobite at the right end."
+    },
+    "note": {
+      "tr": "V biçimli çizikleri iki yandaki bacaklar yapar. V’nin açık ucu ileriyi gösterir.",
+      "en": "Legs on both sides make V-shaped scratches. The open end of the V points forward."
+    },
+    "labels": [
+      { "tr": "iki sıra bacak izi", "en": "two rows of leg marks" },
+      { "tr": "yürüyüş yönü", "en": "walking direction" }
+    ]
+  },
+  "quiz": {
+    "q": {
+      "tr": "Trilobit fosili bulamadın, ama kayaçta iki şeritli bir iz var. Bu iz neyi gösterir?",
+      "en": "You found no trilobite fossil, but the rock shows a trail with two lanes. What does this trail show?"
+    },
+    "options": [
+      { "tr": "Bir hayvanın tabanda ilerlediğini", "en": "That an animal moved along the sea floor" },
+      { "tr": "Hayvanın hangi renkte olduğunu", "en": "What colour the animal was" },
+      { "tr": "Hayvanın kaç yıl yaşadığını", "en": "How many years the animal lived" }
+    ],
+    "right": 0,
+    "why": {
+      "tr": "İz fosili davranışı kaydeder. Renk ve ömür izden okunamaz.",
+      "en": "A trace fossil records behaviour. Colour and lifespan cannot be read from a trail."
+    }
+  },
+  "sources": [
+    { "title": "Yang et al. 2018, Journal of the Geological Society", "url": "https://doi.org/10.1144/jgs2017-103" },
+    { "title": "Saleh et al. 2022, Nature Communications", "url": "https://doi.org/10.1038/s41467-022-29246-z" },
+    {
+      "title": "Dean 2005, Turkish Journal of Earth Sciences",
+      "url": "https://journals.tubitak.gov.tr/earth/vol14/iss1/1"
+    }
+  ]
+}
