@@ -18,15 +18,38 @@
   "thumb": [-10, 2, 78],
   "nodes": {
     "a": {
-      "eye": [0, 0, 2],
-      "start": [-6, -4],
-      "narrow": [-20, -4],
-      "go": { "b": { "tr": "Ormanın içine ilerle", "en": "Walk into the forest" } }
+      "eye": [0, 0, 1.95],
+      "start": [-6, -8],
+      "narrow": [-24, 0],
+      "go": { "c": { "tr": "Şerit yapraklı ağaca git", "en": "To the strap-leaved tree" } }
     },
     "b": {
-      "eye": [-7.5, 13, 2.1],
-      "start": [-4, -5],
-      "go": { "a": { "tr": "Su kenarına dön", "en": "Back to the water" } }
+      "eye": [-7.5, 13, 2.08],
+      "start": [-12, -14],
+      "go": {
+        "c": { "tr": "Şerit yapraklı ağaca git", "en": "To the strap-leaved tree" },
+        "d": { "tr": "Oyulmuş kıyıya git", "en": "To the cut bank" }
+      },
+      "narrow": [-24, -24]
+    },
+    "c": {
+      "eye": [-7, 5.6, 2.06],
+      "start": [-92, -16],
+      "go": {
+        "a": { "tr": "Su kenarına dön", "en": "Back to the water" },
+        "b": { "tr": "Kalın köklere git", "en": "To the thick roots" },
+        "d": { "tr": "Oyulmuş kıyıya git", "en": "To the cut bank" }
+      },
+      "narrow": [-104, -8]
+    },
+    "d": {
+      "eye": [1.6, 13.6, 2.34],
+      "start": [106, -22],
+      "narrow": [128, -20],
+      "go": {
+        "b": { "tr": "Kalın köklere git", "en": "To the thick roots" },
+        "c": { "tr": "Şerit yapraklı ağaca git", "en": "To the strap-leaved tree" }
+      }
     }
   },
   "spots": [
@@ -69,7 +92,8 @@
       "infer": {
         "tr": "Kömür ormanı tek tür ağaçtan oluşmuyordu.",
         "en": "The coal forest was not made of a single kind of tree."
-      }
+      },
+      "guess": { "tr": "Ağacın yeri, boyu ve rengi.", "en": "The place, height and colour of the tree." }
     },
     {
       "id": "peat",
@@ -89,7 +113,8 @@
       "infer": {
         "tr": "Oksijeni az suda bitkiler tam çürümedi. Biriken turba gömüldü, ısı ve basınçla kömürleşti.",
         "en": "In water with little oxygen the plants did not rot fully. The peat was buried, and heat and pressure turned it into coal."
-      }
+      },
+      "guess": { "tr": "Suyun rengi ve parçaların yeri.", "en": "The colour of the water and where the pieces lie." }
     },
     {
       "id": "seed-fern",
@@ -115,7 +140,7 @@
     {
       "id": "calamites",
       "node": "b",
-      "at": [-10.4, 14.6, 2.4],
+      "at": [-10.47, 14.46, 2.4],
       "level": "evidence",
       "title": { "tr": "Dev atkuyruğu", "en": "Giant horsetail" },
       "sci": { "tr": "*Calamites*", "en": "*Calamites*" },
@@ -124,8 +149,8 @@
         "en": "The stem is jointed, and branches form rings at the joints."
       },
       "proof": {
-        "tr": "Çamurla dolan gövde boşlukları, boğumlu taş kalıplar bırakır.",
-        "en": "Hollow stems filled with mud leave jointed stone casts."
+        "tr": "Çamurla dolan gövde boşlukları, boğumlu taş kalıplar bırakır. Kozlu’da da birkaç *Calamites* türü bulundu.",
+        "en": "Hollow stems filled with mud leave jointed stone casts. Several *Calamites* species were found at Kozlu too."
       },
       "infer": {
         "tr": "Bugünkü atkuyruğunun ağaç boyundaki akrabasıydı.",
@@ -136,7 +161,7 @@
     {
       "id": "roots",
       "node": "b",
-      "dir": [-13, -22, 3.2],
+      "dir": [-27.5, -28.5, 3],
       "level": "evidence",
       "title": { "tr": "Sığ kökler", "en": "Shallow roots" },
       "sci": { "tr": "*Stigmaria*", "en": "*Stigmaria*" },
@@ -148,19 +173,110 @@
       "infer": {
         "tr": "Zemin suya doymuştu. Bitkiler, kömürün oluştuğu yerde büyüdü.",
         "en": "The ground was soaked with water. The plants grew where the coal later formed."
+      },
+      "guess": {
+        "tr": "Köklerin çamurun üstünde bu kadar çok görünmesi.",
+        "en": "That so much of the roots shows above the mud."
       }
+    },
+    {
+      "id": "cordaites",
+      "node": "c",
+      "at": [-10.3, 4.5, 2.3],
+      "level": "evidence",
+      "title": { "tr": "Şerit yapraklı ağaç", "en": "Strap-leaved tree" },
+      "sci": { "tr": "*Cordaites*", "en": "*Cordaites*" },
+      "see": {
+        "tr": "Yaprakları uzun birer şerit gibi. Dalların ucunda sık duruyorlar.",
+        "en": "Its leaves are long straps. They sit close together at the ends of the branches."
+      },
+      "proof": {
+        "tr": "*Cordaites principalis* türünün yaprak parçaları Kozlu’nun kömürlü katmanlarında bulundu.",
+        "en": "Pieces of *Cordaites principalis* leaves were found in the coal-bearing layers of Kozlu."
+      },
+      "infer": {
+        "tr": "Tohumlu bir bitkiydi ve kozalaklı ağaçların akrabası sayılıyor. Bugünkü çam ve göknar da kozalaklıdır.",
+        "en": "It was a seed plant and is seen as a relative of the conifers, the group of today’s pines and firs."
+      },
+      "guess": {
+        "tr": "Ağacın boyu ve dallanması. Bu tür Kozlu’dan yaprak parçalarıyla biliniyor.",
+        "en": "Tree height and branching. At Kozlu this species is known from leaf pieces."
+      }
+    },
+    {
+      "id": "sphenophyllum",
+      "node": "c",
+      "at": [-9.3, 6.3, 0.62],
+      "level": "evidence",
+      "title": { "tr": "Yerde yayılan bitki", "en": "A plant that sprawls" },
+      "sci": { "tr": "*Sphenophyllum cuneifolium*", "en": "*Sphenophyllum cuneifolium*" },
+      "see": {
+        "tr": "İnce gövdeler devrik kütüğün üstünü örtüyor. Küçük yapraklar gövdede halka halka diziliyor.",
+        "en": "Thin stems cover the fallen log. Small leaves stand in rings along each stem."
+      },
+      "proof": {
+        "tr": "Bu türün kama biçimli yaprakları Kozlu’nun kömürlü katmanlarında sık görülüyor.",
+        "en": "The wedge-shaped leaves of this species are frequent in the coal-bearing layers of Kozlu."
+      },
+      "infer": {
+        "tr": "Gövdesi ince olduğu için dik duramıyor, yere yayılıyor ya da başka bitkilere yaslanıyordu. Kömür ormanının alt katı da doluydu.",
+        "en": "Its stem was too thin to stand alone, so it sprawled or leaned on other plants. The coal forest was full near the ground too."
+      },
+      "guess": { "tr": "Bu kütüğün üstünde büyümesi.", "en": "That it grows over this log." }
+    },
+    {
+      "id": "bank",
+      "node": "d",
+      "at": [4.9, 10.4, 0.55],
+      "level": "inference",
+      "title": { "tr": "Kıyıdaki katmanlar", "en": "Layers in the bank" },
+      "sci": { "tr": "Taşkın ovası çökeli", "en": "Floodplain deposit" },
+      "see": {
+        "tr": "Su kıyıyı oymuş. Altta gri çamur, onun üstünde koyu renkli turba, üste doğru açık renkli kum var.",
+        "en": "Water has cut into the bank. Grey mud lies at the bottom, dark peat above it and pale sand near the top."
+      },
+      "proof": {
+        "tr": "Kozlu Formasyonu’nda iri ve ince taneli kayaçlar art arda geliyor, aralarında bol kömür damarı var.",
+        "en": "In the Kozlu Formation coarse and fine-grained rocks alternate, with many coal seams between them."
+      },
+      "infer": {
+        "tr": "Her katman ayrı bir ortamı anlatır. Taşkınlar turbanın üstüne çamur ve kum serdi, sonra orman yeniden büyüdü.",
+        "en": "Each layer records a different setting. Floods spread mud and sand over the peat, then the forest grew again."
+      },
+      "guess": { "tr": "Bu kıyı ve katmanların kalınlığı.", "en": "This bank and the thickness of its layers." }
+    },
+    {
+      "id": "cone",
+      "node": "d",
+      "at": [4.37, 13.79, 0.88],
+      "level": "evidence",
+      "title": { "tr": "Pullu ağacın kozalağı", "en": "Cone of a scale tree" },
+      "sci": { "tr": "*Lepidostrobus*", "en": "*Lepidostrobus*" },
+      "see": {
+        "tr": "Bir pullu ağacın tepesi suya devrilmiş. Dalların ucunda kahverengi kozalaklar var.",
+        "en": "The top of a scale tree has fallen into the water. Brown cones stand at the ends of the branches."
+      },
+      "proof": {
+        "tr": "Kozlu’da 3,5 santimetre kalınlığında ve 7 santimetre uzunluğunda bir kozalak parçası bulundu.",
+        "en": "A piece of such a cone was found at Kozlu, 3.5 centimetres wide and 7 centimetres long."
+      },
+      "infer": {
+        "tr": "Bu kozalaklar tohum değil, spor taşıyordu. Dev ağaçlar minik sporlarla çoğalıyordu.",
+        "en": "These cones carried spores, not seeds. The giant trees spread by tiny spores."
+      },
+      "guess": { "tr": "Kozalakların tam boyu ve rengi.", "en": "The full length and the colour of the cones." }
     }
   ],
   "card": {
     "date": {
       "level": "evidence",
-      "tr": "Geç Karbonifer, yaklaşık 319–318 milyon yıl önce. Kayaçlar bugün Zonguldak’taki Kozlu Formasyonu.",
-      "en": "Late Carboniferous, about 319–318 million years ago. The rocks are today’s Kozlu Formation in Zonguldak."
+      "tr": "Karbonifer’in geç bölümü olan Pensilvaniyen’in başları, yaklaşık 319–318 milyon yıl önce. Kayaçlar bugün Zonguldak’taki Kozlu Formasyonu.",
+      "en": "Early in the Pennsylvanian, the late part of the Carboniferous, about 319–318 million years ago. The rocks are today’s Kozlu Formation in Zonguldak."
     },
     "continents": {
       "level": "inference",
-      "tr": "Kullandığımız modelde Zonguldak yaklaşık 9° güney enleminde, Ekvator’a yakın. Kıtalar Pangea’da birleşiyordu.",
-      "en": "In the model we use, Zonguldak lies at about 9° south, near the equator. The continents were joining to form Pangaea."
+      "tr": "Kullandığımız modelde Zonguldak yaklaşık 9° güney enleminde, Ekvator’a yakın. Modeller farklı sonuç veriyor. Kıtalar Pangea’da birleşiyordu.",
+      "en": "In the model we use, Zonguldak lies at about 9° south, near the equator. Models give different results. The continents were joining to form Pangaea."
     },
     "climate": {
       "level": "inference",
@@ -184,8 +300,8 @@
     },
     "change": {
       "level": "inference",
-      "tr": "Büyük kömür bataklıkları yayıldı; Zonguldak taşkömürü de böyle oluştu. İlk sürüngenler bu dönemde ortaya çıktı.",
-      "en": "Huge coal swamps spread; the coal of Zonguldak formed this way. The first reptiles appeared in this period."
+      "tr": "Bataklık ormanları yayıldı. Biriken bitkiler sonradan kömüre dönüştü, Zonguldak’ta da öyle. Ama her yer bataklık değildi. Bilinen en eski sürüngen fosilleri de bu dönemden.",
+      "en": "Swamp forests spread. Their plant deposits later turned to coal, as at Zonguldak. But not every place was a swamp. The oldest known reptile fossils are from this period too."
     },
     "turkiye": {
       "level": "evidence",
@@ -212,22 +328,30 @@
   },
   "quiz": {
     "q": {
-      "tr": "Kömür damarının hemen üstündeki kayaçta yaprak izleri var. Bu neyi gösterir?",
-      "en": "The rock right above a coal seam holds leaf fossils. What does this show?"
+      "tr": "Kömür damarının altındaki kayaçta kök, üstündekinde yaprak izleri var. Bu, kömür hakkında neyi gösterir?",
+      "en": "The rock below a coal seam holds root traces, the rock above it leaf fossils. What does this show about the coal?"
     },
     "options": [
-      { "tr": "Kömürün lavdan oluştuğunu", "en": "That the coal formed from lava" },
-      { "tr": "Kömürün bitki kalıntılarından oluştuğunu", "en": "That the coal formed from plant remains" },
-      { "tr": "Burada dinozorların yaşadığını", "en": "That dinosaurs lived here" }
+      { "tr": "Lavdan oluştuğunu", "en": "That it formed from lava" },
+      { "tr": "Bitki kalıntılarından oluştuğunu", "en": "That it formed from plant remains" },
+      { "tr": "Dinozor kalıntılarından oluştuğunu", "en": "That it formed from dinosaur remains" }
     ],
     "right": 1,
     "why": {
-      "tr": "Aynı kesitte bitki fosili ve kömür bir arada. Dinozorlar bu sahneden 80–90 milyon yıl sonra ortaya çıktı.",
-      "en": "Plant fossils and coal lie together in the same layers. Dinosaurs appeared 80–90 million years after this scene."
+      "tr": "Kökler, bitkilerin burada büyüdüğünü gösterir. Kalıntıları önce turbaya, sonra kömüre dönüştü. Dinozorlar bu sahneden 80–90 milyon yıl sonra ortaya çıktı.",
+      "en": "The roots show that plants grew here. Their remains became peat, then coal. Dinosaurs appeared 80–90 million years after this scene."
     }
   },
   "sources": [
     { "title": "Cleal & van Waveren 2012, Geologia Croatica", "url": "https://hrcak.srce.hr/file/183449" },
-    { "title": "Zeiller 1899, Flore fossile d’Héraclée", "url": "https://archive.org/details/Etudesurlaflore00Zeil" }
+    { "title": "Zeiller 1899, Flore fossile d’Héraclée", "url": "https://archive.org/details/Etudesurlaflore00Zeil" },
+    {
+      "title": "Illinois State Museum, Lepidostrobus",
+      "url": "https://museum.state.il.us/exhibits/mazon_creek/lepidostrobus.html"
+    },
+    {
+      "title": "Sam Noble Museum, Fossil Cordaites",
+      "url": "https://samnoblemuseum.ou.edu/common-fossils-of-oklahoma/plant-fossils/fossils-by-plant-group/fossil-cordaites/"
+    }
   ]
 }

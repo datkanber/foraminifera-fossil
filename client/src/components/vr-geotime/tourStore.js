@@ -35,6 +35,8 @@ function fromEye(eye, { at, dir }) {
 
 const spotKey = (scene, spot) => `${scene.id}/${spot.id}`;
 export const examined = (state, scene) => scene.spots.filter((p) => state.found.includes(spotKey(scene, p))).length;
+/** Has somebody examined a point or answered a question on this device? */
+export const begun = (state) => state.found.length > 0 || Object.keys(state.answers).length > 0;
 export const evidenceRows = (spot, lang) =>
   ["see", "proof", "infer", "guess"].filter((k) => spot[k]).map((k) => [TEXT[lang][k], spot[k][lang]]);
 
@@ -133,7 +135,7 @@ export function createTour(canvas, { lang, sceneId, onScene }) {
     leaving: () => set({ moving: true, waiting: false }),
     shown(pictures) {
       standing = pictures;
-      set({ moving: false, ready: true, waiting: false });
+      set({ moving: false, ready: true, waiting: pictures !== state.scene.pictures[state.node] });
       labelMenu();
       mark();
       if (standing !== state.scene.pictures[state.node]) return; // the next picture is on its way
@@ -189,7 +191,7 @@ export function createTour(canvas, { lang, sceneId, onScene }) {
       set({ presenting, spot: null });
       mark();
     },
-    xrReady: panelIntro,
+    xrReady: () => panelIntro(true),
   });
   /** A headset shows no progress bar: there the menu button says that the sharp picture is still on its way. */
   function labelMenu() {
@@ -227,9 +229,9 @@ export function createTour(canvas, { lang, sceneId, onScene }) {
   // Upright phones see a narrower strip, so some standpoints have a first view of their own for them.
   const firstView = (n) => (n.narrow && !world.presenting && canvas.clientWidth < canvas.clientHeight ? n.narrow : n.start);
 
-  function open(id, node = "a") {
+  function open(id, node = "a", again = false) {
     const scene = SCENES.find((s) => s.id === id) || SCENES[0];
-    if (scene === state.scene && node === state.node && !state.error) return;
+    if (scene === state.scene && node === state.node && !state.error && !again) return;
     if (state.scene) world.setMarkers([]); // they belong to the picture that is leaving
     lesson = { task: true, scale: !!scene.notice, how: !moved };
     set({ scene, node, spot: null, aim: null, stop: null, markers: [], error: false, waiting: state.ready, notice: lesson });
@@ -253,7 +255,7 @@ export function createTour(canvas, { lang, sceneId, onScene }) {
     moved = true;
     walked = scene.nodes[state.node].go[to] || Object.values(scene.nodes).find((n) => n.go[to]).go[to];
     keepFocus();
-    set({ node: to, spot: null, notice: null, aim: null, error: false });
+    set({ node: to, spot: null, notice: null, aim: null, error: false, waiting: true });
     world.show(scene.pictures[to], { walk: true, yaw, pitch, ahead });
     if (world.presenting) show(null);
   }
@@ -332,6 +334,7 @@ export function createTour(canvas, { lang, sceneId, onScene }) {
 
   /** Nothing to walk to in this direction (degrees from where the visitor looks). */
   function noWay(side) {
+    if (world.presenting) return; // no hint can be shown there, and an open panel stays open
     world.nudge(side);
     keepFocus();
     set({ spot: null });
@@ -445,6 +448,14 @@ export function createTour(canvas, { lang, sceneId, onScene }) {
     save();
   }
 
+  /** For the next student at the same computer or headset: nothing is examined, no question is answered. The period stays. */
+  function restart() {
+    moved = explained = false;
+    set({ found: [], answers: {} });
+    save();
+    open(state.scene.id, "a", true);
+  }
+
   // ── The same content as panels in a headset ──
   let turnOfPanel = 0; // a panel that is still loading its picture must not cover a newer one
   function show(spec, yaw) {
@@ -453,18 +464,22 @@ export function createTour(canvas, { lang, sceneId, onScene }) {
   }
 
   let explained = false;
-  function panelIntro() {
+  /** `arriving`: somebody has just put the headset on, perhaps not the one who wore it before. */
+  function panelIntro(arriving = false) {
     const { scene, lang: l } = state;
-    const rows = [[text().task, scene.task[l]], [text().goal, scene.goal[l]]];
+    const t = text();
+    const rows = [[t.task, scene.task[l]], [t.goal, scene.goal[l]]];
     if (scene.notice) rows.push(["", scene.notice[l]]);
-    if (!explained) rows.push(["", text().vr.intro]);
+    if (arriving || !explained) rows.push(["", t.vr.intro]);
     explained = true;
     show({
       tag: scene.when[l],
       title: scene.title[l],
       sub: scene.where[l],
       rows,
-      buttons: [{ text: text().vr.start, act: "close", tone: "main" }],
+      buttons: arriving && begun(state)
+        ? [{ text: t.vr.resume, act: "close", tone: "main" }, { text: t.again, act: "restart" }]
+        : [{ text: t.vr.start, act: "close", tone: "main" }],
     });
     cardPicture(0); // so that it is there when the card is opened
   }
@@ -503,7 +518,12 @@ export function createTour(canvas, { lang, sceneId, onScene }) {
           { act: "card:0", text: t.card },
           { act: "quiz", text: t.quiz },
         ],
-        [{ act: "turn", text: t.turn }, { act: "exit", text: t.exit }, { act: "close", text: t.close, tone: "main" }],
+        [
+          { act: "turn", text: t.turn },
+          ...(begun(state) ? [{ act: "again", text: text().again }] : []),
+          { act: "exit", text: t.exit },
+          { act: "close", text: t.close, tone: "main" },
+        ],
       ],
     });
   }
@@ -617,6 +637,8 @@ export function createTour(canvas, { lang, sceneId, onScene }) {
       world.lookTo(world.facing() + 180);
     }
     if (what === "retry") retry();
+    if (what === "again") panelIntro(true); // asks once more before anything is cleared
+    if (what === "restart") restart();
     if (what === "exit") world.exitVR();
   }
 
@@ -669,6 +691,7 @@ export function createTour(canvas, { lang, sceneId, onScene }) {
     retry,
     closeSpot,
     answer,
+    restart,
     enterVR,
     setLanguage(next) {
       if (next === state.lang) return;

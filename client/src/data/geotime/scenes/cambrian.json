@@ -23,25 +23,49 @@
   "nodes": {
     "a": {
       "eye": [0, 0, 1.6],
-      "start": [13, -7],
-      "narrow": [34, -12],
-      "go": { "b": { "tr": "Süngerlerin arasına ilerle", "en": "Move in among the sponges" } }
+      "start": [13, -12],
+      "narrow": [27, -18],
+      "go": {
+        "c": { "tr": "Yüzen canlılara yaklaş", "en": "Closer to the swimmers" },
+        "d": { "tr": "Sünger kümesine git", "en": "Over to the sponge thicket" }
+      }
     },
     "b": {
       "eye": [7.5, 8, 1.6],
-      "start": [-96, -3],
-      "narrow": [-82, 0],
-      "go": { "a": { "tr": "Trilobitin yanına dön", "en": "Back to the trilobite" } }
+      "start": [-88, -10],
+      "narrow": [-64, 6],
+      "go": {
+        "c": { "tr": "Kutu gövdeli yüzücüler", "en": "The box-bodied swimmers" },
+        "d": { "tr": "Yuvalı solucanlara git", "en": "On to the worms in their burrows" }
+      }
+    },
+    "c": {
+      "eye": [2.2, 8.8, 1.8],
+      "start": [4, -14],
+      "narrow": [4, -9],
+      "go": {
+        "a": { "tr": "Trilobitin yanına dön", "en": "Back to the trilobite" },
+        "b": { "tr": "Yuva ağızlarına git", "en": "On to the burrow openings" }
+      }
+    },
+    "d": {
+      "eye": [9, -1, 1.5],
+      "start": [72, -18],
+      "narrow": [64, -26],
+      "go": {
+        "a": { "tr": "Trilobitin yanına dön", "en": "Back to the trilobite" },
+        "b": { "tr": "Yuva ağızlarına git", "en": "On to the burrow openings" }
+      }
     }
   },
   "spots": [
     {
       "id": "trilobite",
       "node": "a",
-      "at": [1.75, 2.45, 0.35],
+      "at": [2, 2.85, 0.25],
       "level": "evidence",
       "title": { "tr": "Trilobit", "en": "Trilobite" },
-      "sci": { "tr": "Eoredlichia intermedia", "en": "Eoredlichia intermedia" },
+      "sci": { "tr": "*Eoredlichia intermedia*", "en": "*Eoredlichia intermedia*" },
       "see": {
         "tr": "Gövdesi boydan boya üç şerit. Başında iki göz var.",
         "en": "Its body is divided into three strips from front to back. It has two eyes on its head."
@@ -59,10 +83,10 @@
     {
       "id": "trail",
       "node": "a",
-      "at": [-1.7, 1.95, 0.05],
+      "at": [-1.7, 2.4, 0.05],
       "level": "inference",
       "title": { "tr": "Hareket izi", "en": "Walking trail" },
-      "sci": { "tr": "Cruziana tipi iz fosili", "en": "Trace fossil, Cruziana type" },
+      "sci": { "tr": "*Cruziana* tipi iz fosili", "en": "Trace fossil, *Cruziana* type" },
       "see": {
         "tr": "Trilobitin arkasında iki şeritli, çizikli bir oluk uzanıyor.",
         "en": "Behind the trilobite runs a scratched furrow with two lanes."
@@ -80,10 +104,11 @@
     {
       "id": "amplectobelua",
       "node": "a",
-      "at": [-1.6, 6.5, 3.3],
+      "at": [-2.1, 6.77, 2.95],
+      "side": "left",
       "level": "evidence",
       "title": { "tr": "Yüzen avcı", "en": "Swimming hunter" },
-      "sci": { "tr": "Amplectobelua symbrachiata", "en": "Amplectobelua symbrachiata" },
+      "sci": { "tr": "*Amplectobelua symbrachiata*", "en": "*Amplectobelua symbrachiata*" },
       "see": {
         "tr": "Yanlarında kanatçıklar, ağzının önünde içe kıvrılan iki dikenli kol var.",
         "en": "It has flaps along its sides and two spiny arms that curl in front of its mouth."
@@ -99,33 +124,11 @@
       "guess": { "tr": "Rengi ve yüzerken duruşu.", "en": "Its colour and its swimming pose." }
     },
     {
-      "id": "sponges",
-      "node": "a",
-      "at": [4.5, 3.4, 0.9],
-      "level": "evidence",
-      "title": { "tr": "Süngerler", "en": "Sponges" },
-      "sci": { "tr": "Porifera", "en": "Porifera" },
-      "see": {
-        "tr": "Vazo, boru ve dal biçimli; hepsi sünger.",
-        "en": "Vases, tubes and branches: all of them are sponges."
-      },
-      "proof": {
-        "tr": "İskelet iğnelerinin ağ düzeni çamurtaşında iz bırakır.",
-        "en": "The mesh of their skeleton needles leaves an imprint in mudstone."
-      },
-      "infer": {
-        "tr": "Suyu süzerek beslenirler. Bitkiye benzeseler de hayvandırlar.",
-        "en": "They feed by filtering water. They look like plants but are animals."
-      },
-      "guess": { "tr": "Renkleri, sıklıkları ve yerleri.", "en": "Their colours, number and places." }
-    },
-    {
       "id": "haikouichthys",
       "node": "b",
-      "dir": [-67, 14, 3],
       "level": "evidence",
       "title": { "tr": "Omurgalıların erken akrabası", "en": "Early relative of vertebrates" },
-      "sci": { "tr": "Haikouichthys ercaicunensis", "en": "Haikouichthys ercaicunensis" },
+      "sci": { "tr": "*Haikouichthys ercaicunensis*", "en": "*Haikouichthys ercaicunensis*" },
       "see": {
         "tr": "Balığa benziyorlar. Gerçek boyları iki üç santimetre.",
         "en": "They look like fish. Their real length is two to three centimetres."
@@ -138,12 +141,13 @@
         "tr": "Balıklar da biz de omurgalıyız. Bunlar omurgalıların erken akrabaları.",
         "en": "Fish and humans are both vertebrates. These are early relatives of the vertebrates."
       },
-      "guess": { "tr": "Birlikte yüzmeleri.", "en": "That they swam together." }
+      "guess": { "tr": "Renkleri ve birlikte yüzmeleri.", "en": "Their colour, and that they swam together." },
+      "at": [4.45, 9.75, 2.15]
     },
     {
       "id": "burrows",
       "node": "b",
-      "at": [9.3, 6, 0.35],
+      "at": [9.4, 6, 0.1],
       "level": "inference",
       "title": { "tr": "Yuva ağızları", "en": "Burrow openings" },
       "sci": { "tr": "İz fosili", "en": "Trace fossil" },
@@ -157,6 +161,123 @@
         "en": "By digging and stirring the mud, animals began to change the sea floor."
       },
       "guess": { "tr": "Tümseklerin biçimi ve sıklığı.", "en": "The shape and number of the mounds." }
+    },
+    {
+      "id": "vetulicola",
+      "node": "c",
+      "at": [2.28, 10.13, 1.88],
+      "level": "evidence",
+      "title": { "tr": "Kutu gövdeli yüzücü", "en": "Swimmer with a box-shaped body" },
+      "sci": { "tr": "*Vetulicola cuneata*", "en": "*Vetulicola cuneata*" },
+      "see": {
+        "tr": "Önü kutu gibi, ağzı açık. Yanında delikler, arkada halkalı kuyruk var. Gerçek boyu yaklaşık 6 santimetre.",
+        "en": "It has a boxy front, an open mouth, side holes and a ringed tail. Its real length is about 6 centimetres."
+      },
+      "proof": {
+        "tr": "Chengjiang fosillerinde ön bölüm, yan açıklıklar ve halkalı kuyruk seçiliyor.",
+        "en": "In fossils from Chengjiang, the front part, the side openings and the ringed tail can be made out."
+      },
+      "infer": {
+        "tr": "Kuyruğuyla yüzdüğü ve suyu süzerek beslendiği düşünülüyor. Hangi hayvanların akrabası olduğu hâlâ tartışmalı.",
+        "en": "It probably swam with its tail and fed by filtering water. Which animals it was related to is still debated."
+      },
+      "guess": {
+        "tr": "Rengi ve üç hayvanın birbirine yakın yüzmesi.",
+        "en": "Its colour, and three animals swimming close together."
+      }
+    },
+    {
+      "id": "misszhouia",
+      "node": "c",
+      "at": [1.38, 11.35, 0.3],
+      "level": "evidence",
+      "title": { "tr": "Trilobitlerin halkasız akrabası", "en": "Trilobite relative without rings" },
+      "sci": { "tr": "*Misszhouia longicaudata*", "en": "*Misszhouia longicaudata*" },
+      "see": {
+        "tr": "Sırtında iki kalkan var: kısa baş kalkanı ve uzun gövde kalkanı. Göz ve halka görünmüyor.",
+        "en": "Two shields cover its back: a short head shield and a long trunk shield. No eyes or rings are visible."
+      },
+      "proof": {
+        "tr": "Fosillerinde antenler, bacaklar ve bağırsak da korunmuş.",
+        "en": "Its fossils also preserve the antennae, the legs and the gut."
+      },
+      "infer": {
+        "tr": "Trilobitlerden farklı olarak kabuğunda mineral yoktu. Böyle canlılar genellikle ancak çamura hızla gömülünce fosilleşir.",
+        "en": "Unlike a trilobite shell, its shell contained no minerals. Animals like this usually fossilise only when mud buries them quickly."
+      },
+      "guess": {
+        "tr": "Rengi ve bağırsağının dışarıdan görünmesi.",
+        "en": "Its colour, and the gut showing through from outside."
+      }
+    },
+    {
+      "id": "sponges",
+      "node": "d",
+      "at": [13.4, -0.9, 1],
+      "level": "evidence",
+      "title": { "tr": "Süngerler", "en": "Sponges" },
+      "sci": { "tr": "Porifera", "en": "Porifera" },
+      "see": {
+        "tr": "Vazo, boru ve dal biçimli; hepsi sünger.",
+        "en": "Vases, tubes and branches: all of them are sponges."
+      },
+      "proof": {
+        "tr": "Chengjiang’ın çamurtaşlarında birçok sünger türünün fosili var. İskelet iğnelerinin düzeni bile seçilebiliyor.",
+        "en": "The mudstones of Chengjiang hold fossils of many sponge species. Even the pattern of their skeleton needles can be made out."
+      },
+      "infer": {
+        "tr": "Suyu süzerek beslenirler. Bitkiye benzeseler de hayvandırlar.",
+        "en": "They feed by filtering water. They look like plants but are animals."
+      },
+      "guess": {
+        "tr": "Renkleri, ayrıntılı biçimleri, sayıları ve yerleri.",
+        "en": "Their colours, exact shapes, number and places."
+      }
+    },
+    {
+      "id": "microdictyon",
+      "node": "d",
+      "at": [11.1, 0.27, 0.4],
+      "level": "evidence",
+      "title": { "tr": "Ağ desenli plakalar", "en": "Plates with a net pattern" },
+      "sci": { "tr": "*Microdictyon sinicum*", "en": "*Microdictyon sinicum*" },
+      "see": {
+        "tr": "Yumuşak gövdesinin altında ince bacaklar, yanlarında ağ desenli oval plakalar var.",
+        "en": "It has thin legs under its soft body and oval plates with a net pattern along its sides."
+      },
+      "proof": {
+        "tr": "Bilim insanları önce yalnızca tek tek plakaları tanıyordu. Chengjiang’daki tam fosiller on çift bacağı ve dokuz çift plakayı bir arada gösterdi.",
+        "en": "At first, scientists knew only single plates. Complete fossils from Chengjiang showed ten pairs of legs and nine pairs of plates together."
+      },
+      "infer": {
+        "tr": "Plakalar tek bir hayvanın parçalarıydı. Yumuşak bölümler korunmasaydı bunu bilemezdik.",
+        "en": "The plates were parts of one animal. Without the preserved soft parts we would not know this."
+      },
+      "guess": { "tr": "Rengi ve yürürken duruşu.", "en": "Its colour and its walking pose." }
+    },
+    {
+      "id": "cricocosmia",
+      "node": "d",
+      "at": [11.15, -1.55, 0.1],
+      "level": "evidence",
+      "title": { "tr": "Yuvasındaki solucan", "en": "Worm in its burrow" },
+      "sci": { "tr": "*Cricocosmia jinningensis*", "en": "*Cricocosmia jinningensis*" },
+      "see": {
+        "tr": "Çamurdaki delikten halkalı bir solucan uzanıyor. Ucunda dikenler, yanlarında küçük çıkıntılar var.",
+        "en": "A ringed worm reaches out of a hole in the mud. It has spines at its tip and small points on its sides."
+      },
+      "proof": {
+        "tr": "Chengjiang’da bu türün bazı fosilleri uzun yuvalarının içinde bulundu.",
+        "en": "At Chengjiang, some fossils of this species were found inside their long burrows."
+      },
+      "infer": {
+        "tr": "Çamurun içinde yaşıyordu. Çoğu yuva izinin sahibi bilinmez; burada sahibini de tanıyoruz.",
+        "en": "It lived in the mud. The maker of most fossil burrows is unknown; here we know the owner too."
+      },
+      "guess": {
+        "tr": "Rengi, delikten uzanması ve tümseğin biçimi.",
+        "en": "Its colour, its reaching out of the hole and the shape of the mound."
+      }
     }
   ],
   "card": {
@@ -167,8 +288,8 @@
     },
     "continents": {
       "level": "inference",
-      "tr": "Güney Çin, dev Gondvana kıtasına yakın küçük bir kıtaydı. Kullandığımız modelde 21° güney enleminde. Modeller çok farklı sonuç veriyor.",
-      "en": "South China was a small continent near giant Gondwana. In the model we use, it lies at 21° south. Models give very different results."
+      "tr": "Güney Çin, dev Gondvana kıtasına yakın küçük bir kıtaydı. Kullandığımız modelde yaklaşık 21° güney enleminde. Modeller çok farklı sonuç veriyor.",
+      "en": "South China was a small continent near giant Gondwana. In the model we use, it lies at about 21° south. Models give very different results."
     },
     "climate": {
       "level": "inference",
@@ -192,8 +313,8 @@
     },
     "change": {
       "level": "evidence",
-      "tr": "Başlıca hayvan gruplarının çoğu fosil kaydında bu dönemde belirir: Kambriyen patlaması.",
-      "en": "Most major animal groups first appear in the fossil record in this period: the Cambrian explosion."
+      "tr": "Deniz yaşamı çok çeşitlendi: Kambriyen patlaması. Trilobitler ortaya çıktı. Başlıca hayvan gruplarının çoğunun bilinen ilk fosilleri de bu dönemden.",
+      "en": "Sea life became far more varied: the Cambrian explosion. Trilobites appeared. The first known fossils of most major animal groups also come from this period."
     },
     "turkiye": {
       "level": "evidence",
@@ -235,6 +356,7 @@
   "sources": [
     { "title": "Yang et al. 2018, Journal of the Geological Society", "url": "https://doi.org/10.1144/jgs2017-103" },
     { "title": "Saleh et al. 2022, Nature Communications", "url": "https://doi.org/10.1038/s41467-022-29246-z" },
+    { "title": "Pan et al. 2018, Journal of Paleontology", "url": "https://doi.org/10.1017/jpa.2017.47" },
     {
       "title": "Dean 2005, Turkish Journal of Earth Sciences",
       "url": "https://journals.tubitak.gov.tr/earth/vol14/iss1/1"

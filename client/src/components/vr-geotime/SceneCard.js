@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import GlobeView from "./GlobeView";
 import { Level, Rich } from "./EvidenceCard";
 import { BEFORE, ERAS } from "../../data/geotime/periods";
-import { cardText, following, labelled, partRows, plain, ranks } from "./tourStore";
+import { begun, cardText, following, labelled, partRows, plain, ranks } from "./tourStore";
 import { CARD_ROWS, TEXT } from "./tourText";
 
 const SHARED_SOURCES = [
@@ -103,6 +103,13 @@ export default function SceneCard({ tour, state, onClose }) {
             </button>
           )}
         </section>
+
+        {begun(state) && (
+          <p className="vrg-again">
+            <button type="button" onClick={() => { onClose(); tour.restart(); }}>{t.again}</button>
+            {t.againNote}
+          </p>
+        )}
 
         <h3>{t.sources}</h3>
         <ul className="vrg-sources">

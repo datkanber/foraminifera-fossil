@@ -182,14 +182,16 @@ export function createTourWorld(canvas, on = {}) {
   // ── Pictures ──
   const cache = new Map(); // url -> texture, most recent last
   const inflight = new Map();
+  const stops = new Map(); // url of a large picture on its way -> what ends its loading
+  const reports = new Map(); // url -> who wants to know how much of it is here
   const failed = new Set(); // urls: what the browser kept for them may be the wrong answer
 
-  async function fetchPicture(url, report) {
-    const res = await fetch(url, failed.delete(url) ? { cache: "reload" } : {});
+  async function fetchPicture(url, signal) {
+    const res = await fetch(url, failed.delete(url) ? { cache: "reload", signal } : { signal });
     if (!res.ok) throw new Error(`${res.status} ${url}`);
     const total = Number(res.headers.get("content-length")) || 0;
     let blob;
-    if (report && total && res.body) {
+    if (total && res.body) {
       const reader = res.body.getReader();
       const parts = [];
       let got = 0;
@@ -198,7 +200,7 @@ export function createTourWorld(canvas, on = {}) {
         if (done) break;
         parts.push(value);
         got += value.length;
-        report(Math.min(got / total, 1));
+        reports.get(url)?.(Math.min(got / total, 1));
       }
       blob = new Blob(parts, { type: res.headers.get("content-type") || "image/webp" });
     } else {
@@ -232,16 +234,20 @@ export function createTourWorld(canvas, on = {}) {
     return tex;
   }
 
-  function picture(url, report) {
+  function picture(url, report, large = !!report) {
     if (cache.has(url)) {
       const t = cache.get(url);
       cache.delete(url);
       cache.set(url, t);
       return Promise.resolve(t);
     }
+    if (report) reports.set(url, report);
     if (!inflight.has(url)) {
-      inflight.set(url, fetchPicture(url, report).then((t) => {
+      const stop = new AbortController();
+      if (large) stops.set(url, stop);
+      inflight.set(url, fetchPicture(url, stop.signal).then((t) => {
         inflight.delete(url);
+        stops.delete(url);
         cache.set(url, t);
         const spare = { true: room(), false: 12 }; // large ones, and the small ones of three scenes
         for (const [key, old] of [...cache].reverse()) {
@@ -252,7 +258,8 @@ export function createTourWorld(canvas, on = {}) {
         return t;
       }, (e) => {
         inflight.delete(url);
-        failed.add(url);
+        stops.delete(url);
+        if (!stop.signal.aborted) failed.add(url);
         throw e;
       }));
     }
@@ -267,7 +274,6 @@ export function createTourWorld(canvas, on = {}) {
 
   const shapes = new Map(); // url -> promise of the shape of the scene: 1 / distance in every direction
   function shape(url) {
-    if (!url) return Promise.resolve(null);
     if (!shapes.has(url)) {
       shapes.set(url, fetch(url, { signal: AbortSignal.timeout?.(10000) }).then(async (res) => {
         if (!res.ok) throw new Error(`${res.status} ${url}`);
@@ -344,8 +350,15 @@ export function createTourWorld(canvas, on = {}) {
   let queue = Promise.resolve();
   function show(set, options) {
     const mine = ++ticket;
+    // On a slow line the large pictures of places left behind must not hold up the next one.
+    stops.forEach((stop, url) => { if (url !== set.full && url !== set.vr) stop.abort(); });
     flush();
-    const fail = (e) => { if (mine === ticket && !disposed) on.error?.(e); };
+    const fail = (e) => {
+      if (mine !== ticket || disposed) return;
+      on.error?.(e);
+      // The visitor stays at the old place. Its own sharp picture may have been stopped half-way.
+      if (current && cache.get(xrOn() ? current.vr : current.full) !== front.material.map) sharpen(mine, true);
+    };
     // Only loaded pictures enter the queue: one that hangs must not hold up the next choice.
     return picture(set.low)
       .catch(() => picture(xrOn() ? set.vr : set.full))
@@ -372,7 +385,8 @@ export function createTourWorld(canvas, on = {}) {
     };
     if (xrOn()) {
       await blink(() => {
-        back.set(ready || low, !!ready);
+        const pair = cache.get(set.vr); // asked only now: another picture may have pushed it out in the dark
+        back.set(pair || low, !!pair);
         back.material.opacity = 1;
         swap();
         apply();
@@ -476,7 +490,7 @@ export function createTourWorld(canvas, on = {}) {
   }
 
   // Replace the small first picture by the sharp one (or by the stereo pair in a headset).
-  async function sharpen(mine = ticket) {
+  async function sharpen(mine = ticket, quiet = false) {
     const set = current;
     if (!set) return;
     const xr = xrOn();
@@ -492,7 +506,7 @@ export function createTourWorld(canvas, on = {}) {
     } catch (e) {
       if (stale()) return;
       on.progress?.(1);
-      on.error?.(e);
+      if (!quiet) on.error?.(e);
     }
     dirty = true;
   }
@@ -513,7 +527,7 @@ export function createTourWorld(canvas, on = {}) {
       while (plenty && (pointers.size || tweens.size) && !stale()) await new Promise((r) => { setTimeout(r, 200); }); // a large picture would make a turn stutter
       if (stale()) return;
       if (!plenty) await quietly(set.full);
-      else if (!cache.has(set.full)) await picture(set.full).catch(() => {});
+      else if (!cache.has(set.full)) await picture(set.full, null, true).catch(() => {});
     }
   }
 
@@ -643,6 +657,11 @@ export function createTourWorld(canvas, on = {}) {
       mouse = null;
       dirty = true;
     },
+    // -jr After a quick swipe a phone's browser glides on by itself, even where nothing scrolls, and the next tap only stops that glide.
+    // The page would never hear of the tap. With the swipe taken over here, the browser starts no glide.
+    touchmove(e) {
+      if (pointers.size && !click && e.cancelable) e.preventDefault();
+    },
     wheel(e) {
       e.preventDefault();
       zoom(Math.exp(clamp(e.deltaY, -120, 120) * 0.0012));
@@ -662,6 +681,9 @@ export function createTourWorld(canvas, on = {}) {
   };
   events.pointercancel = events.pointerup;
   for (const [k, f] of Object.entries(events)) canvas.addEventListener(k, f, k === "wheel" ? { passive: false } : undefined);
+  // The keys also work while nothing on the page has the focus, for example before the first click.
+  const onBody = (e) => { if (e.target === document.body && !window.scrollY) events.keydown(e); };
+  window.addEventListener("keydown", onBody);
 
   /** Buttons lie over the picture. A drag that begins on one of them turns the view, and the wheel zooms there too. */
   function share(box) {
@@ -669,10 +691,12 @@ export function createTourWorld(canvas, on = {}) {
     const handlers = {
       pointerdown(e) { from = e; },
       pointermove(e) {
-        if (!from || !e.buttons || Math.hypot(e.clientX - from.clientX, e.clientY - from.clientY) < 12) return;
+        if (!from || !e.buttons || Math.hypot(e.clientX - from.clientX, e.clientY - from.clientY) <= 12) return;
+        events.pointerdown(from); // the picture takes the pointer over, so the button is not pressed
+        events.pointermove(e);
         from = null;
-        events.pointerdown(e); // the picture takes the pointer over, so the button is not pressed
       },
+      touchmove: events.touchmove,
       wheel: events.wheel,
     };
     for (const [k, f] of Object.entries(handlers)) box.addEventListener(k, f, { passive: false });
@@ -804,11 +828,10 @@ export function createTourWorld(canvas, on = {}) {
       tag.refresh();
       tag.mesh.position.copy(pos).addScaledVector(b.mesh.up, size * 0.42 + t * 0.6);
       tag.mesh.lookAt(0, 0, 0);
-      tag.mesh.visible = m.kind === "go" || m.open;
+      tag.mesh.visible = m.kind === "go"; // the others show their name when pointed at, see hover()
       markerGroup.add(b.mesh, tag.mesh);
       drawMarker(b, m, false);
-      const [yaw, pitch] = bearing(m.pos);
-      return { ...m, pos, yaw, pitch, board: b, tag, reach: size * 0.85, hot: false };
+      return { ...m, pos, board: b, tag, reach: size * 0.85, hot: false };
     });
     hotKey = ""; // new marker objects: work out the highlight again
     dirty = true;
@@ -1012,7 +1035,7 @@ export function createTourWorld(canvas, on = {}) {
     if (spec && xrOn() && !stay) {
       const off = yaw == null ? 0 : turn(yaw - headYaw());
       const left = Math.abs(off) < 12 ? spec.left : off > 0;
-      place(info.mesh, yaw == null ? headYaw() : yaw + (left ? -27 : 27), -3, 1.55);
+      place(info.mesh, yaw == null ? headYaw() : yaw + (left ? -33 : 33), -3, 1.55);
     }
     drawInfo();
   }
@@ -1055,6 +1078,20 @@ export function createTourWorld(canvas, on = {}) {
     });
     return c;
   });
+
+  /** Some points lie near the visitor's feet. Is the menu button before one of them, seen from the eye or from a controller? */
+  function pillInTheWay() {
+    pill.mesh.updateMatrixWorld();
+    const places = [head, ...hands.filter((c) => c.source?.targetRayMode === "tracked-pointer").map((c) => c.position)];
+    const seen = places.map((v) => pill.mesh.worldToLocal(v.clone())); // on the button: x to the right, y up, z towards the eye
+    return markers.some((m) => {
+      const to = pill.mesh.worldToLocal(m.board.mesh.getWorldPosition(new THREE.Vector3()));
+      return seen.some((from) => {
+        const k = from.z / (from.z - to.z); // where the line to the point goes through the plane of the button
+        return k > 0 && k < 1 && Math.abs(from.x + (to.x - from.x) * k) < 0.26 && Math.abs(from.y + (to.y - from.y) * k) < 0.13;
+      });
+    });
+  }
 
   /** Where the ray that was aimed last meets the ground, in picture metres around the head. */
   function footing() {
@@ -1124,7 +1161,7 @@ export function createTourWorld(canvas, on = {}) {
       const h = hot.has(m.id);
       if (h === m.hot) continue;
       m.hot = h;
-      m.tag.mesh.visible = h || m.kind === "go" || m.open;
+      m.tag.mesh.visible = m.kind === "go" || (h && !m.open); // an open point has its name on the panel; here it would cover the thing
       m.board.mesh.scale.setScalar(h ? 1.2 : 1);
       drawMarker(m.board, m, h);
     }
@@ -1238,9 +1275,12 @@ export function createTourWorld(canvas, on = {}) {
       rig.rotation.y = heading * RAD;
       const drift = turn(headYaw() - pillYaw);
       if (Math.abs(drift) > 32) pillYaw = turn(pillYaw + (drift - Math.sign(drift) * 32) * 0.12);
-      // Some points lie near the visitor's feet, where the menu button is: it makes room for them.
-      const covers = markers.some((m) => m.pitch < -32 && m.pitch > -44 && Math.abs(turn(m.yaw - pillYaw)) < 12);
-      pillPitch += ((covers ? -50 : -38) - pillPitch) * 0.12;
+      // The menu button hangs below the view, and lower where it would be before a point.
+      const free = [-38, -50, -62].find((pitch) => {
+        place(pill.mesh, pillYaw, pitch, 1.25, 1);
+        return !pillInTheWay();
+      });
+      pillPitch += ((free ?? -38) - pillPitch) * 0.12;
       place(pill.mesh, pillYaw, pillPitch, 1.25, 1);
       markerGroup.visible = front.material.color.r > 0.3; // not in the dark of a blink
       hover();
@@ -1308,10 +1348,12 @@ export function createTourWorld(canvas, on = {}) {
     dispose() {
       disposed = true;
       ticket++;
+      stops.forEach((stop) => stop.abort());
       renderer.setAnimationLoop(null);
       renderer.xr.getSession()?.end().catch(() => {});
       watcher.disconnect();
       for (const [k, f] of Object.entries(events)) canvas.removeEventListener(k, f);
+      window.removeEventListener("keydown", onBody);
       canvas.removeEventListener("webglcontextrestored", restore);
       markers.forEach((m) => {
         m.board.free();

@@ -1,0 +1,378 @@
+{
+  "id": "devonian",
+  "age": 407,
+  "color": "#E3B06A",
+  "title": { "tr": "Sıcak su kaynağı", "en": "Hot spring" },
+  "when": { "tr": "Yaklaşık 407 milyon yıl önce", "en": "About 407 million years ago" },
+  "where": { "tr": "Rhynie, İskoçya", "en": "Rhynie, Scotland" },
+  "epoch": { "tr": "Erken Devoniyen epoku", "en": "Early Devonian Epoch" },
+  "task": {
+    "tr": "Sıcak kaynağın çevresindeki küçük bitkileri karşılaştır ve nasıl taşlaştıklarını bul.",
+    "en": "Compare the small plants around the hot spring and find out how they turned to stone."
+  },
+  "goal": {
+    "tr": "Karadaki erken yaşamı ve fosilleşmenin nasıl gerçekleştiğini anlamak.",
+    "en": "Understand early life on land and how fossils form."
+  },
+  "notice": {
+    "tr": "Burada on kat küçüksün. Karşındaki en uzun bitkinin gerçek boyu yaklaşık 40 santimetre.",
+    "en": "You are ten times smaller here. The tallest plants around you were really about 40 centimetres high."
+  },
+  "map": { "time": 407, "then": [-41.3, -21.5], "now": [-2.84, 57.33] },
+  "thumb": [3, 4, 62],
+  "nodes": {
+    "a": {
+      "eye": [0, 0, 1.732],
+      "start": [4, -6],
+      "go": {
+        "b": { "tr": "Sıcak havuza git", "en": "To the hot pool" },
+        "d": { "tr": "Soğuk gölete git", "en": "To the cool pond" }
+      },
+      "narrow": [4, -1]
+    },
+    "b": {
+      "eye": [7, 8, 1.951],
+      "start": [56, -12],
+      "go": {
+        "a": { "tr": "Bitkilerin arasına dön", "en": "Back among the plants" },
+        "c": { "tr": "Taşlaşan bitkilere git", "en": "To the plants turning to stone" }
+      }
+    },
+    "c": {
+      "eye": [1, 15, 1.886],
+      "start": [-6, -16],
+      "narrow": [-20, -26],
+      "go": {
+        "b": { "tr": "Sıcak havuza git", "en": "To the hot pool" },
+        "d": { "tr": "Soğuk gölete git", "en": "To the cool pond" }
+      }
+    },
+    "d": {
+      "eye": [-7, 8.5, 1.664],
+      "start": [-52, -10],
+      "narrow": [-24, -12],
+      "go": {
+        "c": { "tr": "Taşlaşan bitkilere git", "en": "To the plants turning to stone" },
+        "a": { "tr": "Bitkilerin arasına dön", "en": "Back among the plants" }
+      }
+    }
+  },
+  "spots": [
+    {
+      "id": "asteroxylon",
+      "node": "a",
+      "at": [0.35, 5, 2.1],
+      "level": "evidence",
+      "title": { "tr": "Pullu gövde", "en": "Scaly stem" },
+      "sci": { "tr": "*Asteroxylon mackiei*", "en": "*Asteroxylon mackiei*" },
+      "see": {
+        "tr": "Çatallanan yeşil gövdeleri küçük pullar kaplıyor.",
+        "en": "Small scales cover the forking green stems."
+      },
+      "proof": {
+        "tr": "Rhynie çörtü silisli, sert bir kayaçtır. İçinde pullu gövdeler, yer altı sapları ve böbrek biçimli spor keseleri korunmuş.",
+        "en": "The Rhynie chert is a hard, silica-rich rock. It preserves scaly stems, underground stems and kidney-shaped spore capsules."
+      },
+      "infer": {
+        "tr": "Yaklaşık 40 santimetre boyuyla buradaki en büyük bitkilerdendi. Pullar gerçek yaprak sayılmaz: gövdenin damarı pulun dibinde biter.",
+        "en": "At about 40 centimetres it was among the largest plants here. The scales do not count as true leaves: the stem’s vein stops at the base of each scale."
+      },
+      "guess": { "tr": "Yeşilin tonu ve bitkilerin yeri.", "en": "The shade of green and where each plant stands." }
+    },
+    {
+      "id": "aglaophyton",
+      "node": "a",
+      "dir": [-160, -9, 2.4],
+      "level": "evidence",
+      "title": { "tr": "Yapraksız bitki", "en": "Plant without leaves" },
+      "sci": { "tr": "*Aglaophyton majus*", "en": "*Aglaophyton majus*" },
+      "see": {
+        "tr": "Gövde düz ve çıplak. Bazı uçlarda iğ biçimli iki kese var.",
+        "en": "The stem is smooth and bare. Some tips carry two spindle-shaped capsules."
+      },
+      "proof": {
+        "tr": "Çörtteki gövdelerin kalınlığı 6 milimetreyi buluyor. Spor keseleri uçlarda çift duruyor.",
+        "en": "Stems in the chert are up to 6 millimetres thick. The spore capsules sit in pairs at the tips."
+      },
+      "infer": {
+        "tr": "Sporla çoğalıyordu. Su taşıyan hücreleri bugünkü bazı kara yosunlarınınkine benzer.",
+        "en": "It reproduced with spores. Its water-carrying cells resemble those of some living mosses."
+      },
+      "guess": { "tr": "Keselerin sarımsı kahverengi olması.", "en": "The yellow-brown colour of the capsules." }
+    },
+    {
+      "id": "litter",
+      "node": "a",
+      "dir": [-14, -20, 4.8],
+      "level": "evidence",
+      "title": { "tr": "Ölü gövdeler", "en": "Dead stems" },
+      "sci": { "tr": "Bitki döküntüsü", "en": "Plant litter" },
+      "see": {
+        "tr": "Kumlu toprağın üstünde kuru gövde parçaları yatıyor.",
+        "en": "Pieces of dry stem lie on the sandy soil."
+      },
+      "proof": {
+        "tr": "Çörtte yatık ve ezilmiş gövdeler, ince bitki kırıntısı ve sporlar bulunuyor.",
+        "en": "The chert holds stems lying flat or crushed, fine plant debris and spores."
+      },
+      "infer": {
+        "tr": "Ölen bitkiler yerde birikiyordu. Mantarlar ve küçük hayvanlar bu döküntüyle besleniyordu.",
+        "en": "Dead plants piled up on the ground. Fungi and small animals fed on this litter."
+      },
+      "guess": { "tr": "Parçaların sayısı ve dağılışı.", "en": "How many pieces there are and how they are spread." }
+    },
+    {
+      "id": "pool",
+      "node": "b",
+      "at": [13.2, 11.4, 0.6],
+      "level": "inference",
+      "title": { "tr": "Sıcak havuz", "en": "Hot pool" },
+      "sci": { "tr": "Silisli kaynak", "en": "Silica-rich spring" },
+      "see": {
+        "tr": "Buharı tüten havuzun çevresinde açık renkli, basamaklı bir kabuk var.",
+        "en": "A pale, stepped crust surrounds the steaming pool."
+      },
+      "proof": {
+        "tr": "Rhynie’deki çört katmanlarının dokusu, bugünkü sıcak su kaynaklarının silis çökeline benziyor.",
+        "en": "The texture of the chert beds at Rhynie is like the silica crust of hot springs today."
+      },
+      "infer": {
+        "tr": "Yerin altından gelen sıcak suda çözünmüş silis vardı. Su soğudukça silis çökeldi ve kabuk büyüdü.",
+        "en": "Hot water from below carried dissolved silica. As the water cooled, silica settled and the crust grew."
+      },
+      "guess": { "tr": "Havuzun biçimi, büyüklüğü ve buharı.", "en": "The shape and size of the pool, and its steam." }
+    },
+    {
+      "id": "mats",
+      "node": "b",
+      "dir": [45, -19, 4.1],
+      "level": "inference",
+      "title": { "tr": "Turuncu kenar", "en": "Orange rim" },
+      "sci": { "tr": "Bakteri örtüsü", "en": "Bacterial mat" },
+      "see": {
+        "tr": "Suyun kenarında turuncu, dışa doğru yeşile dönen bir kuşak var.",
+        "en": "The water has an orange rim that turns greenish outwards."
+      },
+      "proof": {
+        "tr": "Rhynie çörtünden siyanobakteri fosilleri tanımlanmış.",
+        "en": "Fossil cyanobacteria have been described from the Rhynie chert."
+      },
+      "infer": {
+        "tr": "Bugünkü sıcak kaynaklarda siyanobakteriler en çok 73 °C’ye dayanır. Su soğudukça örtünün rengi değişir. Burada da benzer kuşaklar olabilir.",
+        "en": "In hot springs today, cyanobacteria survive up to 73 °C. The colour of the mat changes as the water cools. Similar zones may have existed here."
+      },
+      "guess": { "tr": "Renkler bugünkü kaynaklardan alındı.", "en": "The colours are taken from springs of today." }
+    },
+    {
+      "id": "chert",
+      "node": "c",
+      "at": [0.15, 16.95, 0.62],
+      "level": "evidence",
+      "title": { "tr": "Taşın içindeki bitkiler", "en": "Plants inside the stone" },
+      "sci": { "tr": "Rhynie çörtü", "en": "Rhynie chert" },
+      "see": {
+        "tr": "Taş ince katmanlı. Dik gövdeler katmanları kesiyor. Yuvarlak halkalar, enine kesilmiş gövdeler.",
+        "en": "The stone has thin layers. Upright stems cut through them. The round rings are stems cut across."
+      },
+      "proof": {
+        "tr": "Çört, camın da ana maddesi olan silisten oluşan sert bir kayaçtır. Rhynie çörtünde gövdeler büyüdükleri yerde duruyor; hücreleri bile seçiliyor.",
+        "en": "Chert is a hard rock made of silica, the main material of glass. In Rhynie chert, stems still stand where they grew, and even their cells can be seen."
+      },
+      "infer": {
+        "tr": "Silis, gövdelere çürümeden önce girdi. Hücrelerin biçimi bu yüzden korundu.",
+        "en": "Silica entered the stems before they rotted. That is why the shape of the cells survived."
+      },
+      "guess": {
+        "tr": "Bloğu biz ekledik. Silis o sırada henüz bu kadar sert değildi.",
+        "en": "We added the block. The silica was not yet this hard at that time."
+      }
+    },
+    {
+      "id": "coated",
+      "node": "c",
+      "at": [2.5, 18.2, 0.5],
+      "level": "inference",
+      "title": { "tr": "Beyaz kılıf", "en": "White coating" },
+      "sci": { "tr": "Silisleşme", "en": "Silicification" },
+      "see": {
+        "tr": "Sığ suda duran ölü gövdelerin alt kısmı beyaz bir kabukla kaplı.",
+        "en": "A white crust covers the lower part of dead stems in shallow water."
+      },
+      "proof": {
+        "tr": "Çörtte silisle dolmuş dik gövdeler var. Yellowstone’da aynı olay bugün de görülüyor: silis suyun içindeki bitkileri kaplıyor.",
+        "en": "The chert contains upright stems filled with silica. The same happens in Yellowstone today: silica coats plants standing in the water."
+      },
+      "infer": {
+        "tr": "Suyun bastığı yerdeki bitkiler böyle taşlaştı. Bunun için su yaklaşık 45 °C’den serin olmalıydı.",
+        "en": "Plants in flooded places turned to stone this way. The water had to be cooler than about 45 °C."
+      },
+      "guess": { "tr": "Kılıfın kalınlığı ve parlak beyazı.", "en": "The thickness and bright white of the coating." }
+    },
+    {
+      "id": "rhynia",
+      "node": "c",
+      "at": [-1.7, 16.7, 1.25],
+      "level": "evidence",
+      "title": { "tr": "Sık ince gövdeler", "en": "Dense thin stems" },
+      "sci": { "tr": "*Rhynia gwynne-vaughanii*", "en": "*Rhynia gwynne-vaughanii*" },
+      "see": {
+        "tr": "İnce, yapraksız gövdeler yan yana, sık bir küme oluşturuyor.",
+        "en": "Thin leafless stems stand close together in a dense patch."
+      },
+      "proof": {
+        "tr": "Rhynie’nin en yaygın bitkilerinden biri. Çörtte kalınlığı 3 milimetreyi bulan gövdeleri ve yatay sapları korunmuş.",
+        "en": "One of the most common plants at Rhynie. The chert holds its stems, up to 3 millimetres thick, and its creeping stems."
+      },
+      "infer": {
+        "tr": "Yaklaşık 20 santimetre boyundaydı. Damarlı bir bitkiydi: suyu güçlendirilmiş hücrelerle taşıyordu.",
+        "en": "It grew to about 20 centimetres. It was a vascular plant: strengthened cells carried its water."
+      },
+      "guess": { "tr": "Kümenin sıklığı.", "en": "How dense the patch is." }
+    },
+    {
+      "id": "horneophyton",
+      "node": "d",
+      "at": [-9.15, 9.6, 1],
+      "side": "left",
+      "level": "evidence",
+      "title": { "tr": "Yumru dipli bitki", "en": "Plant with a bulb" },
+      "sci": { "tr": "*Horneophyton lignieri*", "en": "*Horneophyton lignieri*" },
+      "see": {
+        "tr": "Gövdelerin dibinde küçük bir yumru, ucunda loplu keseler var.",
+        "en": "The stems have a small bulb at the base and lobed capsules at the top."
+      },
+      "proof": {
+        "tr": "Çörtte yumru biçimli dipler, köksü tüyler ve dallanan spor keseleri korunmuş.",
+        "en": "The chert preserves the bulb-like bases, root-like hairs and branching spore capsules."
+      },
+      "infer": {
+        "tr": "Kumlu, bitki artıklı zeminde yetişiyordu. Çoğu zaman tek başına küme kurduğu için boş alanlara ilk yerleşenlerden olabilir.",
+        "en": "It grew on sandy ground with plant remains. It often formed patches of its own, so it may have been an early settler on bare ground."
+      },
+      "guess": {
+        "tr": "Yumrular aslında toprağın içindeydi. Görülsün diye açıkta çizdik.",
+        "en": "The bulbs were really in the soil. We left them bare so you can see them."
+      }
+    },
+    {
+      "id": "trigonotarbid",
+      "node": "d",
+      "at": [-7.51, 9.81, 1.26],
+      "level": "evidence",
+      "title": { "tr": "Sekiz bacaklı avcı", "en": "Eight-legged hunter" },
+      "sci": { "tr": "*Palaeocharinus* tipi", "en": "*Palaeocharinus* type" },
+      "see": {
+        "tr": "Ölü gövdede bölmeli karınlı bir hayvan duruyor. Biraz yukarıda daha küçük biri var.",
+        "en": "An animal with a segmented body sits on the dead stem. A smaller one is a little higher up."
+      },
+      "proof": {
+        "tr": "Rhynie çörtünde ağız parçaları ve kitapsı akciğerleri korunmuş. Yaygın türlerin gövde boyu en fazla 4 milimetre.",
+        "en": "The Rhynie chert preserves their mouthparts and book lungs. In the common species the body is up to 4 millimetres long."
+      },
+      "infer": {
+        "tr": "Trigonotarbidler, örümceklerin soyu tükenmiş akrabasıydı ve havayla solunum yapıyordu. Sivri ağız parçaları avcı olduklarını düşündürüyor.",
+        "en": "Trigonotarbids were extinct relatives of spiders and breathed air. Their fangs suggest that they were hunters."
+      },
+      "guess": {
+        "tr": "Büyüğünün boyu nadir bulgulardan, biçimi küçük türden. Renk ve duruş da tahmin.",
+        "en": "The big one: size of rare finds, shape of the small species. Colour, posture."
+      }
+    }
+  ],
+  "card": {
+    "date": {
+      "level": "evidence",
+      "tr": "Erken Devoniyen, yaklaşık 407 milyon yıl önce. Başka bir ölçüm 411,5 milyon yıl veriyor.",
+      "en": "Early Devonian, about 407 million years ago. Another measurement gives 411.5 million years."
+    },
+    "continents": {
+      "level": "inference",
+      "tr": "Kullandığımız modelde Rhynie yaklaşık 22° güney enleminde, Laurussia kıtasında. Modeller farklı sonuç veriyor.",
+      "en": "In the model we use, Rhynie lies at about 22° south, on the continent Laurussia. Models give different results."
+    },
+    "climate": {
+      "level": "inference",
+      "tr": "Bölge sıcak ve oldukça kuraktı. Kaynakların çevresi ise nemliydi.",
+      "en": "The region was warm and rather dry. Around the springs the ground was moist."
+    },
+    "land": {
+      "level": "evidence",
+      "tr": "Akarsuların ve sıcak kaynakların bulunduğu bir iç havza. Bugün kumtaşı, şeyl ve çört.",
+      "en": "An inland basin with rivers and hot springs. Today sandstone, shale and chert."
+    },
+    "plants": {
+      "level": "evidence",
+      "tr": "Çörtten yedi kara bitkisi cinsi tanımlanmış. Hepsi alçaktı; ağaç, çiçek ve geniş yaprak yoktu.",
+      "en": "Seven genera of land plants are described from the chert. All were low; there were no trees, flowers or broad leaves."
+    },
+    "animals": {
+      "level": "evidence",
+      "tr": "Trigonotarbidler, akarlar, çok ayaklılar, yay kuyruklular ve küçük bir kabuklu olan *Lepidocaris*. Hepsi santimetre ya da milimetre boyunda.",
+      "en": "Trigonotarbids, mites, myriapods such as centipedes, springtails and the small crustacean *Lepidocaris*. All were millimetres to centimetres long."
+    },
+    "change": {
+      "level": "evidence",
+      "tr": "Balıklar çeşitlendi. İlk ormanlar ve ilk dört ayaklı omurgalılar buradaki küçük bitkilerden sonra ortaya çıktı. Devoniyen’in sonlarına doğru büyük bir yok oluş resifleri çökertti.",
+      "en": "Fish diversified. The first forests and the first four-limbed vertebrates came after the small plants here. Late in the Devonian a mass extinction destroyed most reefs."
+    },
+    "turkiye": {
+      "level": "evidence",
+      "tr": "Rhynie gibi bir sıcak kaynak bilmiyoruz. İstanbul’daki Pendik Formasyonu’nun Devoniyen şeylleri ise denizde oluştu ve bol fosil içerir.",
+      "en": "We know of no hot spring site like Rhynie. The Devonian shales of the Pendik Formation in İstanbul formed in the sea and are rich in fossils."
+    }
+  },
+  "figure": {
+    "title": { "tr": "Taşlaşmış gövdenin kesiti", "en": "A stem in section" },
+    "alt": {
+      "tr": "Çört içindeki yuvarlak gövde kesiti: dış tabaka, doku hücreleri ve ortada su taşıyan demet.",
+      "en": "A round stem section in chert: outer skin, tissue cells and the water strand in the centre."
+    },
+    "note": {
+      "tr": "Gerçek gövdenin kalınlığı yaklaşık 3 milimetre. Taş çok ince kesilir ve ışık altında mikroskopla incelenir. Çizim sadeleştirildi.",
+      "en": "The real stem is about 3 millimetres thick. The stone is cut very thin and viewed with light under a microscope. The drawing is simplified."
+    },
+    "labels": [
+      { "tr": "Dış tabaka", "en": "Outer skin" },
+      { "tr": "Doku hücreleri", "en": "Tissue cells" },
+      { "tr": "Su taşıyan demet", "en": "Water strand" },
+      { "tr": "Çört (silis)", "en": "Chert (silica)" }
+    ]
+  },
+  "quiz": {
+    "q": {
+      "tr": "Rhynie çörtünde bitki hücrelerinin tek tek görülmesi neyi gösterir?",
+      "en": "What does it show that single plant cells can be seen in the Rhynie chert?"
+    },
+    "options": [
+      { "tr": "Silis, bitkilere çürümeden önce girdi.", "en": "Silica entered the plants before they rotted." },
+      { "tr": "Bitkilerin geniş yaprakları vardı.", "en": "The plants had broad leaves." },
+      {
+        "tr": "Bitkiler tamamen çürüdükten sonra taşlaştı.",
+        "en": "The plants turned to stone after they had fully rotted."
+      }
+    ],
+    "right": 0,
+    "why": {
+      "tr": "Çürüme hücreleri yok eder. Hücreler durduğuna göre silis daha önce yetişmiştir. Buradaki bitkilerde ise geniş yaprak yoktu.",
+      "en": "Rot destroys cells. The cells are still there, so the silica came first. And the plants here had no broad leaves."
+    }
+  },
+  "sources": [
+    {
+      "title": "Edwards et al. 2018, Philosophical Transactions of the Royal Society B",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5745325/"
+    },
+    {
+      "title": "Channing 2018, Philosophical Transactions of the Royal Society B",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5745326/"
+    },
+    {
+      "title": "The Rhynie Chert Learning Resource, University of Aberdeen",
+      "url": "https://www.abdn.ac.uk/geosciences/departments/geology/research/the-rhynie-chert/the-learning-resource-site/"
+    },
+    {
+      "title": "Özgül 2012, Turkish Journal of Earth Sciences",
+      "url": "https://journals.tubitak.gov.tr/earth/vol21/iss6/1"
+    }
+  ]
+}

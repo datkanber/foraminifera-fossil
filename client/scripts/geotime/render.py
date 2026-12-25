@@ -53,8 +53,12 @@ def read(path, height):
 def write(picture, name, size=None, quality=84):
     path = f"{ASSETS}/{name}.webp"
     scale = ["-vf", f"scale={size}:flags=lanczos"] if size else []
-    ffmpeg("-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{picture.shape[1]}x{picture.shape[0]}", "-i", "-", *scale,
-           "-c:v", "libwebp", "-quality", str(quality), "-compression_level", "4", path, data=picture.tobytes())
+    while True:
+        ffmpeg("-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{picture.shape[1]}x{picture.shape[0]}", "-i", "-", *scale,
+               "-c:v", "libwebp", "-quality", str(quality), "-compression_level", "4", path, data=picture.tobytes())
+        if os.path.getsize(path) < 5e6:  # a wood full of leaves makes large files, and there a lower quality is not visible
+            break
+        quality -= 8
     print(f"  {name}.webp {os.path.getsize(path) / 1e6:.2f} MB")
 
 
@@ -67,7 +71,9 @@ def average(values, k):
 def close_seam(eye):
     """Blender's denoiser does not know that the first column touches the last one."""
     n = WIDTH // 50
-    half = average(eye[:, :3].mean(1) - eye[:, -3:].mean(1), 20) / 2
+    step = eye[:, :3].mean(1) - eye[:, -3:].mean(1)
+    smooth = (np.abs(step).max(1, keepdims=True) < 12).astype(np.float32)  # a larger step is the edge of a plant or an animal, not a fault
+    half = average(step * smooth, 20) / np.maximum(average(smooth, 20), 0.2) / 2
     fade = (1 - np.arange(n) / n)[None, :, None] ** 2
     eye[:, :n] -= half[:, None] * fade
     eye[:, -n:] += half[:, None] * fade[:, ::-1]

@@ -12,15 +12,32 @@ export default function PeriodDock({ state, onOpen }) {
   const t = TEXT[lang];
   const list = useRef(null);
 
-  // On a narrow screen the periods scroll sideways: keep the current one in view.
+  // On a narrow screen, or beside the scene card, the periods scroll sideways: keep the current one in view.
   useEffect(() => {
     const box = list.current;
-    const cell = box.querySelector("[aria-current]");
-    if (box.scrollWidth <= box.clientWidth) return;
-    const left = cell.getBoundingClientRect().left - box.getBoundingClientRect().left + box.scrollLeft;
-    const calm = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    box.scrollTo({ left: left - (box.clientWidth - cell.offsetWidth) / 2, behavior: calm ? "auto" : "smooth" });
+    let glide = !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    const watcher = new ResizeObserver(() => { // called at the start, and when the room for the row changes
+      const cell = box.querySelector("[aria-current]");
+      const left = cell.getBoundingClientRect().left - box.getBoundingClientRect().left + box.scrollLeft;
+      if (box.scrollWidth > box.clientWidth) box.scrollTo({ left: left - (box.clientWidth - cell.offsetWidth) / 2, behavior: glide ? "smooth" : "auto" });
+      glide = false;
+    });
+    watcher.observe(box);
+    return () => watcher.disconnect();
   }, [scene]);
+
+  // An ordinary mouse wheel moves the row too, as long as it has somewhere to go.
+  useEffect(() => {
+    const box = list.current;
+    const onWheel = (e) => {
+      if (e.ctrlKey) return; // the browser's own zoom
+      const before = box.scrollLeft;
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) box.scrollLeft += e.deltaY;
+      if (box.scrollLeft !== before) e.preventDefault();
+    };
+    box.addEventListener("wheel", onWheel, { passive: false });
+    return () => box.removeEventListener("wheel", onWheel);
+  }, []);
 
   return (
     <nav className="vrg-dock" aria-label={t.dock}>

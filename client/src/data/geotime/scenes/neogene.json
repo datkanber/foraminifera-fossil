@@ -1,0 +1,374 @@
+{
+  "id": "neogene",
+  "age": 14,
+  "color": "#FFE84A",
+  "title": { "tr": "Maymunların ormanı", "en": "Forest of apes" },
+  "when": { "tr": "Yaklaşık 14 milyon yıl önce", "en": "About 14 million years ago" },
+  "where": { "tr": "Paşalar, Bursa", "en": "Paşalar, Bursa, Türkiye" },
+  "epoch": { "tr": "Miyosen epoku", "en": "Miocene Epoch" },
+  "task": {
+    "tr": "Hayvanların dişlerini karşılaştır ve ne yediklerini bul.",
+    "en": "Compare the teeth of the animals and find out what they ate."
+  },
+  "goal": {
+    "tr": "Dişlerden beslenmeyi, beslenmeden de geçmiş ortamı çıkarmak.",
+    "en": "Infer diet from teeth, and the past environment from diet."
+  },
+  "map": { "time": 14, "then": [26.2, 35.9], "now": [28.3, 39.97] },
+  "thumb": [-9, -3, 42],
+  "nodes": {
+    "a": {
+      "eye": [0, 0, 1.634],
+      "start": [4, -9],
+      "narrow": [-6, -6],
+      "go": { "c": { "tr": "Maymunların ağacına git", "en": "Go to the apes’ tree" } }
+    },
+    "b": {
+      "eye": [11.3, 7.15, 0.434],
+      "start": [52, -24],
+      "narrow": [66, -31],
+      "go": {
+        "c": { "tr": "Ağacın altına çık", "en": "Up to the tree" },
+        "d": { "tr": "Dere boyunca ilerle", "en": "Follow the stream" }
+      }
+    },
+    "c": {
+      "eye": [6, 5.4, 1.613],
+      "start": [-30, 14],
+      "narrow": [-40, 32],
+      "go": {
+        "a": { "tr": "Açıklığa dön", "en": "Back to the glade" },
+        "b": { "tr": "Kemiklerin yanına in", "en": "Down to the bones" },
+        "d": { "tr": "Su birikintisine git", "en": "Go to the pool" }
+      }
+    },
+    "d": {
+      "eye": [10.4, 12.2, 0.536],
+      "start": [40, -17],
+      "narrow": [20, -21],
+      "go": {
+        "b": { "tr": "Kemikli çakıla dön", "en": "Back to the bone gravel" },
+        "c": { "tr": "Maymunların ağacına git", "en": "Up to the apes’ tree" }
+      }
+    }
+  },
+  "spots": [
+    {
+      "id": "giraffokeryx",
+      "node": "a",
+      "at": [-0.75, 6.5, 1.45],
+      "level": "evidence",
+      "title": { "tr": "Zürafa akrabası", "en": "Giraffe relative" },
+      "sci": { "tr": "*Giraffokeryx*", "en": "*Giraffokeryx*" },
+      "see": {
+        "tr": "Boynu bir zürafanınkinden çok daha kısa. Başında iki çift boynuz benzeri çıkıntı var.",
+        "en": "Its neck is much shorter than a giraffe’s. It has two pairs of horn-like knobs on its head."
+      },
+      "proof": {
+        "tr": "Paşalar’da *Giraffokeryx* fosilleri bulundu. Diş minesinin kimyası, tropikal otlarla değil, ağaç ve çalı gibi bitkilerle beslendiğini gösteriyor.",
+        "en": "*Giraffokeryx* fossils were found at Paşalar. The tooth enamel chemistry points to food from trees and shrubs, not tropical grasses."
+      },
+      "infer": {
+        "tr": "Zürafa ailesinin her üyesi uzun boyunlu değildi. Araştırmacılara göre bu hayvan ağaçların yüksek dallarındaki yaprakları yemiş olabilir.",
+        "en": "Not every member of the giraffe family had a long neck. Researchers think this animal may have eaten leaves from high in the trees."
+      },
+      "guess": {
+        "tr": "Postun deseni. Beden biçimini başka ülkelerdeki fosillerden aldık.",
+        "en": "The coat pattern. The body shape follows fossils from other countries."
+      }
+    },
+    {
+      "id": "anchitherium",
+      "node": "a",
+      "at": [-4.35, 5.25, 0.85],
+      "level": "evidence",
+      "title": { "tr": "Üç parmaklı at", "en": "Three-toed horse" },
+      "sci": { "tr": "*Anchitherium*", "en": "*Anchitherium*" },
+      "see": {
+        "tr": "Bugünkü attan küçük, ince bacaklı bir at. Yelesi kısa ve koyu. Ayak parmakları bu uzaklıktan seçilmiyor.",
+        "en": "A slim horse, smaller than today’s, with a short dark mane. Its toes are too far away to make out."
+      },
+      "proof": {
+        "tr": "Paşalar’da *Anchitherium* dişleri bulundu. Dişlerin taç kısmı alçak. Bu cinsin ayağında tek toynak değil, üç parmak vardı.",
+        "en": "*Anchitherium* teeth with low crowns were found at Paşalar. This genus had three toes on each foot, not a single hoof."
+      },
+      "infer": {
+        "tr": "Alçak taçlı dişler sert otla çabuk aşınır. Bu at büyük olasılıkla ormanda yaprak yiyordu.",
+        "en": "Low-crowned teeth wear down fast on tough grass. This horse most likely ate leaves in the forest."
+      },
+      "guess": {
+        "tr": "Postun rengi ve hayvanların burada bir arada durması.",
+        "en": "The colour of the coat and the animals standing here together."
+      }
+    },
+    {
+      "id": "dry-season",
+      "node": "a",
+      "at": [1.75, 3.9, 0.05],
+      "level": "inference",
+      "title": { "tr": "Kurak mevsim", "en": "The dry season" },
+      "sci": { "tr": "Mevsimlik orman", "en": "Seasonal forest" },
+      "see": {
+        "tr": "Yerde kuru yapraklar var. Ot yalnızca küçük öbekler hâlinde.",
+        "en": "Dry leaves lie on the ground. Grass grows only in small tufts."
+      },
+      "proof": {
+        "tr": "Paşalar’da bitki fosili bulunmadı. Ormanı, 50’den fazla memeli türünün bedenlerinden ve dişlerinden tanıyoruz.",
+        "en": "No plant fossils were found at Paşalar. We know the forest from the bodies and teeth of more than 50 mammal species."
+      },
+      "infer": {
+        "tr": "Bu hayvan topluluğu, kurak mevsimi belirgin olan bugünkü sıcak ormanlardakine benziyor.",
+        "en": "This animal community resembles those of today’s warm forests with a marked dry season."
+      },
+      "guess": {
+        "tr": "Ağaçların türü, yaprakların biçimi ve sıklığı.",
+        "en": "The kinds of trees, the shape of the leaves and how dense they are."
+      }
+    },
+    {
+      "id": "apes",
+      "node": "c",
+      "at": [3.65, 8.72, 4.5],
+      "level": "evidence",
+      "title": { "tr": "Ağaçtaki insansı maymunlar", "en": "Apes in the tree" },
+      "sci": { "tr": "*Griphopithecus alpani*", "en": "*Griphopithecus alpani*" },
+      "see": {
+        "tr": "İki kuyruksuz maymun kalın bir dalda. Biri oturuyor, öteki dört ayak üstünde yürüyor.",
+        "en": "Two tailless apes on a thick branch. One sits, the other walks on all fours."
+      },
+      "proof": {
+        "tr": "Paşalar’da yüzlerce maymun dişi ve maymunlara ait parmak kemikleri bulundu. Dişlerin çoğu bu türden.",
+        "en": "Hundreds of ape teeth and some ape finger bones were found at Paşalar. Most of the teeth belong to this species."
+      },
+      "infer": {
+        "tr": "Parmak kemiklerinin biçimi, Paşalar maymunlarının dallarda dört ayak üstünde yürüdüğünü düşündürüyor. Arada dallara asılmış da olabilirler.",
+        "en": "The shape of the finger bones suggests that the apes of Paşalar walked on all fours along branches. They may also have hung from them at times."
+      },
+      "guess": {
+        "tr": "Kürkün rengi, yüzün biçimi ve duruşları.",
+        "en": "The colour of the fur, the shape of the face and the poses."
+      }
+    },
+    {
+      "id": "hard-fruit",
+      "node": "c",
+      "at": [5.45, 7.75, 0.02],
+      "level": "inference",
+      "title": { "tr": "Sert meyveler", "en": "Hard fruit" },
+      "sci": { "tr": "Dişte aşınma izi", "en": "Tooth microwear" },
+      "see": {
+        "tr": "Ağacın yakınında, yaprakların arasında yuvarlak meyveler var.",
+        "en": "Round fruits lie among the leaves near the tree."
+      },
+      "proof": {
+        "tr": "Mikroskopla bakılan *Griphopithecus alpani* dişlerinde çukurların oranı yüksek. Bu oran bugünkü goril ve orangutandakinden yüksek.",
+        "en": "Under the microscope, the wear marks on *Griphopithecus alpani* teeth include a high share of pits, higher than in today’s gorillas and orangutans."
+      },
+      "infer": {
+        "tr": "Sert besinler dişte çukur açar. Bu maymun meyveyle birlikte sert kabuklu yemişler de yemiş olmalı.",
+        "en": "Hard food leaves pits in teeth. This ape probably ate hard nuts as well as fruit."
+      },
+      "guess": {
+        "tr": "Meyvelerin türü ve biçimi. Paşalar’dan meyve fosili bilinmiyor.",
+        "en": "The kind and shape of the fruits. No fruit fossils are known from Paşalar."
+      }
+    },
+    {
+      "id": "bone-bed",
+      "node": "b",
+      "at": [13.6, 8.5, -0.42],
+      "level": "evidence",
+      "title": { "tr": "Kemikli çakıl", "en": "Gravel with bones" },
+      "sci": { "tr": "Kemik yatağı", "en": "Bone bed" },
+      "see": {
+        "tr": "Kemik parçaları, kum ve çakıl karışık duruyor. Hiçbir iskelet bütün değil.",
+        "en": "Pieces of bone, sand and gravel lie mixed together. No skeleton is complete."
+      },
+      "proof": {
+        "tr": "Paşalar’daki fosilli katmanda da kum, çakıl ve silt birbirine karışık. İri hayvan kemikleri en çok alttaki kaba kumda.",
+        "en": "In the fossil layer at Paşalar, too, sand, gravel and silt are mixed. Bones of large animals are most common in the coarse sand at its base."
+      },
+      "infer": {
+        "tr": "Kemikler önce yıllarca açıkta kaldı. Sonra hızlı akan su onları kum ve çakılla karışık taşıyıp kısa sürede gömdü.",
+        "en": "The bones first lay in the open for years. Then fast water carried them off, mixed with sand and gravel, and buried them quickly."
+      },
+      "guess": {
+        "tr": "Kemiklerin yeri ve bu kadar sağlam durmaları.",
+        "en": "Where each bone lies and how well preserved the bones look."
+      }
+    },
+    {
+      "id": "ape-jaw",
+      "node": "b",
+      "at": [12.75, 7.42, -0.7],
+      "level": "evidence",
+      "title": { "tr": "Maymun çenesi", "en": "Ape jaw" },
+      "sci": { "tr": "*Griphopithecus* alt çenesi", "en": "*Griphopithecus* lower jaw" },
+      "see": {
+        "tr": "Küçük bir çene parçası. Dişler çenenin üst kenarında yan yana duruyor.",
+        "en": "A small piece of jaw. The teeth stand side by side along its upper edge."
+      },
+      "proof": {
+        "tr": "Bu maymunun azı dişleri geniş, tepeleri alçak ve yuvarlak. 1989’a kadar Paşalar’da 600’den fazla maymun dişi bulundu, çene ise yalnızca birkaç tane.",
+        "en": "This ape has broad molars with low, round cusps. By 1989 more than 600 ape teeth had been found at Paşalar, but only a few jaws."
+      },
+      "infer": {
+        "tr": "Geniş dişler meyve ve yemiş ezmeye uygundu. Ön dişlerdeki fark ikinci bir türü ortaya çıkardı: *Kenyapithecus kizili*.",
+        "en": "Broad teeth suited crushing fruit and nuts. Differences in the front teeth revealed a second species: *Kenyapithecus kizili*."
+      },
+      "guess": {
+        "tr": "Çenenin burada durması ve bu kadar sağlam olması.",
+        "en": "That the jaw lies here and is so well preserved."
+      }
+    },
+    {
+      "id": "horse-jaw",
+      "node": "b",
+      "at": [12.69, 7.98, -0.66],
+      "level": "evidence",
+      "title": { "tr": "At çenesi", "en": "Horse jaw" },
+      "sci": { "tr": "*Anchitherium* alt çenesi", "en": "*Anchitherium* lower jaw" },
+      "see": {
+        "tr": "Uzun ve ince bir çene. Azı dişleri arka arkaya tek sıra hâlinde.",
+        "en": "A long, slender jaw. The cheek teeth stand in a single row, one behind another."
+      },
+      "proof": {
+        "tr": "*Anchitherium* dişlerinde sırtlar var, taç alçak. Bugünkü atın dişi ise yüksek ve otla aşınmaya dayanıklı.",
+        "en": "*Anchitherium* teeth have ridges and a low crown. A modern horse’s tooth is tall and stands up to wear from grass."
+      },
+      "infer": {
+        "tr": "Sırtlar yaprağı keser, yuvarlak tepeler meyveyi ezer. Dişin biçimi besin hakkında ipucu verir.",
+        "en": "Ridges cut leaves, rounded cusps crush fruit. The shape of a tooth gives a clue to the food."
+      },
+      "guess": { "tr": "Çenenin bu kadar sağlam kalması.", "en": "That the jaw survived in such good shape." }
+    },
+    {
+      "id": "listriodon",
+      "node": "d",
+      "at": [11.42, 15.36, -0.68],
+      "level": "evidence",
+      "title": { "tr": "Domuz akrabası", "en": "Pig relative" },
+      "sci": { "tr": "*Listriodon*", "en": "*Listriodon*" },
+      "see": {
+        "tr": "Yaban domuzuna benzeyen bir hayvan sığ suda duruyor. Üst köpek dişleri yana ve yukarı kıvrık.",
+        "en": "An animal like a wild boar stands in shallow water. Its upper tusks curve outwards and up."
+      },
+      "proof": {
+        "tr": "Paşalar’dan iki *Listriodon* türü bildirildi. Birinin azı dişlerinde enine uzanan keskin sırtlar var.",
+        "en": "Two *Listriodon* species are reported from Paşalar. One of them has sharp ridges running across its molars."
+      },
+      "infer": {
+        "tr": "Sırtlı dişler yaprak kesmeye uygundu. Bugünkü yaban domuzunun dişleri ise yumruludur ve her tür besine uyar.",
+        "en": "Ridged teeth suited cutting leaves. The teeth of today’s wild boar are knobbly instead and suit all kinds of food."
+      },
+      "guess": {
+        "tr": "Kılların rengi ve hayvanın suda durması.",
+        "en": "The colour of the bristles and the animal standing in water."
+      }
+    },
+    {
+      "id": "gomphotherium",
+      "node": "d",
+      "at": [12.86, 13.02, -1.02],
+      "level": "evidence",
+      "title": { "tr": "Fil akrabasının dişi", "en": "Elephant relative’s tooth" },
+      "sci": { "tr": "*Gomphotherium*", "en": "*Gomphotherium*" },
+      "see": {
+        "tr": "Çakılların üstünde iri bir azı dişi. Üzerinde yan yana kalın, küt tepeler var.",
+        "en": "A big molar on the gravel. Thick, blunt cones stand side by side on it."
+      },
+      "proof": {
+        "tr": "*Gomphotherium*, Paşalar’da dişleri incelenen memelilerden biri. Fillerin soyu tükenmiş bir akrabası.",
+        "en": "*Gomphotherium* is one of the mammals from Paşalar whose teeth were studied. It is an extinct relative of elephants."
+      },
+      "infer": {
+        "tr": "Bugünkü filin yassı, levhalı dişinden farklı. Mine kimyası, ağaç ve çalı ağırlıklı beslenmeyi destekliyor.",
+        "en": "It differs from the flat, plated tooth of today’s elephant. The enamel chemistry supports a diet mostly of trees and shrubs."
+      },
+      "guess": { "tr": "Dişin burada, tek başına durması.", "en": "The tooth lying here on its own." }
+    }
+  ],
+  "card": {
+    "date": {
+      "level": "inference",
+      "tr": "Orta Miyosen. Yaşı, kemirgen ve öteki memeli fosilleri başka yerlerdekilerle karşılaştırılarak yaklaşık 14 milyon yıl olarak bulundu. Eski yayınlarda 15 milyon yıl geçer.",
+      "en": "Middle Miocene. Comparing its rodents and other mammals with those of other sites gives about 14 million years. Older papers say 15 million."
+    },
+    "continents": {
+      "level": "inference",
+      "tr": "Kullandığımız modelde Paşalar yaklaşık 36° kuzey enleminde. Modeller farklı sonuç veriyor. Hayvanlar Afrika, Asya ve Avrupa arasında karadan geçebiliyordu.",
+      "en": "In the model we use, Paşalar lies at about 36° north. Models give different results. Animals could cross by land between Africa, Asia and Europe."
+    },
+    "climate": {
+      "level": "inference",
+      "tr": "Sıcak, yarı tropikal ve mevsimlik. Yılın bir bölümü belirgin biçimde kuraktı.",
+      "en": "Warm, subtropical and seasonal. Part of the year was clearly dry."
+    },
+    "land": {
+      "level": "evidence",
+      "tr": "Yakın çevreden taşınan kum, çakıl ve silt burada birikti. Kemikler bu kumun içinde.",
+      "en": "Sand, gravel and silt carried from the surrounding area piled up here. The bones lie in this sand."
+    },
+    "plants": {
+      "level": "none",
+      "tr": "Paşalar’dan bitki veya polen fosili bilinmiyor. Buradaki ağaçlar, hayvanlardan çıkarılan orman türüne göre çizildi.",
+      "en": "No plant or pollen fossils are known from Paşalar. The trees here follow the type of forest inferred from the animals."
+    },
+    "animals": {
+      "level": "evidence",
+      "tr": "50’den fazla memeli türü bildirildi. İki insansı maymun türü, üç parmaklı at, zürafa ve domuz akrabaları, antiloplar ve gergedanlar bunların arasında.",
+      "en": "More than 50 mammal species are reported. They include two apes, a three-toed horse, relatives of giraffes and pigs, antelopes and rhinos."
+    },
+    "change": {
+      "level": "inference",
+      "tr": "Memeli toplulukları bugünkülere benzemeye başladı. Otlaklar dönemin ilerleyen bölümünde yayıldı. Anadolu’da maymunlar, insandan milyonlarca yıl önce yaşıyordu.",
+      "en": "Mammal communities began to look more like today’s. Grasslands spread later in the period. Apes lived in Anatolia millions of years before any human."
+    },
+    "turkiye": {
+      "level": "evidence",
+      "tr": "Bu sahne Türkiye’den. Paşalar’da düzenli kazılar 1983’te başladı. Ankara yakınındaki Çamlıdere’de ise taşlaşmış ağaçlar var. O orman daha eski, yaklaşık 18–17 milyon yıllık.",
+      "en": "This scene is in Türkiye. Regular excavations at Paşalar began in 1983. Near Ankara, Çamlıdere has petrified trees. That forest is older, about 18–17 million years."
+    }
+  },
+  "figure": {
+    "title": { "tr": "Dişteki izi okumak", "en": "Reading the marks on a tooth" },
+    "alt": {
+      "tr": "Bir azı dişi ve dişin yüzeyini büyüten iki daire. Birinde yuvarlak çukurlar, ötekinde ince çizikler var.",
+      "en": "A molar and two circles that magnify its surface. One shows round pits, the other fine scratches."
+    },
+    "note": {
+      "tr": "*Griphopithecus alpani* dişlerinde çukur oranı yüksek. Bu, sert besin yediğini gösterir. Yaprak yiyenlerde çizik daha çoktur. Şemadır, ölçekli değil.",
+      "en": "*Griphopithecus alpani* teeth have a high share of pits. This points to hard food. Leaf eaters have more scratches. A diagram, not to scale."
+    },
+    "labels": [
+      { "tr": "Azı dişi", "en": "Molar" },
+      { "tr": "Çukur: sert besin", "en": "Pits: hard food" },
+      { "tr": "Çizik: yaprak", "en": "Scratches: leaves" }
+    ]
+  },
+  "quiz": {
+    "q": {
+      "tr": "Bir maymun dişine mikroskopla bakılıyor. Aşınma izleri arasında çukurların oranı yüksek. Bu, maymunun besini hakkında ne söyler?",
+      "en": "Under the microscope, the wear marks on an ape’s tooth include a high share of pits. What does this say about the ape’s food?"
+    },
+    "options": [
+      { "tr": "Sert besinler de yediğini", "en": "It also ate hard food" },
+      { "tr": "Yalnızca yumuşak yaprak yediğini", "en": "It ate only soft leaves" },
+      { "tr": "Et yediğini", "en": "It ate meat" }
+    ],
+    "right": 0,
+    "why": {
+      "tr": "Sert besinler minede çukur açar. Yaprak yiyenlerin dişinde daha çok çizik görülür. Et için kesici, sivri dişler gerekir. Bu maymunun azı dişleri ise geniş ve yuvarlak tepeli.",
+      "en": "Hard food leaves pits in the enamel. Leaf eaters show more scratches. Meat calls for sharp, cutting teeth, but this ape’s molars are broad with rounded cusps."
+    }
+  },
+  "sources": [
+    {
+      "title": "King 1997, University College London",
+      "url": "https://discovery.ucl.ac.uk/id/eprint/10104675/1/Dental_microwear_and_diet_in_&.pdf"
+    },
+    { "title": "Casanovas-Vilar et al. 2011, PNAS", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3078397" },
+    { "title": "Fortelius & Bernor 1990, Journal of Human Evolution", "url": "https://dc.etsu.edu/etsu-works/12499" },
+    { "title": "Mayda 2019, Antropoloji", "url": "https://dergipark.org.tr/tr/download/article-file/657736" }
+  ]
+}

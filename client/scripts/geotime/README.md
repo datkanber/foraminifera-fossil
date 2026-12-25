@@ -51,6 +51,7 @@ If you move something that has a point on it, change its `at` (x, y, z in the sc
 - One narrow time and one place per period. Only species that lived there together.
 - `task` is what a student does in the scene, `goal` is what they learn from it, `epoch` is the epoch of the scene (the page adds eon, era and period).
 - Every point says what one sees (`see`), what the evidence is (`proof`), and what follows from it (`infer`). `guess` names what nobody knows, such as colours. `level` is `evidence`, `inference` or `artistic`.
+- Each scene ends with one question that fits its `goal`. The right answer stands in a different place from scene to scene.
 - Texts mark scientific names with `*asterisks*`.
 - Neighbouring standpoints are a short, clear walk apart, and ways lead in both directions.
 

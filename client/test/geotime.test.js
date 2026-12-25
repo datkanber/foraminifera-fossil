@@ -55,6 +55,11 @@ test("a walk takes the shortest way through the standpoints", () => {
   assert.deepEqual(route(net, "a", "x"), []);
 });
 
+test("the right answers do not always stand in the same place", () => {
+  const places = PERIODS.map((p) => JSON.parse(readFileSync(new URL(`scenes/${p.id}.json`, data), "utf8")).quiz.right);
+  for (const place of [0, 1, 2]) assert.ok(places.filter((p) => p === place).length >= 3, `answer ${place + 1} is right too rarely: ${places}`);
+});
+
 for (const period of PERIODS) {
   describe(period.id, () => {
     const scene = JSON.parse(readFileSync(new URL(`scenes/${period.id}.json`, data), "utf8"));

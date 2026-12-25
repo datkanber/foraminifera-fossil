@@ -90,6 +90,22 @@ function Tour({ tour, stage }) {
     else tour.bringTo(pos, view.width / 2, (head + card.top) / 2 - view.top);
   }, [spot]);
 
+  // The card may reach up to the title. The lines that it would cut through are hidden as a whole.
+  useEffect(() => {
+    const title = stage.querySelector(".vrg-head > div");
+    const card = stage.querySelector(".vrg-evidence");
+    const makeRoom = () => {
+      const top = card?.isConnected ? card.getBoundingClientRect().top : Infinity;
+      for (const line of title.children) line.style.visibility = line.getBoundingClientRect().bottom > top ? "hidden" : "";
+    };
+    makeRoom();
+    if (!card) return undefined;
+    const watcher = new ResizeObserver(makeRoom);
+    watcher.observe(stage);
+    watcher.observe(card);
+    return () => watcher.disconnect();
+  }, [spot]);
+
   // Who goes from card to card with the keyboard finds the button of the new card under their finger.
   useEffect(() => {
     const at = document.activeElement;

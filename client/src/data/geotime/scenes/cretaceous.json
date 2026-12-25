@@ -119,7 +119,7 @@
         "en": "Mosasaurs are reptiles. Small shelled crustaceans in the Davutlar Formation also point to a shallow sea."
       },
       "infer": {
-        "tr": "Bütün sürüngenler gibi havayla soluyorlardı. Bu yüzden düzenli olarak yüzeye çıkmaları gerekiyordu.",
+        "tr": "Bütün sürüngenler gibi hava soluyorlardı. Bu yüzden düzenli olarak yüzeye çıkmaları gerekiyordu.",
         "en": "Like all reptiles they breathed air. So they had to come up to the surface regularly."
       },
       "guess": {
@@ -155,6 +155,7 @@
       "id": "paddle",
       "node": "c",
       "at": [-1.42, 6.33, 1.8],
+      "side": "left",
       "level": "inference",
       "title": { "tr": "Yüzgeç olmuş bacak", "en": "A leg turned paddle" },
       "sci": { "tr": "Yüzgeç biçimli üye", "en": "Paddle-shaped limb" },
@@ -212,7 +213,7 @@
       },
       "proof": {
         "tr": "Sağ ve sol üst çene parçaları Beyler Barajı’nın yanında, kumlu kireçtaşında bulundu. Kaya, Kretase’nin en son katmanlarından.",
-        "en": "Pieces of both upper jaws were found in sandy limestone beside the Beyler Dam, in the very last layers of the Cretaceous."
+        "en": "Pieces of the left and right upper jaw were found beside the Beyler Dam, in sandy limestone from the very end of the Cretaceous."
       },
       "infer": {
         "tr": "Bilim insanları bu parçaların *Mosasaurus hoffmannii* türünden olduğunu belirledi. Ölen hayvanın kemiklerini kum ve kireç çamuru örtmüştü.",
@@ -252,8 +253,8 @@
       "title": { "tr": "Üst üste deniz tabanları", "en": "Sea floors in a stack" },
       "sci": { "tr": "Davutlar Formasyonu, kumlu kireçtaşı", "en": "Davutlar Formation, sandy limestone" },
       "see": {
-        "tr": "Alçak basamakta sert ve yumuşak katmanlar sıralanıyor. Dibinde kırık taşlar, önünde kum dalgacıkları var.",
-        "en": "Hard and soft layers alternate in the low step. Broken stones lie at its foot, sand ripples in front."
+        "tr": "Alçak basamakta kimi katman öne çıkıyor, kimi geride. Dibinde kırık taşlar, önünde kum dalgacıkları var.",
+        "en": "Some layers of the low step stick out. Broken stones lie at its foot, sand ripples in front."
       },
       "proof": {
         "tr": "Çene fosili sarımsı, yumrulu ve kumlu kireçtaşından çıktı.",
@@ -284,8 +285,8 @@
         "en": "Sixteen species of planktonic foraminifera are reported from the Davutlar Formation. One is *Abathomphalus mayaroensis*."
       },
       "infer": {
-        "tr": "Bu tür yalnız Kretase’nin sonunda yaşadı. Bulunduğu katmanın yaşını bu yüzden gösterir. Ölünce dibe inen kabuklar kireç çamuruna karıştı.",
-        "en": "This species lived only at the end of the Cretaceous, so it tells the age of a layer. When they died, the shells sank and became part of the lime mud."
+        "tr": "Bu tür yalnız Kretase’nin sonunda yaşadı. Bulunduğu katmanın yaşını bu yüzden gösterir. Canlılar ölünce kabukları dibe indi, kireç çamuruna karıştı.",
+        "en": "This species lived only at the end of the Cretaceous, so it tells the age of a layer. Dead cells sank, and their shells became part of the lime mud."
       },
       "guess": {
         "tr": "Kabukların boyu ve sayısı. Gerçekte bir kum tanesi kadardılar.",
@@ -301,8 +302,8 @@
     },
     "continents": {
       "level": "inference",
-      "tr": "Kullandığımız modelde Devrekani yaklaşık 32° kuzey enleminde. Modeller farklı sonuç veriyor: 32° ile 43° arası.",
-      "en": "In the model we use, Devrekani lies at about 32° north. Models give different results, from 32° to 43°."
+      "tr": "Kullandığımız modelde Devrekani yaklaşık 32° kuzey enleminde. Modeller farklı sonuç veriyor: 28° ile 43° arası.",
+      "en": "In the model we use, Devrekani lies at about 32° north. Models give different results, from 28° to 43°."
     },
     "climate": {
       "level": "inference",
@@ -346,7 +347,7 @@
       "en": "When a tooth from Devrekani was cut open, a new one was found inside. As it grew, it took the place of the old one. A diagram, not to scale."
     },
     "labels": [
-      { "tr": "Sivri diş ucu", "en": "Pointed tooth crown" },
+      { "tr": "Sivri diş tacı", "en": "Pointed tooth crown" },
       { "tr": "Kalın kök", "en": "Thick root" },
       { "tr": "Yeni büyüyen diş", "en": "New tooth growing" },
       { "tr": "Çene kemiği", "en": "Jawbone" }

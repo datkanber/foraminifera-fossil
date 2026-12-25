@@ -13,8 +13,10 @@ export default function Markers({ tour, state }) {
     let size = "";
     let top = 0; // points behind the site's menu bar do not count as visible
     let reach = []; // half the width of each label
+    const head = box.current.parentElement.querySelector(".vrg-head > div");
     return tour.onFrame(() => {
       const { clientWidth: w, clientHeight: h, children } = box.current;
+      const title = head.getBoundingClientRect().bottom - box.current.getBoundingClientRect().top;
       if (size !== `${w} ${h}`) {
         size = `${w} ${h}`;
         top = parseFloat(getComputedStyle(box.current).getPropertyValue("--top")) - 6;
@@ -24,7 +26,7 @@ export default function Markers({ tour, state }) {
         const at = tour.project(m.pos);
         const visible = at && at.x > 12 && at.y > top && at.x < w - 12 && at.y < h - 12;
         children[i].toggleAttribute("data-off", !visible);
-        children[i].toggleAttribute("data-high", visible && at.y < top + 130); // its label would lie on the title
+        children[i].toggleAttribute("data-high", visible && at.y < title + 72); // its label would lie under the title
         if (!at) return;
         // A point out of view waits at the edge: the browser scrolls to a button that gets the focus, however far away it is.
         const x = Math.min(w, Math.max(0, at.x));

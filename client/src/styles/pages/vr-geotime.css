@@ -204,12 +204,6 @@
   }
 }
 
-@media (max-height: 900px) {
-  .has-evidence .vrg-head .vrg-task { /* an open evidence card reaches up to it */
-    display: none;
-  }
-}
-
 .vrg-found {
   display: flex;
   flex-wrap: wrap;
@@ -230,9 +224,11 @@
 
 /* To the next point that was not opened yet, or to the question at the end. */
 .vrg-next {
+  flex: none;
   border: 0;
   color: #FFFFFF;
   font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
   pointer-events: auto;
 }
@@ -252,30 +248,29 @@
   background: #3A3A3E;
 }
 
+/* Where the card does not fit as a whole, the way on stays in sight, and the text fades out above it. */
+.vrg-onward {
+  position: sticky;
+  bottom: 0;
+  margin: 0 -20px;
+  padding: 14px 20px 20px;
+  background: linear-gradient(transparent, var(--panel) 14px);
+  pointer-events: none;
+}
+
 .vrg-evidence .vrg-next {
-  margin-top: 14px;
   padding: 7px 14px;
   border: 1px solid var(--line);
 }
 
-/* Small screens do not show the whole card at once: the way on stays in sight, and the text fades out above it. */
 @media (max-width: 640px), (max-height: 560px) {
-  .vrg-stage .vrg-evidence {
-    padding-bottom: 0;
-  }
-
   .vrg-onward {
-    position: sticky;
-    bottom: 0;
-    margin: 0 -20px;
     padding: 24px 20px 14px;
     background: linear-gradient(transparent, var(--panel) 22px);
-    pointer-events: none;
   }
 
   .vrg-evidence .vrg-next {
     width: 100%;
-    margin-top: 0;
     background: #2A2A2F;
   }
 }
@@ -570,7 +565,7 @@
   z-index: 2;
   width: min(410px, calc(100% - 2 * var(--edge)));
   max-height: calc(100% - var(--top) - var(--dock) - 12px);
-  padding: 18px 20px 20px;
+  padding: 18px 20px 0;
   overflow: auto;
   overscroll-behavior: contain;
   border: 1px solid var(--line);
@@ -791,6 +786,29 @@
   background: #4D1F28;
 }
 
+.vrg-again {
+  color: var(--soft);
+  font-size: 13.5px;
+}
+
+.vrg-again button {
+  display: block;
+  min-height: 44px;
+  margin-bottom: 6px;
+  padding: 9px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: transparent;
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.vrg-again button:hover {
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
 .vrg-sources {
   display: grid;
   gap: 6px;
@@ -1000,6 +1018,25 @@
   }
 }
 
+/* Beside the open scene card the twelve periods do not fit side by side: they scroll, as in a small window (see below). */
+@media (min-width: 1000px) and (max-width: 1439px) {
+  .has-card .vrg-eras {
+    margin-inline: calc(-1 * var(--edge));
+    padding: 0 var(--edge) 5px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .has-card .vrg-era {
+    flex: none;
+  }
+
+  .has-card .vrg-period {
+    flex: none;
+    width: 92px;
+  }
+}
+
 @media (max-width: 1180px) {
   .vrg-ends span:nth-child(2) {
     display: none;
@@ -1012,7 +1049,6 @@
     margin-inline: calc(-1 * var(--edge)) -92px;
     padding: 0 var(--edge) 5px;
     overflow-x: auto;
-    scroll-snap-type: x proximity;
     scrollbar-width: none;
   }
 
@@ -1023,7 +1059,6 @@
   .vrg-period {
     flex: none;
     width: 92px;
-    scroll-snap-align: center;
   }
 
   .vrg-dock {
@@ -1046,13 +1081,6 @@
   }
 
   .has-card :is(.vrg-tools, .vrg-pins, .vrg-pad, .vrg-dock) { /* the card lies on them */
-    visibility: hidden;
-  }
-}
-
-/* No room for title and evidence at the same time */
-@media (max-height: 780px) {
-  .has-evidence .vrg-head > div:first-child {
     visibility: hidden;
   }
 }
@@ -1131,10 +1159,6 @@
     max-height: 62%;
   }
 
-  .has-evidence .vrg-head > div:first-child {
-    visibility: visible;
-  }
-
   /* The card takes more than half of the picture: what it is about needs the rest. */
   .has-evidence .vrg-head :is(.vrg-period-name, h1, .vrg-when),
   .has-evidence .vrg-tools {
@@ -1150,6 +1174,10 @@
 @media (max-width: 340px) {
   .vrg-stage:has(.vrg-notice) .vrg-when {
     display: none;
+  }
+
+  .vrg-stage:has(.vrg-notice) .vrg-pin.is-go span { /* no room between the title and the hint */
+    visibility: hidden;
   }
 
   .vrg-notice { /* must end below the "next point" button */
@@ -1202,7 +1230,7 @@
 
   .vrg-stage:has(.vrg-notice) .vrg-head > div:first-child {
     display: grid;
-    grid-template-columns: auto auto;
+    grid-template-columns: auto max-content;
     column-gap: 18px;
   }
 
@@ -1210,6 +1238,16 @@
     grid-area: 1 / 2 / 3;
     align-self: center;
     margin: 0;
+  }
+
+  @media (min-width: 1000px) { /* beside the scene card there is room only below it */
+    .has-card:has(.vrg-notice) .vrg-head > div:first-child {
+      display: block;
+    }
+
+    .has-card:has(.vrg-notice) .vrg-found {
+      margin-top: 6px;
+    }
   }
 
   @media (max-width: 760px) { /* not even there: a smaller title makes room below it */

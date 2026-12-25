@@ -15,46 +15,43 @@
     "en": "Relate the distribution of living things to geography."
   },
   "map": { "time": 150, "then": [-36.5, 38.1], "now": [-109.3, 40.44] },
-  "thumb": [-52, 4, 56],
+  "thumb": [-63, 4, 54],
   "nodes": {
     "a": {
       "eye": [0, 0, 1.7],
-      "start": [-22, -7],
-      "narrow": [-50, -3],
-      "go": { "b": { "tr": "Irmağa, sauropodun yanına git", "en": "Walk to the river and the sauropod" } }
+      "start": [-22, -9],
+      "narrow": [-10, -6],
+      "go": {
+        "c": { "tr": "Çatlak çamura ve kemiklere", "en": "To the cracked mud and the bones" },
+        "d": { "tr": "Plakalı dinozora yaklaş", "en": "Closer to the plated dinosaur" }
+      }
     },
     "b": {
       "eye": [15, 19, 1.4],
-      "start": [-14, 6],
-      "go": { "a": { "tr": "Ayak izlerine dön", "en": "Back to the footprints" } }
+      "start": [-14, -4],
+      "go": { "c": { "tr": "Kemiklere dön", "en": "Back to the bones" } },
+      "narrow": [-14, -2]
+    },
+    "c": {
+      "eye": [6.5, 9.5, 1.6],
+      "start": [-50, -13],
+      "narrow": [-57, -14],
+      "go": {
+        "a": { "tr": "Başlangıç noktasına dön", "en": "Back to the starting point" },
+        "b": { "tr": "Irmağa, sauropodun yanına git", "en": "Walk to the river and the sauropod" }
+      }
+    },
+    "d": {
+      "eye": [-8.8, -2.6, 1.7],
+      "start": [-14, -6],
+      "go": { "a": { "tr": "Başlangıç noktasına dön", "en": "Back to the starting point" } }
     }
   },
   "spots": [
     {
-      "id": "theropod-track",
-      "node": "a",
-      "dir": [-116, -25, 3.6],
-      "level": "evidence",
-      "title": { "tr": "Üç parmaklı izler", "en": "Three-toed tracks" },
-      "sci": { "tr": "Teropod izi", "en": "Theropod tracks" },
-      "see": {
-        "tr": "Üç sivri parmaklı izler düzgün bir çizgide ilerliyor.",
-        "en": "Tracks with three pointed toes run in a straight line."
-      },
-      "proof": {
-        "tr": "Morrison Formasyonu’nda etçillerin de uzun boyunlu otçulların da ayak izleri var.",
-        "en": "The Morrison Formation holds tracks of both meat-eaters and long-necked plant-eaters."
-      },
-      "infer": {
-        "tr": "İki ayaklı bir etçil geçti. İz yaklaşık 50 cm; kalça yüksekliği kabaca bunun dört katı: 2 m.",
-        "en": "A two-legged meat-eater walked here. The print is about 50 cm long; the hip was roughly four times as high: 2 m."
-      },
-      "guess": { "tr": "İzlerin bu noktada olması ve yönü.", "en": "That the tracks lie at this spot, and their direction." }
-    },
-    {
       "id": "sauropod-track",
       "node": "a",
-      "at": [3.45, -1.05, 0],
+      "at": [2.25, 1.72, 0],
       "level": "evidence",
       "title": { "tr": "Yuvarlak, büyük izler", "en": "Large round tracks" },
       "sci": { "tr": "Sauropod izi", "en": "Sauropod tracks" },
@@ -69,28 +66,32 @@
       "infer": {
         "tr": "Dört ayak üzerinde yürüyen çok ağır bir otçul geçti.",
         "en": "A very heavy plant-eater walked here on four legs."
-      }
+      },
+      "guess": { "tr": "İzlerin bu noktada olması ve yönü.", "en": "That the tracks lie at this spot, and their direction." }
     },
     {
-      "id": "stegosaurus",
+      "id": "allosaurus",
       "node": "a",
-      "at": [-10.2, 7.6, 2.9],
+      "at": [-2.3, 13.9, 2.1],
       "level": "evidence",
-      "title": { "tr": "*Stegosaurus*", "en": "*Stegosaurus*" },
-      "sci": { "tr": "Plakalı otçul dinozor", "en": "Plated plant-eating dinosaur" },
+      "title": { "tr": "*Allosaurus*", "en": "*Allosaurus*" },
+      "sci": { "tr": "Büyük etçil dinozor", "en": "Large meat-eating dinosaur" },
       "see": {
-        "tr": "Sırtında plakalar, kuyruğunda dört diken var.",
-        "en": "It has plates on its back and four spikes on its tail."
+        "tr": "Arka ayakları üzerinde duruyor. Kolları kısa, kuyruğu uzun ve gergin.",
+        "en": "It stands on its hind legs. Its arms are short, its tail is long and stiff."
       },
       "proof": {
-        "tr": "Kemikleri Dinozor Ulusal Anıtı’nda *Allosaurus* ve sauropodlarla aynı yerde bulundu.",
-        "en": "Its bones were found at Dinosaur National Monument together with *Allosaurus* and sauropods."
+        "tr": "Morrison Formasyonu’nda en sık bulunan etçil dinozordur.",
+        "en": "It is the meat-eating dinosaur found most often in the Morrison Formation."
       },
       "infer": {
-        "tr": "Dikenler savunmaya yarıyordu. Plakaların görevi hâlâ tartışılıyor.",
-        "en": "The spikes were for defence. What the plates were for is still debated."
+        "tr": "Boyu 9 metreyi aşabiliyordu. Keskin dişleri ve kanca gibi pençeleri etle beslendiğini gösterir.",
+        "en": "It could grow longer than 9 metres. Its sharp teeth and hooked claws show that it ate meat."
       },
-      "guess": { "tr": "Derisinin ve plakalarının rengi.", "en": "The colour of its skin and plates." }
+      "guess": {
+        "tr": "Derisinin rengi, çizgileri ve *Stegosaurus*’a bu kadar yakın durması.",
+        "en": "The colour and stripes of its skin, and that it stands so close to *Stegosaurus*."
+      }
     },
     {
       "id": "no-grass",
@@ -113,19 +114,65 @@
       }
     },
     {
+      "id": "bitten-bones",
+      "node": "c",
+      "at": [9.14, 9.52, 0.12],
+      "level": "evidence",
+      "title": { "tr": "Isırılmış kemikler", "en": "Bitten bones" },
+      "sci": { "tr": "Diş izi", "en": "Bite marks" },
+      "see": {
+        "tr": "Kumda kaburgalar, omurlar ve büyük bir bacak kemiği var. Bacak kemiğinde yan yana çizikler görülüyor.",
+        "en": "Ribs, vertebrae and a large leg bone lie in the sand. The leg bone has scratches side by side."
+      },
+      "proof": {
+        "tr": "Colorado’daki Mygatt-Moore kazı alanında incelenen 2.368 fosilin 684’ünde etçil dinozor dişlerinin izi var.",
+        "en": "At the Mygatt-Moore Quarry in Colorado, 684 of the 2,368 fossils studied carry tooth marks of meat-eating dinosaurs."
+      },
+      "infer": {
+        "tr": "Leşler hemen gömülmemiş. Hem etli hem az etli parçalar ısırılmış: kimi etçil leşe erken, kimi geç ulaşmış.",
+        "en": "The carcasses were not buried at once. Both meaty and poor parts were bitten: some meat-eaters came early, some late."
+      },
+      "guess": { "tr": "Kemiklerin burada ve bu düzende yatması.", "en": "That the bones lie here and in this arrangement." }
+    },
+    {
+      "id": "mud-cracks",
+      "node": "c",
+      "at": [4.45, 11.8, -0.05],
+      "level": "evidence",
+      "title": { "tr": "Çatlamış çamur", "en": "Cracked mud" },
+      "sci": { "tr": "Kuruma çatlakları", "en": "Desiccation cracks" },
+      "see": {
+        "tr": "Çamur kuruyup çokgen parçalara ayrılmış. Parçaların arasında derin yarıklar var.",
+        "en": "The mud has dried and split into polygons. Deep gaps run between them."
+      },
+      "proof": {
+        "tr": "Colorado’da ırmak kumtaşının altında, bir sauropod iziyle birlikte çamur çatlaklarının kalıpları korunmuş.",
+        "en": "In Colorado, casts of mud cracks are preserved under river sandstone, together with a sauropod footprint."
+      },
+      "infer": {
+        "tr": "Islak çamur kururken büzülür ve çatlar. Demek ki zemin önce ıslaktı, sonra kurudu.",
+        "en": "Wet mud shrinks and cracks as it dries. So the ground was wet first and dried out later."
+      },
+      "guess": { "tr": "Bu çukurun yeri ve biçimi.", "en": "The place and shape of this hollow." }
+    },
+    {
       "id": "sauropod",
       "node": "b",
       "at": [11.5, 27, 3.6],
+      "side": "left",
       "level": "evidence",
       "title": { "tr": "Uzun boyunlu otçul", "en": "Long-necked plant-eater" },
       "sci": { "tr": "*Diplodocus* tipi sauropod", "en": "*Diplodocus*-type sauropod" },
-      "see": { "tr": "Boynu ve kuyruğu gövdesinden uzun.", "en": "Its neck and tail are longer than its body." },
+      "see": {
+        "tr": "Uzun kuyruğu ucuna doğru inceliyor. Sola bak: boynu senden uzağa uzandığı için kısa görünüyor.",
+        "en": "Its long tail gets thinner towards the tip. Look left: its neck points away from you, so it looks short."
+      },
       "proof": {
         "tr": "Dinozor Ulusal Anıtı’nda *Diplodocus*, *Apatosaurus* ve *Camarasaurus* kemikleri bulundu.",
         "en": "Bones of *Diplodocus*, *Apatosaurus* and *Camarasaurus* were found at Dinosaur National Monument."
       },
       "infer": {
-        "tr": "Uzun boynuyla az adım atıp geniş bir alandan beslenebiliyordu.",
+        "tr": "Uzun boynu sayesinde az adım atarak geniş bir alandan beslenebiliyordu.",
         "en": "With its long neck it could feed over a wide area while taking few steps."
       },
       "guess": { "tr": "Derisinin rengi ve boynunun duruşu.", "en": "The colour of its skin and the pose of its neck." }
@@ -139,14 +186,77 @@
       "sci": { "tr": "Kum seti", "en": "Sand bar" },
       "see": { "tr": "Irmak kıyısında kum ve çamur birikiyor.", "en": "Sand and mud build up along the river." },
       "proof": {
-        "tr": "Dinozor Ulusal Anıtı’nın kaya duvarında 1.500’den fazla kemik, ırmak kumtaşının içinde karışık duruyor.",
-        "en": "In the rock wall of Dinosaur National Monument, more than 1,500 bones lie mixed in river sandstone."
+        "tr": "Dinozor Ulusal Anıtı’nın kaya duvarında 1.500’den fazla kemik ırmak kumtaşının içinde. Kimi iskelet dağılmış, kimi bütüne yakın.",
+        "en": "The rock wall of Dinosaur National Monument holds more than 1,500 bones in river sandstone. Some skeletons are scattered, some nearly whole."
       },
       "infer": {
         "tr": "Taşkınlar leşleri ve kemikleri taşıdı, kum setlerinde biriktirdi.",
         "en": "Floods carried carcasses and bones and dropped them on sand bars."
       },
       "guess": { "tr": "Ağaçların yeri ve sıklığı.", "en": "The place and number of the trees." }
+    },
+    {
+      "id": "conifer-log",
+      "node": "b",
+      "at": [19.2, 16.9, 0.55],
+      "level": "evidence",
+      "title": { "tr": "Devrilmiş kozalaklı ağaç", "en": "Fallen conifer" },
+      "sci": { "tr": "*Agathoxylon hoodii*", "en": "*Agathoxylon hoodii*" },
+      "see": {
+        "tr": "Uzun bir gövde yerde yatıyor. Dallarından yalnız kısa parçalar kalmış.",
+        "en": "A long trunk lies on the ground. Only short stubs of its branches are left."
+      },
+      "proof": {
+        "tr": "Dinozor Ulusal Anıtı’nın yakınında taşlaşmış gövdeler bulundu. En uzunu 11 metre.",
+        "en": "Petrified trunks were found near Dinosaur National Monument. The longest measures 11 metres."
+      },
+      "infer": {
+        "tr": "Gövdenin kalınlığından yaşayan ağacın en az 28 metre olduğu hesaplandı. Bu ağaçlar günümüzdeki arokaryaların akrabasıdır.",
+        "en": "From the thickness of the trunk, the living tree was at least 28 metres tall. These trees are relatives of today’s araucarias."
+      },
+      "guess": { "tr": "Gövdeyi buraya bir taşkının bırakmış olması.", "en": "That a flood left the trunk here." }
+    },
+    {
+      "id": "stegosaurus",
+      "node": "d",
+      "at": [-10.3, 5.4, 2.1],
+      "level": "evidence",
+      "title": { "tr": "*Stegosaurus*", "en": "*Stegosaurus*" },
+      "sci": { "tr": "Plakalı otçul dinozor", "en": "Plated plant-eating dinosaur" },
+      "see": {
+        "tr": "Sırtında plakalar var. Sola bak: kuyruğunun ucunda dört diken duruyor.",
+        "en": "It has plates on its back. Look left: four spikes stand at the end of its tail."
+      },
+      "proof": {
+        "tr": "Kemikleri Dinozor Ulusal Anıtı’nda *Allosaurus* ile aynı yerde bulundu. Portekiz’de de bir *Stegosaurus* iskeletinin parçaları çıktı.",
+        "en": "Its bones were found at Dinosaur National Monument together with *Allosaurus*. Parts of a *Stegosaurus* skeleton also came from Portugal."
+      },
+      "infer": {
+        "tr": "Atlantik o zaman dardı. Hayvanlar ara sıra bir yakadan ötekine geçebilmiş olmalı. Sırttaki plakaların görevi hâlâ tartışılıyor.",
+        "en": "The Atlantic was narrow then. Animals must have been able to cross between its two sides at times. What the plates were for is still debated."
+      },
+      "guess": { "tr": "Derisinin ve plakalarının rengi.", "en": "The colour of its skin and plates." }
+    },
+    {
+      "id": "theropod-track",
+      "node": "d",
+      "level": "evidence",
+      "title": { "tr": "Üç parmaklı izler", "en": "Three-toed tracks" },
+      "sci": { "tr": "Teropod izi", "en": "Theropod tracks" },
+      "see": {
+        "tr": "Üç sivri parmaklı izler düzgün bir çizgide ilerliyor.",
+        "en": "Tracks with three pointed toes run in a straight line."
+      },
+      "proof": {
+        "tr": "Morrison Formasyonu’nda etçillerin de uzun boyunlu otçulların da ayak izleri var.",
+        "en": "The Morrison Formation holds tracks of both meat-eaters and long-necked plant-eaters."
+      },
+      "infer": {
+        "tr": "İki ayaklı bir etçil geçti. İz yaklaşık 50 cm; kalça yüksekliği kabaca bunun dört katı: 2 m.",
+        "en": "A two-legged meat-eater walked here. The print is about 50 cm long; the hip was roughly four times as high: 2 m."
+      },
+      "guess": { "tr": "İzlerin bu noktada olması ve yönü.", "en": "That the tracks lie at this spot, and their direction." },
+      "at": [-7.37, -3.62, 0]
     }
   ],
   "card": {
@@ -157,8 +267,8 @@
     },
     "continents": {
       "level": "inference",
-      "tr": "Orta Atlantik dar bir okyanustu. Kullandığımız modelde bölge yaklaşık 38° kuzey enleminde. Başka modeller 27–38° arasında sonuç veriyor.",
-      "en": "The Central Atlantic was a narrow ocean. In the model we use, the area lies at about 38° north. Other models give 27–38°."
+      "tr": "Orta Atlantik dar bir okyanustu. Kullandığımız modelde bölge yaklaşık 38° kuzey enleminde. Modeller farklı sonuç veriyor: 27–38° arası.",
+      "en": "The Central Atlantic was a narrow ocean. In the model we use, the area lies at about 38° north. Models give different results: 27–38°."
     },
     "climate": {
       "level": "inference",
@@ -172,18 +282,18 @@
     },
     "plants": {
       "level": "evidence",
-      "tr": "Kozalaklılar, ginkgolar, sikaslar, eğreltiler, atkuyrukları. Çim ve çiçek yok.",
-      "en": "Conifers, ginkgos, cycads, ferns and horsetails. No grass and no flowers."
+      "tr": "Kozalaklılar, ginkgolar, sikaslar, eğreltiler, atkuyrukları. Genel kabul gören çim veya çiçek fosili yok.",
+      "en": "Conifers, ginkgos, cycads, ferns and horsetails. There is no generally accepted fossil of grass or flowers."
     },
     "animals": {
       "level": "evidence",
-      "tr": "*Allosaurus*, *Stegosaurus*, *Camarasaurus*, *Apatosaurus* ve *Diplodocus* aynı yerde bulundu.",
-      "en": "*Allosaurus*, *Stegosaurus*, *Camarasaurus*, *Apatosaurus* and *Diplodocus* were found at the same site."
+      "tr": "*Allosaurus*, *Stegosaurus*, *Camarasaurus*, *Apatosaurus* ve *Diplodocus* aynı yerde bulundu. İlk ikisinin fosilleri Atlantik’in öbür yakasında, Portekiz’de de var.",
+      "en": "*Allosaurus*, *Stegosaurus*, *Camarasaurus*, *Apatosaurus* and *Diplodocus* were found at the same site. Fossils of the first two also occur across the Atlantic, in Portugal."
     },
     "change": {
       "level": "evidence",
-      "tr": "Sauropodlar karada yaşamış en büyük hayvanlar arasına girdi. İlk kuşlar da Geç Jura’da ortaya çıktı.",
-      "en": "Sauropods became some of the largest animals ever to live on land. The first birds also appeared in the Late Jurassic."
+      "tr": "Büyük dinozorlar ve kozalaklı ormanlar yaygındı. Büyük kıta Pangea parçalanıyor, kıtalar birbirinden ayrılıyordu. Bilinen en eski kuşlar da Jura’dan.",
+      "en": "Large dinosaurs and conifer forests were widespread. The great continent Pangaea was breaking up and the continents moved apart. The oldest known birds are also Jurassic."
     },
     "turkiye": {
       "level": "evidence",
@@ -206,18 +316,18 @@
   },
   "quiz": {
     "q": {
-      "tr": "Irmak kumtaşında farklı hayvanların yüzlerce kemiği karışık duruyor. En olası açıklama hangisi?",
-      "en": "Hundreds of bones of different animals lie mixed in river sandstone. Which explanation is most likely?"
+      "tr": "Sahne kartındaki küreye bak. *Allosaurus* ve *Stegosaurus* fosilleri neden hem ABD’de hem Portekiz’de bulunuyor?",
+      "en": "Look at the globe in the scene card. Why are fossils of *Allosaurus* and *Stegosaurus* found both in the USA and in Portugal?"
     },
     "options": [
-      { "tr": "Hepsi burada, aynı anda öldü", "en": "They all died here at the same moment" },
-      { "tr": "Kemikleri insanlar topladı", "en": "People gathered the bones" },
-      { "tr": "Irmak kemikleri taşıyıp biriktirdi", "en": "The river carried the bones and piled them up" }
+      { "tr": "İki kıyı o zaman birbirine yakındı", "en": "The two coasts lay close together then" },
+      { "tr": "Okyanusu yüzerek geçtiler", "en": "They swam across the ocean" },
+      { "tr": "Dünyanın her yerinde yaşıyorlardı", "en": "They lived everywhere on Earth" }
     ],
-    "right": 2,
+    "right": 0,
     "why": {
-      "tr": "Karışık kemikler ve ırmak kumu taşınmayı gösterir. Kimi iskelet dağılmış, kimi bütün: aynı anda ölmemişler. İnsanlar çok daha sonra ortaya çıktı.",
-      "en": "Mixed bones in river sand show transport. Some skeletons are scattered, some whole, so the animals did not die at once. Humans appeared much later."
+      "tr": "Geç Jura’da Atlantik dardı; hayvanlar ara sıra bir yakadan ötekine geçebilmiş olmalı. Geniş bir okyanusu yüzerek aşamazlardı. Dünyanın her yerinden fosilleri de bilinmiyor.",
+      "en": "In the Late Jurassic the Atlantic was narrow, so animals must have crossed now and then. They could not swim a wide ocean, and their fossils are not known from everywhere."
     }
   },
   "sources": [
@@ -225,7 +335,6 @@
       "title": "U.S. National Park Service, Morrison Formation",
       "url": "https://www.nps.gov/dino/learn/nature/morrison-formation.htm"
     },
-    { "title": "Turner & Peterson 2004, Sedimentary Geology", "url": "https://pubs.usgs.gov/publication/70027121" },
     {
       "title": "Foster & Lockley 2006, NMMNHS Bulletin 36",
       "url": "https://npshistory.com/publications/colm/nmmnhs-36-2006-203.pdf"
@@ -233,6 +342,8 @@
     {
       "title": "Akkemik et al. 2022, Acta Palaeontologica Polonica",
       "url": "https://app.pan.pl/article/item/app009622021.html"
-    }
+    },
+    { "title": "Drumheller et al. 2020, PLOS ONE", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7252595" },
+    { "title": "Escaso et al. 2007, Naturwissenschaften 94", "url": "https://doi.org/10.1007/s00114-006-0209-8" }
   ]
 }

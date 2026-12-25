@@ -1,0 +1,377 @@
+{
+  "id": "permian",
+  "age": 259,
+  "color": "#FF9380",
+  "title": { "tr": "İki floranın kıyısı", "en": "Where two floras met" },
+  "when": { "tr": "265–255 milyon yıl önce", "en": "265–255 million years ago" },
+  "where": { "tr": "Hazro, Diyarbakır", "en": "Hazro, Diyarbakır, Türkiye" },
+  "epoch": { "tr": "Guadalupiyen veya Lopingiyen epoku", "en": "Guadalupian or Lopingian Epoch" },
+  "task": {
+    "tr": "Yaprakları karşılaştır ve hangi bitkinin nereden bilindiğini bul.",
+    "en": "Compare the leaves and find out where each plant is known from."
+  },
+  "goal": {
+    "tr": "Bitki fosillerinin kıtaların eski yerleri hakkında ne söylediğini anlamak.",
+    "en": "Understand what plant fossils tell about where the continents were."
+  },
+  "notice": {
+    "tr": "Burada on kat küçüldün: 15 santimetrelik bir yaprak senin boyunda görünür.",
+    "en": "You are ten times smaller here: a leaf 15 centimetres long looks as tall as you."
+  },
+  "map": { "time": 259, "then": [44.9, -12.3], "now": [40.78, 38.25] },
+  "thumb": [2, -12, 60],
+  "nodes": {
+    "a": {
+      "eye": [0, 0, 1.939],
+      "start": [4, -13],
+      "narrow": [1, -18],
+      "go": {
+        "d": { "tr": "Sel yatağına in", "en": "Down into the gully" },
+        "c": { "tr": "Su birikintisine yürü", "en": "Walk to the pool" }
+      }
+    },
+    "b": {
+      "eye": [12.5, 11.2, -2.048],
+      "start": [-64, -8],
+      "narrow": [-76, -12],
+      "go": { "d": { "tr": "Sel yatağına gir", "en": "Up into the gully" } }
+    },
+    "c": {
+      "eye": [3.5, -5.3, 1.972],
+      "start": [22, -15],
+      "narrow": [36, -4],
+      "go": { "a": { "tr": "Yaprakların yanına dön", "en": "Back to the two leaves" } }
+    },
+    "d": {
+      "eye": [6.95, 6.25, -0.14],
+      "start": [-68, 3],
+      "narrow": [-46, -6],
+      "go": {
+        "a": { "tr": "Ormanın içine çık", "en": "Up into the thicket" },
+        "b": { "tr": "Deniz kıyısına in", "en": "Down to the sea shore" }
+      }
+    }
+  },
+  "spots": [
+    {
+      "id": "two-leaves",
+      "node": "a",
+      "dir": [2, -19, 3.1],
+      "level": "evidence",
+      "title": { "tr": "İki dünyanın yaprağı", "en": "Leaves of two worlds" },
+      "sci": { "tr": "*Glossopteris*, *Bicoemplectopteris*", "en": "*Glossopteris*, *Bicoemplectopteris*" },
+      "see": {
+        "tr": "Öndeki yaprak dar, damarları ağ gibi. Arkadaki yaprak geniş, yan damarları belirgin.",
+        "en": "The front leaf is narrow, with a net of veins. The leaf behind is broad, with strong side veins."
+      },
+      "proof": {
+        "tr": "İki yaprağın fosili de Hazro’nun kömürlü katmanlarında bulundu. Dil biçimli yapraktan yaklaşık 30 örnek toplandı.",
+        "en": "Fossils of both leaves were found in the coal-bearing layers of Hazro. About 30 specimens of the tongue-shaped leaf were collected."
+      },
+      "infer": {
+        "tr": "*Glossopteris* bugün ayrı duran güney kıtalarında bulunuyor: o zaman bitişiktiler. Geniş yaprak Doğu Asya’dan. İki bitki dünyası burada karışıyordu.",
+        "en": "*Glossopteris* is found on southern continents that are apart today: they were joined then. The broad leaf is East Asian. Two plant worlds mixed here."
+      },
+      "guess": {
+        "tr": "İki yaprağın yan yana düşmesi ve yeşil renkleri.",
+        "en": "That the two leaves fell side by side, and their green colour."
+      }
+    },
+    {
+      "id": "glossopteris",
+      "node": "a",
+      "at": [-1.95, 4.4, 2.5],
+      "level": "inference",
+      "title": { "tr": "Dil yapraklı fidan", "en": "Tongue-leaf sapling" },
+      "sci": { "tr": "*Glossopteris*", "en": "*Glossopteris*" },
+      "see": { "tr": "İnce gövdede uzun yapraklar demetler hâlinde.", "en": "Long leaves grow in tufts on a thin stem." },
+      "proof": {
+        "tr": "Hazro’da yalnızca tek tek yapraklar bulundu; gövde ya da dal bilinmiyor. En geniş yaprak 4 santimetre.",
+        "en": "Only single leaves were found at Hazro; no stem or branch is known. The widest leaf measures 4 centimetres."
+      },
+      "infer": {
+        "tr": "Antarktika fosilleri *Glossopteris*’in 30 metreye varabilen ağaçlar olduğunu düşündürüyor. Hazro bitkisi de odunlu olabilir.",
+        "en": "Fossils from Antarctica suggest that *Glossopteris* could be trees up to 30 metres tall. The Hazro plant may have been woody too."
+      },
+      "guess": {
+        "tr": "Hazro bitkisinin boyu, gövdesi ve yaprakların dizilişi.",
+        "en": "The height and stem of the Hazro plant, and how its leaves were arranged."
+      }
+    },
+    {
+      "id": "tree-fern",
+      "node": "a",
+      "at": [2.95, 5.6, 2.5],
+      "level": "evidence",
+      "title": { "tr": "Eğrelti ağacı", "en": "Tree fern" },
+      "sci": { "tr": "*Pecopteris*", "en": "*Pecopteris*" },
+      "see": {
+        "tr": "Kalın gövde lifli köklerle kaplı. Yukarı bak: tepesinde büyük, parçalı yapraklar açılıyor.",
+        "en": "Stringy roots cover the thick trunk. Look up: large divided leaves spread from its top."
+      },
+      "proof": {
+        "tr": "Hazro’dan birkaç *Pecopteris* türünün yaprak parçaları biliniyor. Çin’de aynı cinsin yaprakları gövdeye bağlı bulundu.",
+        "en": "Leaf pieces of several *Pecopteris* species are known from Hazro. In China, leaves of this genus were found attached to stems."
+      },
+      "infer": {
+        "tr": "Eğreltiler su ister ve sporla çoğalır. Birkaç türün bir arada bulunması nemli bir ortama uyar.",
+        "en": "Ferns need water and spread by spores. Several species together fit a humid place."
+      },
+      "guess": { "tr": "Hazro’daki gövdenin boyu ve görünüşü.", "en": "The height and look of the trunk at Hazro." }
+    },
+    {
+      "id": "lobatannularia",
+      "node": "c",
+      "at": [5.75, -2.65, 2.2],
+      "level": "evidence",
+      "title": { "tr": "Atkuyruğu akrabası", "en": "Horsetail relative" },
+      "sci": { "tr": "*Lobatannularia heianensis*", "en": "*Lobatannularia heianensis*" },
+      "see": {
+        "tr": "Gövde boğumlu ve suyun içinde. Her boğumda yapraklar iki yelpaze oluşturuyor.",
+        "en": "The jointed stem stands in the water. At each joint the leaves form two fans."
+      },
+      "proof": {
+        "tr": "Bu türün yaprakları Hazro’da bulundu. Halkadaki iki boşluk bu cinsi tanıtır.",
+        "en": "Leaves of this species were found at Hazro. The two gaps in each ring identify this genus."
+      },
+      "infer": {
+        "tr": "Aynı cins Çin, Kore ve Japonya’dan da biliniyor. Hazro bitkilerinin çoğu Doğu Asya florasına benziyor.",
+        "en": "The same genus is known from China, Korea and Japan. Most plants of Hazro resemble the East Asian flora."
+      },
+      "guess": { "tr": "Suyun içinde büyümesi ve bitkinin boyu.", "en": "That it grew in the water, and how tall it was." }
+    },
+    {
+      "id": "amphibian",
+      "node": "c",
+      "dir": [-1, -28.5, 3.2],
+      "level": "evidence",
+      "title": { "tr": "Küçük bir amfibi", "en": "A small amphibian" },
+      "sci": { "tr": "Branchiosauridae", "en": "Branchiosauridae" },
+      "see": {
+        "tr": "Su kıyısında yassı başlı, dört bacaklı bir hayvan duruyor.",
+        "en": "An animal with a flat head and four legs rests at the edge of the pool."
+      },
+      "proof": {
+        "tr": "Hazro’da başının bir bölümü, ön bacağı ve omurgası kalmış bir iskelet bulundu. Türkiye’nin Permiyen kayaçlarından bildirilen ilk temnospondil.",
+        "en": "A skeleton with part of the skull, a front leg and the backbone was found at Hazro. It is the first temnospondyl reported from Türkiye’s Permian."
+      },
+      "infer": {
+        "tr": "Temnospondiller eski bir amfibi grubudur. Yakın akrabalarının çoğu Avrupa’da bulundu: grup, Pangea üzerinden buraya yayılmış olabilir.",
+        "en": "Temnospondyls were an early group of amphibians. Most of its close relatives are from Europe: they may have spread here across Pangaea."
+      },
+      "guess": {
+        "tr": "Kuyruğu, rengi ve bitkilerin yanında olması. İskelet onlardan biraz daha yaşlı.",
+        "en": "Its tail, its colour, and that it lived beside the plants. It is slightly older."
+      }
+    },
+    {
+      "id": "climber",
+      "node": "d",
+      "dir": [-55.5, 20, 1.9],
+      "level": "inference",
+      "title": { "tr": "Tırmanan bitki", "en": "A climbing plant" },
+      "sci": { "tr": "Gigantopterid", "en": "Gigantopterid" },
+      "see": {
+        "tr": "Geniş, belirgin damarlı yapraklar sarkıyor. Sola ve yukarı bak: eğrelti ağacının gövdesini sarıyorlar.",
+        "en": "Broad leaves with strong veins hang down. Look up to the left: they surround the trunk of the tree fern."
+      },
+      "proof": {
+        "tr": "Hazro’da bu gruptan *Bicoemplectopteris hallei* yaprakları var. Çin’de akrabaları, *Pecopteris* gövdelerine sarılı ve kancalı bulundu.",
+        "en": "Leaves of *Bicoemplectopteris hallei*, from this group, occur at Hazro. In China its relatives were found with hooks, wound around *Pecopteris* stems."
+      },
+      "infer": {
+        "tr": "Hazro bitkisi de ışığa ulaşmak için tırmanıyor olabilir.",
+        "en": "The Hazro plant may also have climbed to reach the light."
+      },
+      "guess": {
+        "tr": "Hazro bitkisinin tırmanması. Orada yalnızca yaprakları bulundu.",
+        "en": "That the Hazro plant climbed. Only its leaves were found there."
+      }
+    },
+    {
+      "id": "leaf-beds",
+      "node": "d",
+      "dir": [-45, -11, 2],
+      "side": "left",
+      "level": "evidence",
+      "title": { "tr": "Yapraklı katmanlar", "en": "Leaf-bearing layers" },
+      "sci": { "tr": "Bitki izli çamurtaşı", "en": "Mudstone with plant fossils" },
+      "see": {
+        "tr": "Çamur duvarında ince, koyu çizgiler var. Çizgilerden kahverengi yapraklar çıkıyor.",
+        "en": "Thin dark lines run through the wall of mud. Brown leaves stick out of them."
+      },
+      "proof": {
+        "tr": "Hazro’da *Glossopteris* yaprakları üç ayrı katmanda bulundu.",
+        "en": "At Hazro, *Glossopteris* leaves were found in three separate layers."
+      },
+      "infer": {
+        "tr": "Yapraklar bir kez değil, tekrar tekrar gömüldü. İnce çamur onları hızla örtünce damarları bile korundu.",
+        "en": "Leaves were buried again and again, not just once. Where fine mud covered them quickly, even their veins survived."
+      },
+      "guess": {
+        "tr": "Sel yatağının biçimi ve katmanların kalınlığı.",
+        "en": "The shape of the gully and the thickness of the layers."
+      }
+    },
+    {
+      "id": "coal",
+      "node": "b",
+      "dir": [-91, -9, 3.2],
+      "level": "evidence",
+      "title": { "tr": "Kömür olacak katman", "en": "A layer that will be coal" },
+      "sci": { "tr": "Turba", "en": "Peat" },
+      "see": {
+        "tr": "Açık renkli çamurların altında kalın, koyu kahverengi bir kuşak var.",
+        "en": "A thick, dark brown band lies below pale mud."
+      },
+      "proof": {
+        "tr": "Hazro’da killi ve kumlu kayaçların arasında kömür damarları var. En alttaki damar yer yer 1,9 metreyi buluyor.",
+        "en": "At Hazro, coal seams lie between clayey and sandy rocks. The lowest seam reaches 1.9 metres in places."
+      },
+      "infer": {
+        "tr": "Bitki kalıntıları ıslak zeminde birikip turba oldu. Turba gömülünce ısı ve basınçla kömüre dönüştü.",
+        "en": "Plant remains piled up on wet ground and became peat. Once buried, heat and pressure turned the peat into coal."
+      },
+      "guess": {
+        "tr": "Bu kıyının dikliği ve kuşağın burada görünen kalınlığı.",
+        "en": "How steep this bank is, and how thick the band looks here."
+      }
+    },
+    {
+      "id": "slab",
+      "node": "b",
+      "dir": [-77.5, -17, 3.3],
+      "side": "left",
+      "level": "evidence",
+      "title": { "tr": "Yaprak taşa geçince", "en": "A leaf turned fossil" },
+      "sci": { "tr": "Yaprak izi", "en": "Leaf impression" },
+      "see": {
+        "tr": "Gri bir levhanın üstünde iki koyu yaprak var. Orta damarları açık renkli.",
+        "en": "Two dark leaves lie on a grey slab. Their midribs are pale."
+      },
+      "proof": {
+        "tr": "Hazro’daki *Glossopteris* fosilleri böyle yassı izlerdir. Bitkinin dış zarı korunmadı.",
+        "en": "The *Glossopteris* fossils of Hazro are flat impressions like these. The outer skin of the leaf was not preserved."
+      },
+      "infer": {
+        "tr": "Araştırmacılar türü bu izdeki damar ağından ve orta damardan tanıdı.",
+        "en": "Researchers identified the plant from the net of veins and the midrib in the impression."
+      },
+      "guess": { "tr": "Levhanın kendisi ve yaprakların dizilişi.", "en": "The slab itself and how the leaves lie on it." }
+    },
+    {
+      "id": "lime-algae",
+      "node": "b",
+      "dir": [49, -39, 2.2],
+      "level": "evidence",
+      "title": { "tr": "Boncuk dizisi gibi alg", "en": "Algae like strings of beads" },
+      "sci": { "tr": "*Mizzia*", "en": "*Mizzia*" },
+      "see": {
+        "tr": "Açık renkli çamurda beyaz boncuklardan dallar yatıyor. Hemen ötede sığ deniz var.",
+        "en": "Branches of white beads lie on the pale mud. The shallow sea begins just beyond."
+      },
+      "proof": {
+        "tr": "Hazro’daki Permiyen kireçtaşlarında *Mizzia* ve başka kireçli algler bulundu. Kireçtaşları ile kömürlü katmanlar sırayla tekrarlanıyor.",
+        "en": "*Mizzia* and other lime-forming algae were found in the Permian limestones of Hazro. The limestones alternate with coal-bearing layers."
+      },
+      "infer": {
+        "tr": "Bu algler ışıklı, sığ denizde yaşadı. Deniz bu kıyıyı birkaç kez bastı, sonra çekildi.",
+        "en": "These algae lived in shallow, sunlit sea. The sea flooded this coast several times and withdrew again."
+      },
+      "guess": {
+        "tr": "Alglerin bütün hâli, karaya vurması ve uzakta suda duran bitkiler.",
+        "en": "The look of whole algae, their washing ashore, the plants far off in the water."
+      }
+    }
+  ],
+  "card": {
+    "date": {
+      "level": "inference",
+      "tr": "Orta–Geç Permiyen, yaklaşık 265–255 milyon yıl önce. Kömürlü kayaçlar Gomaniibrik Formasyonu’ndan; yaşları hâlâ tartışılıyor.",
+      "en": "Middle to Late Permian, about 265–255 million years ago. The coal-bearing rocks belong to the Gomaniibrik Formation; their age is still debated."
+    },
+    "continents": {
+      "level": "inference",
+      "tr": "Kullandığımız modelde Hazro yaklaşık 12° güney enleminde, Arabistan levhasının kuzey kenarında. Modeller farklı sonuç veriyor.",
+      "en": "In the model we use, Hazro lies at about 12° south, on the northern edge of the Arabian plate. Models give different results."
+    },
+    "climate": {
+      "level": "inference",
+      "tr": "Bitkiler ve kömür, Ekvator kuşağında sıcak ve nemli bir kıyıyı gösteriyor.",
+      "en": "The plants and the coal point to a warm, humid coast in the equatorial belt."
+    },
+    "land": {
+      "level": "evidence",
+      "tr": "Alçak kıyı ovası ve sığ deniz sırayla yer değiştirdi. Bugün kumtaşı, kiltaşı, kömür ve kireçtaşı.",
+      "en": "A low coastal plain and a shallow sea took turns. Today: sandstone, claystone, coal and limestone."
+    },
+    "plants": {
+      "level": "evidence",
+      "tr": "Çoğu Doğu Asya florasına benziyor: eğreltiler, *Lobatannularia*, büyük yapraklı gigantopteridler. Güneyden gelen *Glossopteris* de var.",
+      "en": "Most resemble the East Asian flora: ferns, *Lobatannularia*, large-leaved gigantopterids. *Glossopteris* from the south grew here too."
+    },
+    "animals": {
+      "level": "evidence",
+      "tr": "Hazro’dan küçük bir amfibi iskeleti biliniyor. Denizde salyangozlar ve dallıbacaklılar, ayrıca hayvan olmayan tek hücreli foraminiferler yaşadı.",
+      "en": "One small amphibian skeleton is known from Hazro. Snails and brachiopods lived in the sea, and so did foraminifera: single-celled organisms, not animals."
+    },
+    "change": {
+      "level": "inference",
+      "tr": "Kıtaların çoğu Pangea’da birleşti; geniş iç bölgeler kuraktı, bu kıyı ise nemli. Permiyen, bilinen en büyük kitlesel yok oluşla bitti.",
+      "en": "Most continents had joined as Pangaea; its wide interior was dry, but this coast was humid. The Permian ended with the largest known mass extinction."
+    },
+    "turkiye": {
+      "level": "evidence",
+      "tr": "Bu sahne Türkiye’den. Toroslarda, örneğin Antalya’daki Çürük Dağ’da ve Konya’nın Taşkent ilçesinde, bol fosilli Permiyen kireçtaşları görülür.",
+      "en": "This scene is in Türkiye. In the Taurus Mountains, for example at Çürük Dağ in Antalya and at Taşkent in Konya, there are Permian limestones rich in fossils."
+    }
+  },
+  "figure": {
+    "title": { "tr": "Aynı yerden iki yaprak", "en": "Two leaves from one place" },
+    "alt": {
+      "tr": "Solda ağ damarlı, dil biçimli yaprak; sağda belirgin yan damarlı geniş yaprak.",
+      "en": "Left: a tongue-shaped leaf with a net of veins. Right: a broad leaf with strong side veins."
+    },
+    "note": {
+      "tr": "Yaprağı damarından tanı: solda damarlar doğrudan ağ kurar; sağda önce kalın yan damarlar ayrılır, ince ağ aralarında kalır. Şemadır.",
+      "en": "Tell the leaves apart by their veins. On the left the veins form a net at once. On the right strong side veins branch off first, with a fine net between them. A diagram."
+    },
+    "labels": [
+      { "tr": "*Glossopteris*", "en": "*Glossopteris*" },
+      { "tr": "Güney kıtaları", "en": "Southern lands" },
+      { "tr": "*Bicoemplectopteris*", "en": "*Bicoemplectopteris*" },
+      { "tr": "Doğu Asya florası", "en": "East Asian flora" }
+    ]
+  },
+  "quiz": {
+    "q": {
+      "tr": "Hazro’da güney kıtalarının *Glossopteris* yaprağı, Doğu Asya florasından yapraklarla aynı kömürlü katmanlarda bulundu. Bu neyi gösterir?",
+      "en": "At Hazro, the southern *Glossopteris* leaf was found in the same coal-bearing layers as leaves of the East Asian flora. What does this show?"
+    },
+    "options": [
+      { "tr": "Hazro’nun o zaman Çin’de olduğunu", "en": "That Hazro was in China at that time" },
+      { "tr": "İki yaprağın aynı bitkiden geldiğini", "en": "That both leaves come from the same plant" },
+      { "tr": "İki bitki dünyasının burada karıştığını", "en": "That two plant worlds mixed here" }
+    ],
+    "right": 2,
+    "why": {
+      "tr": "İki grubun bitkileri aynı kıyı ovasında büyüdü. Damarları farklı olduğu için aynı bitki değiller. Benzer bitkiler başka bölgelere de yayılabilir; bu, Hazro’yu Çin’e taşımaz.",
+      "en": "Plants of both groups grew on the same coastal plain. Their veins differ, so they are not one plant. Similar plants can spread to other regions; that does not put Hazro in China."
+    }
+  },
+  "sources": [
+    {
+      "title": "Archangelsky & Wagner 1983, Bulletin of the British Museum (Natural History)",
+      "url": "https://archive.org/details/biostor-265802"
+    },
+    {
+      "title": "Fortuny, Steyer & Hoşgör 2015, Comptes Rendus Palevol",
+      "url": "https://doi.org/10.1016/j.crpv.2015.03.001"
+    },
+    { "title": "Lebküchner 1976, MTA Dergisi", "url": "https://dergipark.org.tr/tr/download/article-file/593603" },
+    {
+      "title": "Shu et al. 2025, Review of Palaeobotany and Palynology",
+      "url": "https://doi.org/10.1016/j.revpalbo.2025.105335"
+    }
+  ]
+}

@@ -11,11 +11,11 @@ const pictures = (id, node, [x, y, z]) => ({
   low: images(`./${id}-${node}-s.webp`), // 1024 px, shown at once
   full: images(`./${id}-${node}.webp`), // 6144 px, one picture for both eyes
   vr: images(`./${id}-${node}-vr.webp`), // stereo pair for headsets: left eye above right eye
-  far: images.keys().includes(`./${id}-${node}.bin`) ? images(`./${id}-${node}.bin`) : null, // shape of the scene: how near it is in every direction
+  far: images(`./${id}-${node}.bin`), // shape of the scene: how near it is in every direction
   eye: [x, z, -y], // where it was taken, in three.js coordinates
 });
 
-export const SCENES = PERIODS.filter((p) => texts.keys().includes(`./${p.id}.json`)).map((period) => {
+export const SCENES = PERIODS.map((period) => {
   const scene = texts(`./${period.id}.json`);
   return {
     ...scene,

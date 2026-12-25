@@ -1,0 +1,381 @@
+{
+  "id": "paleogene",
+  "age": 50,
+  "color": "#FDB17A",
+  "title": { "tr": "Dev tek hücreliler", "en": "Giant single cells" },
+  "when": { "tr": "Yaklaşık 50 milyon yıl önce", "en": "About 50 million years ago" },
+  "where": { "tr": "Çayraz, Haymana, Ankara", "en": "Çayraz, Haymana, Türkiye" },
+  "epoch": { "tr": "Eosen epoku", "en": "Eocene Epoch" },
+  "task": {
+    "tr": "Tek hücrelilerin kabuklarını karşılaştır ve kireçtaşını nasıl oluşturduklarını bul.",
+    "en": "Compare the shells of the single-celled organisms and find out how they formed limestone."
+  },
+  "goal": {
+    "tr": "Küçücük canlıların kalın kaya katmanları oluşturabildiğini anlamak.",
+    "en": "Understand that tiny organisms can form thick layers of rock."
+  },
+  "notice": {
+    "tr": "Burada 100 kat küçüksün. Bir metre gibi görünen uzunluk gerçekte 1 santimetre.",
+    "en": "You are 100 times smaller here. What looks like one metre is really 1 centimetre."
+  },
+  "map": { "time": 50, "then": [31.6, 26.9], "now": [32.58, 39.47] },
+  "thumb": [-7, -17, 58],
+  "nodes": {
+    "a": {
+      "eye": [0, 0, 1.96],
+      "start": [-3, -13],
+      "narrow": [-3, -17],
+      "go": {
+        "b": { "tr": "Yarılmış kabuğa git", "en": "To the split shell" },
+        "c": { "tr": "Yeşil alglere git", "en": "To the green algae" }
+      }
+    },
+    "b": {
+      "eye": [6, 5.5, 1.72],
+      "start": [14, -12],
+      "narrow": [14, -12],
+      "go": {
+        "a": { "tr": "Dev hücreye dön", "en": "Back to the giant cell" },
+        "d": { "tr": "Kabuk yığınına yürü", "en": "To the bank of shells" }
+      }
+    },
+    "c": {
+      "eye": [-7, 5, 1.62],
+      "start": [-40, -15],
+      "narrow": [-14, -33],
+      "go": {
+        "a": { "tr": "Dev hücreye dön", "en": "Back to the giant cell" },
+        "d": { "tr": "Kabuk yığınına yürü", "en": "To the bank of shells" }
+      }
+    },
+    "d": {
+      "eye": [-1, 14, 2.12],
+      "start": [4, -10],
+      "narrow": [-32, -9],
+      "go": {
+        "b": { "tr": "Yarılmış kabuğa git", "en": "To the split shell" },
+        "c": { "tr": "Yeşil alglere git", "en": "To the green algae" }
+      }
+    }
+  },
+  "spots": [
+    {
+      "id": "giant-cell",
+      "node": "a",
+      "dir": [-7, -19.5, 3.6],
+      "level": "evidence",
+      "title": { "tr": "Dev tek hücreli", "en": "A giant single cell" },
+      "sci": { "tr": "*Nummulites*", "en": "*Nummulites*" },
+      "see": {
+        "tr": "Para biçiminde, yeşilimsi kahverengi bir kabuk. Yüzeyinde kıvrımlı ince çizgiler var.",
+        "en": "A coin-shaped, greenish brown shell. Fine winding lines run over its surface."
+      },
+      "proof": {
+        "tr": "Çayraz Formasyonu’nun kireçtaşı katmanlarında bol *Nummulites* kabuğu var.",
+        "en": "The limestone beds of the Çayraz Formation are rich in *Nummulites* shells."
+      },
+      "infer": {
+        "tr": "Kabuğu tek bir hücre yaptı. Salyangoz ya da midye değildi. İçinde büyük olasılıkla ışıkla besin üreten algler yaşıyordu.",
+        "en": "One single cell built this shell. It was no snail and no clam. Algae that make food from light probably lived inside it."
+      },
+      "guess": {
+        "tr": "Renk ve duruş. Boyunu (23 milimetre) Pireneler’de ölçülen bir türden aldık.",
+        "en": "Colour and pose. The size (23 millimetres) is from a Pyrenean species."
+      }
+    },
+    {
+      "id": "threads",
+      "node": "a",
+      "dir": [14.7, -22, 3.4],
+      "level": "inference",
+      "title": { "tr": "İnce uzantılar", "en": "Fine threads" },
+      "sci": { "tr": "Yalancı ayak", "en": "Pseudopods" },
+      "see": {
+        "tr": "Kabuğun kenarından çıkan ince, beyaz iplikler kuma uzanıyor.",
+        "en": "Thin white threads leave the rim of the shell and reach the sand."
+      },
+      "proof": {
+        "tr": "İplikler fosilleşmedi. Bugün yaşayan foraminiferlerde canlı hücre böyle uzantılar çıkarır.",
+        "en": "The threads did not fossilise. In foraminifera alive today the living cell sends out such threads."
+      },
+      "infer": {
+        "tr": "*Nummulites* de büyük olasılıkla böyle hareket ediyor ve tutunuyordu.",
+        "en": "*Nummulites* probably moved and held on in the same way."
+      },
+      "guess": { "tr": "İpliklerin sayısı, uzunluğu ve kalınlığı.", "en": "The number, length and thickness of the threads." }
+    },
+    {
+      "id": "generations",
+      "node": "a",
+      "dir": [8, -40, 2.4],
+      "level": "evidence",
+      "title": { "tr": "Büyükler ve küçükler", "en": "Large ones and small ones" },
+      "sci": { "tr": "İki kuşak: A ve B formu", "en": "Two generations: A and B forms" },
+      "see": {
+        "tr": "Az sayıda büyük kabuğun arasında çok sayıda küçük kabuk var.",
+        "en": "Many small shells lie between a few large ones."
+      },
+      "proof": {
+        "tr": "Aynı *Nummulites* türünde iki boy bulunur: birkaç milimetrelik A formu ve daha büyük B formu.",
+        "en": "One *Nummulites* species comes in two sizes: an A form of a few millimetres and a larger B form."
+      },
+      "infer": {
+        "tr": "Küçükler yavru değil. Yaşayan akrabalarında olduğu gibi eşeyli ve eşeysiz üreyen kuşaklar birbirini izliyordu.",
+        "en": "The small ones are not babies. As in living relatives, sexual and asexual generations followed each other."
+      },
+      "guess": {
+        "tr": "Büyük ve küçük kabukların sahnedeki oranı.",
+        "en": "The share of large and small shells in the scene."
+      }
+    },
+    {
+      "id": "split-shell",
+      "node": "b",
+      "dir": [15, -10, 3],
+      "level": "evidence",
+      "title": { "tr": "Kabuğun içi", "en": "Inside the shell" },
+      "sci": { "tr": "*Nummulites*, orta kesit", "en": "*Nummulites*, middle section" },
+      "see": {
+        "tr": "Ortadan ikiye ayrılmış kabukta sık bir sarmal ve yüzlerce küçük oda görünüyor.",
+        "en": "The shell has split through the middle. It shows a tight spiral with hundreds of small chambers."
+      },
+      "proof": {
+        "tr": "Fosil *Nummulites* kesitlerinde de sık sarmal ve onu bölen ince duvarlar görülür.",
+        "en": "Sections of fossil *Nummulites* show the same tight spiral, divided by thin walls."
+      },
+      "infer": {
+        "tr": "Hücre büyüdükçe sarmalın ucuna yeni bir oda ekledi. En eski oda ortada, en yenisi dış kenardadır.",
+        "en": "As the cell grew, it added new chambers at the end of the spiral. The oldest is in the centre, the youngest at the rim."
+      },
+      "guess": {
+        "tr": "Kabuğun tam ortadan ayrılması ve çamurun dolduğu odalar.",
+        "en": "The clean split and which chambers are filled with mud."
+      }
+    },
+    {
+      "id": "assilina",
+      "node": "b",
+      "dir": [-16, -8, 4.3],
+      "level": "evidence",
+      "title": { "tr": "Sarmalı dıştan görünen", "en": "The spiral shows outside" },
+      "sci": { "tr": "*Assilina*", "en": "*Assilina*" },
+      "see": {
+        "tr": "Bu yassı kabukta sarmal, kabuk kırılmadan da görünüyor.",
+        "en": "On this flat shell you can see the spiral without breaking it."
+      },
+      "proof": {
+        "tr": "*Assilina*, Çayraz’da aynı katmanlarda *Nummulites* ile birlikte bol bulunur.",
+        "en": "At Çayraz, *Assilina* is common in the same beds as *Nummulites*."
+      },
+      "infer": {
+        "tr": "Yeni sarımlar eskileri tümüyle örtmüyordu. Bu özellik onu *Nummulites*’ten ayırmaya yarar.",
+        "en": "New whorls did not cover the older ones fully. This helps to tell it apart from *Nummulites*."
+      },
+      "guess": { "tr": "Kabuğun rengi ve eğik duruşu.", "en": "The colour of the shell and its leaning position." }
+    },
+    {
+      "id": "red-algae",
+      "node": "b",
+      "dir": [48, -3, 4.7],
+      "level": "evidence",
+      "title": { "tr": "Pembe yumrular", "en": "Pink lumps" },
+      "sci": { "tr": "Kırmızı alg", "en": "Red algae" },
+      "see": {
+        "tr": "Kabukların arasında pürüzlü, pembe yumrular duruyor.",
+        "en": "Rough pink lumps sit between the shells."
+      },
+      "proof": {
+        "tr": "Çayraz kesitinde bazı kireçtaşı katmanları bol kırmızı alg kalıntısı içerir.",
+        "en": "In the Çayraz section some limestone beds are rich in remains of red algae."
+      },
+      "infer": {
+        "tr": "Bu algler taş gibi sert, kireçli kabuk yapar. Yaşamak için ışığa gerek duyarlar: ışık deniz tabanına ulaşıyordu.",
+        "en": "These algae build crusts as hard as stone. They need light to live, so light reached the sea floor."
+      },
+      "guess": { "tr": "Yumruların biçimi, boyu ve pembe tonu.", "en": "The shape, size and pink shade of the lumps." }
+    },
+    {
+      "id": "alveolina",
+      "node": "c",
+      "dir": [-12.4, -34, 2.4],
+      "level": "evidence",
+      "title": { "tr": "Mekik biçimli kabuk", "en": "Spindle-shaped shell" },
+      "sci": { "tr": "*Alveolina*", "en": "*Alveolina*" },
+      "see": {
+        "tr": "İki ucu sivri, ragbi topuna benzeyen kabuklar. İnce çizgiler bir uçtan öbürüne uzanıyor.",
+        "en": "Shells like small rugby balls with pointed ends. Fine lines run from tip to tip."
+      },
+      "proof": {
+        "tr": "Çayraz Formasyonu’nun alt bölümünün üst katmanlarında bol *Alveolina* var. *Alveolina cayrazensis* türü adını Çayraz’dan aldı.",
+        "en": "*Alveolina* is common near the top of the lower part of the Çayraz Formation. The species *Alveolina cayrazensis* is named after Çayraz."
+      },
+      "infer": {
+        "tr": "O da tek hücreliydi, ama kabuğunu uzun bir eksenin çevresine sardı. Türleri kayacın yaşını bulmaya yarar.",
+        "en": "It was a single cell too, but it coiled its shell around a long axis. Its species help to date the rock."
+      },
+      "guess": {
+        "tr": "Kabukların rengi, sıklığı ve *Nummulites*’e bu kadar yakın durması.",
+        "en": "The shells’ colour, their number and how close they lie to *Nummulites*."
+      }
+    },
+    {
+      "id": "green-algae",
+      "node": "c",
+      "dir": [-55, -4, 4.6],
+      "level": "evidence",
+      "title": { "tr": "Dik duran yeşil algler", "en": "Upright green algae" },
+      "sci": { "tr": "Dasycladales", "en": "Dasycladales" },
+      "see": {
+        "tr": "Yeşil gövdelerin çevresinde halka hâlinde kısa dallar var.",
+        "en": "Short branches stand in rings around the green stems."
+      },
+      "proof": {
+        "tr": "Çayraz’daki bazı kireçtaşları bu alglerin kalıntılarıyla dolu. Kesitin aynı bölümünde *Alveolina* ve *Orbitolites* de bol.",
+        "en": "Some limestones at Çayraz are full of remains of these algae. *Alveolina* and *Orbitolites* are common in the same part of the section."
+      },
+      "infer": {
+        "tr": "Araştırmacılar bunu çok sığ ya da açık denizden kısmen ayrılmış bir suyun işareti sayıyor.",
+        "en": "Researchers read this as a sign of water that was very shallow or partly cut off from the open sea."
+      },
+      "guess": {
+        "tr": "Alglerin boyu, biçimi ve rengi. Cinsini bilmiyoruz.",
+        "en": "Height, shape and colour of the algae. We do not know the genus."
+      }
+    },
+    {
+      "id": "discocyclina",
+      "node": "d",
+      "dir": [-34, -8, 3.6],
+      "level": "evidence",
+      "title": { "tr": "Kâğıt gibi ince disk", "en": "A disc as thin as a wafer" },
+      "sci": { "tr": "*Discocyclina*", "en": "*Discocyclina*" },
+      "see": {
+        "tr": "Geniş, çok ince ve hafif dalgalı bir disk. Yüzeyinde sarmal görünmüyor.",
+        "en": "A wide, very thin and slightly wavy disc. No spiral shows on its surface."
+      },
+      "proof": {
+        "tr": "Çayraz Formasyonu’nun alt bölümünde *Discocyclina* türleri tanımlandı. Çoğu *Nummulites* ve *Assilina* ile aynı katmanlarda.",
+        "en": "Several *Discocyclina* species are described from the lower part of the Çayraz Formation, mostly in beds with *Nummulites* and *Assilina*."
+      },
+      "infer": {
+        "tr": "İnce ve geniş biçim, içindeki alglere daha çok ışık ulaştırmış olabilir.",
+        "en": "The thin, wide shape may have let more light reach the algae inside it."
+      },
+      "guess": { "tr": "Kabuğun bu kadar dik durması.", "en": "That the shell stands so upright." }
+    },
+    {
+      "id": "shell-bed",
+      "node": "d",
+      "dir": [29, -6, 4.4],
+      "level": "evidence",
+      "title": { "tr": "Kabuktan bir katman", "en": "A layer made of shells" },
+      "sci": { "tr": "Nummulitli kireçtaşı", "en": "Nummulitic limestone" },
+      "see": {
+        "tr": "Basamakta üst üste yığılmış kabukları yandan görüyorsun. Çoğu yatık duruyor.",
+        "en": "In the step you see piled-up shells from the side. Most of them lie flat."
+      },
+      "proof": {
+        "tr": "Çayraz’da kabukları tabakaya koşut dizilmiş kireçtaşları var. Bunlar *Nummulites* ve *Assilina* ile dolu.",
+        "en": "Çayraz has limestones with shells lined up parallel to the bedding, packed with *Nummulites* and *Assilina*."
+      },
+      "infer": {
+        "tr": "Dalga ve akıntı ince çamuru götürdü, kabuklar geride kaldı. Yığın gömüldü ve kireçtaşına dönüştü.",
+        "en": "Waves and currents carried the fine mud away and left the shells. The pile was buried and became limestone."
+      },
+      "guess": {
+        "tr": "Basamağın yeri ve bir fırtınayla açılmış olması.",
+        "en": "The place of the step, and that a storm cut it."
+      }
+    }
+  ],
+  "card": {
+    "date": {
+      "level": "evidence",
+      "tr": "Erken Eosen, yaklaşık 50 milyon yıl önce. Yaşı, *Alveolina* ve *Discocyclina* gibi foraminiferlerin türleri gösteriyor.",
+      "en": "Early Eocene, about 50 million years ago. The species of foraminifera such as *Alveolina* and *Discocyclina* show the age."
+    },
+    "continents": {
+      "level": "inference",
+      "tr": "Kullandığımız modelde Çayraz yaklaşık 27° kuzey enleminde. Modeller farklı sonuç veriyor: 27° ile 38° arası.",
+      "en": "In the model we use, Çayraz lies at about 27° north. Models give different results, between 27° and 38°."
+    },
+    "climate": {
+      "level": "inference",
+      "tr": "Erken Eosen çok sıcaktı. Dünya ortalaması, sanayi öncesi döneme göre yaklaşık 10–16 °C daha yüksekti.",
+      "en": "The early Eocene was very warm. The world average was about 10–16 °C higher than before industry began."
+    },
+    "land": {
+      "level": "evidence",
+      "tr": "Burası karaya yakın, sığ bir denizdi. Tabandaki kireç kumu, çamur ve kabuklar bugün kireçtaşı ve marn. Sahnede yan yana duran canlıların bazıları kayada farklı katmanlarda.",
+      "en": "This was a shallow sea near land. Lime sand, mud and shells on its floor are now limestone and marl. Some of the organisms shown side by side come from different beds in the rock."
+    },
+    "plants": {
+      "level": "evidence",
+      "tr": "Kara bitkisi göstermiyoruz. Denizde kireçli yeşil ve kırmızı algler vardı; kalıntıları kireçtaşında bulunuyor.",
+      "en": "We show no land plants. In the sea there were limy green and red algae; their remains are found in the limestone."
+    },
+    "animals": {
+      "level": "evidence",
+      "tr": "Foraminiferler hayvan değil, tek hücreli canlılardır. Tabandaki ince çubuklar denizkestanesi dikenleri. Kesitte midye akrabaları ve mercanlar da var, ama onları göstermedik.",
+      "en": "Foraminifera are not animals but single-celled organisms. The thin rods on the floor are sea urchin spines. The section also holds bivalves and corals, which we do not show."
+    },
+    "change": {
+      "level": "inference",
+      "tr": "Kuş olmayan dinozorlar yok olduktan sonra memeliler karada çeşitlendi. Erken Eosen, son 66 milyon yılın en sıcak zamanıydı. Denizde tek hücreliler kalın kaya katmanları oluşturdu.",
+      "en": "After the non-bird dinosaurs died out, mammals diversified on land. The early Eocene was the warmest time of the last 66 million years. At sea, single cells built thick rock."
+    },
+    "turkiye": {
+      "level": "evidence",
+      "tr": "Bu sahne Türkiye’den. Çayraz bu fosiller için başvuru kesitidir. Kayada para biçimli kabuklar görülür. Fosiller yasayla korunur; bak, ama toplama.",
+      "en": "This scene is in Türkiye. Çayraz is a reference section for these fossils. Coin-shaped shells show in the rock. The law protects fossils: look, do not collect."
+    }
+  },
+  "figure": {
+    "title": { "tr": "Aynı kabuğun iki kesiti", "en": "Two cuts through one shell" },
+    "alt": {
+      "tr": "Solda sarmal ve odalar görünen orta kesit, sağda mercek biçimli dik kesit.",
+      "en": "Left, the middle section with spiral and chambers. Right, the lens-shaped section across the shell."
+    },
+    "note": {
+      "tr": "Kayadaki görüntü kesimin yönüne bağlıdır. Ortadan yarılan kabuk sarmal, dik kesilen kabuk mercek gibi görünür. Şemadır, ölçekli değil.",
+      "en": "What you see in the rock depends on the cut. Split flat, the shell shows a spiral; cut across, it looks like a lens. A diagram, not to scale."
+    },
+    "labels": [
+      { "tr": "Ortadan yarılmış", "en": "Split flat" },
+      { "tr": "Dik kesilmiş", "en": "Cut across" },
+      { "tr": "ilk oda", "en": "first chamber" },
+      { "tr": "sarımlar", "en": "whorls" }
+    ]
+  },
+  "quiz": {
+    "q": {
+      "tr": "Çayraz’daki Eosen kireçtaşında para biçiminde bir fosil gördün. Kırığında sık bir sarmal ve çok sayıda küçük oda var. Bu nedir?",
+      "en": "You see a coin-shaped fossil in the Eocene limestone at Çayraz. Where it is broken you see a tight spiral with many small chambers. What is it?"
+    },
+    "options": [
+      { "tr": "Bir salyangoz kabuğu", "en": "A snail shell" },
+      { "tr": "Tek hücreli bir canlının kabuğu", "en": "The shell of a single-celled organism" },
+      { "tr": "Küçük bir ammonit", "en": "A small ammonite" }
+    ],
+    "right": 1,
+    "why": {
+      "tr": "*Nummulites* tek hücreliydi ve sarmala sürekli oda ekledi. Salyangoz kabuğu odalara bölünmez. Ammonitler ise Eosen’den milyonlarca yıl önce yok olmuştu.",
+      "en": "*Nummulites* was a single cell that kept adding chambers. A snail shell is not divided into chambers. Ammonites had died out millions of years before the Eocene."
+    }
+  },
+  "sources": [
+    {
+      "title": "Özcan et al. 2020, Journal of Asian Earth Sciences",
+      "url": "https://web.itu.edu.tr/~okay/makalelerim/161_ozcan_et_al_2020_cayraz_haymana_JAES.pdf"
+    },
+    { "title": "Inglis et al. 2020, Climate of the Past", "url": "https://cp.copernicus.org/articles/16/1953/2020/" },
+    {
+      "title": "Casazza 2007, UC Museum of Paleontology",
+      "url": "https://ucmp.berkeley.edu/science/fieldnotes/casazza_0711.php"
+    },
+    {
+      "title": "BouDagher-Fadel & Price 2021, UCL Open Environment",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10171430/"
+    }
+  ]
+}

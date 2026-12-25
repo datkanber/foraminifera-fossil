@@ -72,7 +72,7 @@
         "en": "It swam by waving its flaps. It was a distant relative of the arthropods, the group of insects and crabs."
       },
       "guess": {
-        "tr": "Rengi, gözleri ve dibe bu kadar yakın yüzmesi. Gözlerini fosillerde bilmiyoruz.",
+        "tr": "Rengi, gözleri ve dibe bu kadar yakın yüzmesi. Gözleri fosillerden bilinmiyor.",
         "en": "Its colour, its eyes (unknown in fossils) and how low it swims."
       }
     },
@@ -157,7 +157,7 @@
         "en": "Small trilobites with long spines line up one behind another. Their spines touch."
       },
       "proof": {
-        "tr": "Fezouata’da bir kayaç yüzeyinde aynı yöne bakan 3 ile 22 arası trilobit sıra hâlinde bulundu.",
+        "tr": "Fezouata’da 3 ila 22 trilobitlik sıralar bulundu. Her sıra tek bir kayaç yüzeyinde, hayvanların başı aynı yöne bakıyor.",
         "en": "At Fezouata, rows of 3 to 22 trilobites facing the same way were found on single rock surfaces."
       },
       "infer": {
@@ -174,16 +174,16 @@
       "title": { "tr": "Trilobitin altı", "en": "The underside of a trilobite" },
       "sci": { "tr": "*Megistaspis hammondi*", "en": "*Megistaspis hammondi*" },
       "see": {
-        "tr": "Ölü bir trilobit ters dönmüş, bacakları yukarıda. Kuyruğunu açık renkli kum örtüyor.",
-        "en": "A dead trilobite lies on its back with its legs up. Pale sand covers its tail."
+        "tr": "Ölü bir trilobit ters dönmüş, bacakları yukarıda. Bir yanı koyu renkli çamura gömülü.",
+        "en": "A dead trilobite lies on its back with its legs up. One side is sunk in dark mud."
       },
       "proof": {
-        "tr": "Fezouata’daki üç fosilde bacaklar, solungaç dalları ya da bağırsak korunmuş. Çoğu trilobitten yalnızca sert kabuk kalır.",
-        "en": "Three fossils from Fezouata keep legs, gill branches or the gut. Most trilobites leave only their hard shell."
+        "tr": "Fezouata’daki üç fosilde bacaklar, solungaç dalları ya da bağırsak korunmuş. Bağırsağın içi çevredeki çamurla aynı.",
+        "en": "Three fossils from Fezouata keep legs, gill branches or the gut. The gut is filled with the same mud as the rock around it."
       },
       "infer": {
-        "tr": "Bağırsağın içi çevredeki çamurla aynıydı. Hayvan besinini büyük olasılıkla çamurdan alıyordu.",
-        "en": "The gut was filled with the same mud as the rock around it. The animal probably fed on scraps in the mud."
+        "tr": "Hayvan besinini büyük olasılıkla çamurdan alıyordu. Çoğu trilobitten yalnızca sert kabuk kalır. Bu üçü çürüme bitmeden gömülmüş olmalı.",
+        "en": "The animal probably fed on scraps in the mud. Most trilobites leave only their shell. These three must have been buried before decay was complete."
       },
       "guess": { "tr": "Hayvanın nasıl öldüğü, duruşu ve renkleri.", "en": "How the animal died, its pose and its colours." }
     },
@@ -248,7 +248,7 @@
         "en": "These arms are preserved at Fezouata down to the bristles. The gaps between them help to work out the size of the food."
       },
       "infer": {
-        "tr": "Avcı değildi. Suda yüzen çok küçük canlıları bugünkü balinalar gibi süzerek yiyordu.",
+        "tr": "Avcı değildi. Suda yüzen çok küçük canlıları bugünkü bazı balinalar gibi süzerek yiyordu.",
         "en": "It was no hunter. It strained tiny drifting life from the water, as some whales do today."
       },
       "guess": { "tr": "Kolların bu andaki duruşu.", "en": "How it holds its arms at this moment." }
@@ -269,8 +269,8 @@
         "en": "Graptolites lie on the rock surfaces of Fezouata as flattened nets. This species is used to date the layers."
       },
       "infer": {
-        "tr": "Her ağ, çok sayıda minik hayvanın ortak eviydi. Ağlar suda sürükleniyor, ölünce dibe çöküyordu.",
-        "en": "Each net was the shared home of many tiny animals. The nets drifted in the water and sank when they died."
+        "tr": "Her ağ, çok sayıda minik hayvanın ortak eviydi. Ağlar suda sürükleniyor, hayvanlar ölünce dibe çöküyordu.",
+        "en": "Each net was the shared home of many tiny animals. The nets drifted in the water and sank when the animals died."
       },
       "guess": { "tr": "Renkleri ve bu kadar sık olmaları.", "en": "Their colour and how many there are." }
     }
@@ -303,8 +303,8 @@
     },
     "animals": {
       "level": "evidence",
-      "tr": "Trilobitler, süngerler, solucanlar, graptolitler, denizyıldızının akrabaları ve büyük eklem bacaklılar biliniyor. Sahnede birkaçını görüyorsun.",
-      "en": "Trilobites, sponges, worms, graptolites, relatives of starfish and large arthropods are known. The scene shows a few of them."
+      "tr": "Trilobitler, süngerler, solucanlar, graptolitler, denizyıldızının akrabaları ve eklem bacaklıların iri akrabaları biliniyor. Sahnede birkaçını görüyorsun.",
+      "en": "Trilobites, sponges, worms, graptolites, relatives of starfish and large relatives of the arthropods are known. The scene shows a few of them."
     },
     "change": {
       "level": "inference",

@@ -238,12 +238,12 @@
       "title": { "tr": "Dört ayaklı avcı", "en": "Four-legged hunter" },
       "sci": { "tr": "*Saurosuchus*", "en": "*Saurosuchus*" },
       "see": {
-        "tr": "Dört ayaklı iri bir hayvan. Kafası derin, sırtı boyunca küçük plakalar diziliyor.",
-        "en": "A big animal on four legs. Its head is deep, and small plates run along its back."
+        "tr": "Dört ayaklı iri bir hayvan. Kafası büyük ve uzun, kuyruğu ucuna doğru inceliyor.",
+        "en": "A big animal on four legs. Its head is large and long, and its tail thins towards the tip."
       },
       "proof": {
-        "tr": "Ischigualasto Formasyonu’ndan birkaç örneği biliniyor. Bazılarında kafatası da korunmuş.",
-        "en": "Several specimens are known from the Ischigualasto Formation. Some of them preserve parts of the skull."
+        "tr": "Ischigualasto Formasyonu’ndan birkaç örneği biliniyor. Birinde kafatası ve sırtındaki iki sıra kemik plaka da korunmuş.",
+        "en": "Several specimens are known from the Ischigualasto Formation. One preserves the skull and two rows of bony plates along the back."
       },
       "infer": {
         "tr": "Dinozor değildi, timsahların uzak akrabasıydı. Bu ovanın en iri kara avcılarındandı.",
@@ -274,8 +274,8 @@
         "en": "Trees grew along the river. The charcoal points to wildfires."
       },
       "guess": {
-        "tr": "Alt katmanlarda çoğunlukla kök izi var. Buradaki ağaç türleri tahmin.",
-        "en": "The lower beds hold mostly root traces. The kinds of trees here are a guess."
+        "tr": "Buradaki ağaçların türü ve yeri. Alt katmanlarda çoğunlukla kök izi var.",
+        "en": "The kinds and places of the trees. The lower beds hold mostly root traces."
       }
     }
   ],
@@ -346,10 +346,10 @@
     },
     "options": [
       { "tr": "240 milyon yıllık", "en": "240 million years" },
-      { "tr": "220 milyon yıllık", "en": "220 million years" },
-      { "tr": "229 milyon yıllık", "en": "229 million years" }
+      { "tr": "229 milyon yıllık", "en": "229 million years" },
+      { "tr": "220 milyon yıllık", "en": "220 million years" }
     ],
-    "right": 2,
+    "right": 1,
     "why": {
       "tr": "Kemik alttaki külden sonra, üstteki külden önce gömüldü. 240 milyon yıl alttaki külden yaşlı, 220 milyon yıl üstteki külden genç olurdu.",
       "en": "The bone was buried after the lower ash and before the upper ash. 240 million years would be older than the lower ash, 220 million years younger than the upper ash."

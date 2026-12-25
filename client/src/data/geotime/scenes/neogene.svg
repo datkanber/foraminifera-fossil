@@ -1,0 +1,9 @@
+<svg viewBox="0 0 320 170"><rect width="320" height="170" rx="10" fill="#4d4637"/>
+<path d="M22 72C20 50 30 40 41 45C49 49 55 49 63 45C75 39 87 48 85 72C84 88 78 96 76 118C75 129 68 130 65 118L60 98Q54 90 48 98L43 118C40 130 33 129 32 118C30 96 23 88 22 72Z" fill="#c9b58a"/>
+<path d="M22 72C20 50 30 40 41 45C49 49 55 49 63 45C75 39 87 48 85 72C76 80 68 76 54 78C40 80 32 78 22 72Z" fill="#efe6cf"/>
+<path d="M34 55Q41 50 48 57M59 57Q67 50 75 55" stroke="#b8a886" stroke-width="2" fill="none"/>
+<path d="M70 50L114 28M70 50L112 118" stroke="#efe6cf" stroke-width="1.5"/><circle cx="70" cy="50" r="4" fill="none" stroke="#efe6cf" stroke-width="1.5"/>
+<circle cx="142" cy="46" r="33" fill="#dccfae" stroke="#efe6cf" stroke-width="2"/><circle cx="142" cy="124" r="33" fill="#dccfae" stroke="#efe6cf" stroke-width="2"/>
+<g fill="#5b4a30"><ellipse cx="128" cy="34" rx="5" ry="4"/><ellipse cx="146" cy="28" rx="3.5" ry="3"/><ellipse cx="158" cy="40" rx="5.5" ry="4.5"/><ellipse cx="139" cy="46" rx="4" ry="4.5"/><ellipse cx="122" cy="52" rx="3.5" ry="3"/><ellipse cx="152" cy="58" rx="4.5" ry="3.5"/><ellipse cx="135" cy="64" rx="5" ry="3.5"/><ellipse cx="165" cy="54" rx="2.5" ry="2.5"/><ellipse cx="117" cy="42" rx="2.5" ry="2.5"/></g>
+<path d="M118 112L162 104M114 122L150 114M120 134L168 122M128 146L160 134M124 104L146 130M136 99L166 128M116 130L138 142" stroke="#5b4a30" stroke-width="1.6"/>
+<text x="24" y="152">{0}</text><text x="184" y="51">{1}</text><text x="184" y="129">{2}</text></svg>

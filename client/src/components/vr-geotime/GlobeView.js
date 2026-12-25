@@ -32,6 +32,14 @@ export default function GlobeView({ scene, lang }) {
   };
   useEffect(draw);
 
+  // The swipe is taken over, as in tourWorld.js (touchmove): otherwise the browser would swallow the next tap.
+  useEffect(() => {
+    const globe = canvas.current;
+    const own = (e) => e.preventDefault();
+    globe.addEventListener("touchmove", own, { passive: false });
+    return () => globe.removeEventListener("touchmove", own);
+  }, []);
+
   const drag = (e) => {
     if (!grip.current || !shown) return;
     const k = 120 / SIZE;

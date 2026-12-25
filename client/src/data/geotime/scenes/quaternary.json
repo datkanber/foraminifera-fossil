@@ -19,14 +19,32 @@
   "nodes": {
     "a": {
       "eye": [0, 0, 13.5],
-      "start": [-4, -7],
-      "narrow": [-28, -9],
-      "go": { "b": { "tr": "Göl kıyısına in", "en": "Go down to the lake shore" } }
+      "start": [-4, -14],
+      "narrow": [-40, -20],
+      "go": { "c": { "tr": "Göl kıyısına in", "en": "Go down to the lake shore" } }
     },
     "b": {
-      "eye": [-123.5, 128, 3.8],
+      "eye": [-123.5, 128, 3.9],
       "start": [34, 0],
-      "go": { "a": { "tr": "Moren sırtına çık", "en": "Climb the moraine ridge" } }
+      "go": { "d": { "tr": "İri taşlara yürü", "en": "Walk to the big rocks" } }
+    },
+    "c": {
+      "eye": [-55, 45, 3.9],
+      "start": [18, -8],
+      "go": {
+        "a": { "tr": "Moren sırtına çık", "en": "Climb the moraine ridge" },
+        "d": { "tr": "Bozkır bitkilerine git", "en": "Go to the steppe plants" }
+      },
+      "narrow": [24, -7]
+    },
+    "d": {
+      "eye": [-126, 60, 4.1],
+      "start": [108, -6],
+      "go": {
+        "c": { "tr": "Göldeki buzlara dön", "en": "Back to the ice in the lake" },
+        "b": { "tr": "Buzulun ucuna yaklaş", "en": "Go closer to the glacier front" }
+      },
+      "narrow": [126, -9]
     }
   },
   "spots": [
@@ -42,18 +60,19 @@
         "en": "The rock is smooth. The scratches all run the same way."
       },
       "proof": {
-        "tr": "Buzulun tabanındaki taşlar, altındaki kayayı zımpara gibi çizer.",
-        "en": "Stones in the base of a glacier scratch the rock below like sandpaper."
+        "tr": "Kaçkarlar’daki Hastaf Vadisi’nde cilalı ve çizikli kayalar var. Buzulun tabanındaki taşlar, altındaki kayayı zımpara gibi çizer.",
+        "en": "The Hastaf Valley in the Kaçkar Mountains has polished, scratched rocks. Stones in the base of a glacier scratch the rock below like sandpaper."
       },
       "infer": {
         "tr": "Çizikler buzulun hangi doğrultuda aktığını gösterir.",
         "en": "The scratches show along which line the glacier flowed."
-      }
+      },
+      "guess": { "tr": "Çiziklerin burada olması ve yönü.", "en": "That the scratches are here, and their direction." }
     },
     {
       "id": "erratic",
       "node": "a",
-      "at": [5.4, 6.4, 11.6],
+      "at": [5.4, 6.4, 10.9],
       "level": "evidence",
       "title": { "tr": "Taşınmış blok", "en": "Carried boulder" },
       "sci": { "tr": "Eratik blok", "en": "Glacial erratic" },
@@ -62,13 +81,14 @@
         "en": "A rock much larger than the stones around it stands alone."
       },
       "proof": {
-        "tr": "Kavron’daki bloklarda kozmik ışınların oluşturduğu bir izotop ölçüldü. İzotop yaşı verir: en eskisi 27,3 ± 1,7 bin yıl.",
-        "en": "An isotope made by cosmic rays was measured in boulders at Kavron. It gives their age: the oldest is 27,300 ± 1,700 years."
+        "tr": "Kaçkarlar’da böyle bloklardan örnek alındı. Kozmik ışınların kayada oluşturduğu bir izotop yaşı verdi: Kavron’da eski morenler 27,3 ± 1,7 bin yıllık.",
+        "en": "Boulders like this one were sampled in the Kaçkar Mountains. An isotope made by cosmic rays dates Kavron’s old moraines to 27,300 ± 1,700 years."
       },
       "infer": {
         "tr": "Buz eriyince blok burada kaldı. Yüzeyi açığa çıkınca izotop saati işlemeye başladı.",
         "en": "When the ice melted, the boulder stayed here. Once its surface was exposed, the isotope clock began to run."
-      }
+      },
+      "guess": { "tr": "Bu bloğun yeri, boyu ve biçimi.", "en": "The place, size and shape of this boulder." }
     },
     {
       "id": "moraine",
@@ -82,12 +102,16 @@
         "en": "On the ridge you stand on, mud, gravel and large stones are mixed."
       },
       "proof": {
-        "tr": "Akarsu malzemeyi boyuna göre ayırır. Buzul ayırmaz.",
-        "en": "A river sorts what it carries by size. A glacier does not."
+        "tr": "Kavron Vadisi’nde moren sırtları haritalandı. Akarsu, yükünü çoğunlukla boyuna göre ayırır; buzul her boyu karışık bırakır.",
+        "en": "Moraine ridges have been mapped in Kavron Valley. A river mostly sorts its load by size; a glacier leaves all sizes mixed."
       },
       "infer": {
         "tr": "Sırt, buzulun bir zamanlar ulaştığı sınırı gösterir.",
         "en": "The ridge marks how far the glacier once reached."
+      },
+      "guess": {
+        "tr": "Sırtın boyu ve üzerindeki taşların dizilişi.",
+        "en": "The size of the ridge and how the stones lie on it."
       }
     },
     {
@@ -105,7 +129,8 @@
       "infer": {
         "tr": "Kalın buzullar vadinin tabanını ve yamaçlarını birlikte aşındırdı.",
         "en": "Thick glaciers wore down the floor and the walls of the valley together."
-      }
+      },
+      "guess": { "tr": "Vadinin sahnedeki ayrıntılı biçimi.", "en": "The detailed shape of the valley in this scene." }
     },
     {
       "id": "ice-front",
@@ -115,35 +140,122 @@
       "title": { "tr": "Buzulun ucu", "en": "End of the glacier" },
       "sci": { "tr": "Buzul cephesi", "en": "Glacier front" },
       "see": {
-        "tr": "Buz dik bir duvarla bitiyor. Sıkışmış buz mavi görünüyor.",
-        "en": "The ice ends in a steep wall. Dense ice looks blue."
+        "tr": "Buz dik bir duvarla bitiyor. Duvar yer yer mavi görünüyor.",
+        "en": "The ice ends in a steep wall. Parts of it look blue."
       },
       "proof": {
-        "tr": "Kavron’da ön moren 2020 metrede duruyor. Buzulun ucu oraya kadar inmişti.",
-        "en": "At Kavron the front moraine lies at 2,020 metres. The end of the glacier reached down to there."
+        "tr": "Kavron’da 2020 metrede bir ön moren var. Buzulun ucu bir zamanlar orada duruyordu.",
+        "en": "At Kavron there is a front moraine at 2,020 metres. The end of the glacier once stood there."
       },
       "infer": {
-        "tr": "Kaçkarlar’da vadi buzulları vardı, ama Anadolu buz örtüsüyle kaplı değildi.",
-        "en": "The Kaçkar Mountains had valley glaciers, but Anatolia was not covered by an ice sheet."
+        "tr": "Sıkışmış buz mavi görünür. Kaçkarlar’da vadi buzulları vardı, ama Anadolu buz örtüsüyle kaplı değildi.",
+        "en": "Dense ice looks blue. The Kaçkar Mountains had valley glaciers, but Anatolia was not covered by an ice sheet."
       },
       "guess": { "tr": "Göle inen buz duvarı ve boyu.", "en": "The ice wall standing in a lake, and its height." }
     },
     {
       "id": "lake",
       "node": "b",
-      "dir": [78, -9, 26],
+      "dir": [78, -9, 16.7],
       "level": "artistic",
       "title": { "tr": "Göl gerçekten var mıydı?", "en": "Was there really a lake?" },
       "sci": { "tr": "Moren gölü", "en": "Moraine lake" },
       "see": { "tr": "Erime suyu morenin arkasında birikmiş.", "en": "Meltwater has gathered behind the moraine." },
       "proof": {
-        "tr": "Bugünkü buzul vadilerinde böyle göller yaygın. Kavron’da o sırada göl olduğuna dair kanıt bulamadık.",
-        "en": "Such lakes are common in glacier valleys today. We found no evidence for a lake at Kavron at that time."
+        "tr": "Kavron Vadisi’nde bugün buzul gölleri var. Ama 22 bin yıl önce tam burada bir göl olduğuna dair kanıt bulamadık.",
+        "en": "There are glacial lakes in Kavron Valley today. But we found no evidence for a lake at this spot 22,000 years ago."
       },
       "infer": {
         "tr": "Göl olası, ama kesin değil. Bu yüzden sanatsal tahmin sayıyoruz.",
         "en": "A lake is possible but not certain, so we count it as an artistic guess."
       }
+    },
+    {
+      "id": "iceberg",
+      "node": "c",
+      "at": [-37, 81, 1.8],
+      "level": "inference",
+      "title": { "tr": "Yüzen buz", "en": "Floating ice" },
+      "sci": { "tr": "Buz dağı", "en": "Iceberg" },
+      "see": {
+        "tr": "Buz parçaları suda yüzüyor. Suyun üstünde yalnızca alçak bir bölümleri görünüyor.",
+        "en": "Pieces of ice float in the water. Only a low part of each shows above the surface."
+      },
+      "proof": {
+        "tr": "Buzun yoğunluğu suyunkinden biraz düşüktür. Bugünkü buz dağlarında buzun yaklaşık %90’ı suyun altındadır.",
+        "en": "Ice is slightly less dense than water. In icebergs today, about 90% of the ice lies under water."
+      },
+      "infer": {
+        "tr": "Gördüğün parça küçük olsa da altındaki buz çok daha büyüktür. Böyle bir parça ancak derin suda yüzebilir.",
+        "en": "The part you see is small, but the ice below it is much larger. Such a piece can float only in deep water."
+      },
+      "guess": { "tr": "Göl ve içindeki buzlar.", "en": "The lake and the ice in it." }
+    },
+    {
+      "id": "debris-stripes",
+      "node": "c",
+      "dir": [6.3, 4, 230],
+      "level": "inference",
+      "title": { "tr": "Buzdaki koyu şeritler", "en": "Dark stripes on the ice" },
+      "sci": { "tr": "Orta moren", "en": "Medial moraine" },
+      "see": {
+        "tr": "Buz duvarında yukarıdan aşağı gri kahverengi şeritler iniyor. Üstlerindeki sivri buzlar da aynı renkte.",
+        "en": "Grey-brown stripes run down the ice wall. The ice spikes above them have the same colour."
+      },
+      "proof": {
+        "tr": "Bugünkü buzullarda iki kol birleşince kenarlarındaki taşlar ortada bir şerit oluşturur. Kavron Vadisi’nin de üç yan vadisi var.",
+        "en": "Where two glaciers join today, the stones on their edges form a stripe in the middle. Kavron Valley has three side valleys."
+      },
+      "infer": {
+        "tr": "Yan vadilerden gelen buzullar ana buzula katılırken taşlarını da getirmiş olmalı.",
+        "en": "Glaciers from the side valleys probably brought their stones along when they joined the main glacier."
+      },
+      "guess": { "tr": "Şeritlerin sayısı ve yeri.", "en": "The number of stripes and where they lie." }
+    },
+    {
+      "id": "steppe",
+      "node": "d",
+      "at": [-121.2, 57, 3],
+      "level": "inference",
+      "title": { "tr": "Soğuk bozkır bitkileri", "en": "Plants of the cold steppe" },
+      "sci": { "tr": "Yavşan (*Artemisia*)", "en": "Wormwood (*Artemisia*)" },
+      "see": {
+        "tr": "Taşların arasında gri yeşil, alçak çalılar ve kuru ot öbekleri var. Ağaç yok.",
+        "en": "Low grey-green shrubs and tufts of dry grass grow between the stones. There are no trees."
+      },
+      "proof": {
+        "tr": "Karadeniz’in tabanından alınan bir çamur karotunda 64–20 bin yıl öncesinin polenleri sayıldı. En çok *Artemisia* poleni çıktı.",
+        "en": "Pollen from 64,000 to 20,000 years ago was counted in a mud core from the floor of the Black Sea. *Artemisia* pollen was the most common."
+      },
+      "infer": {
+        "tr": "Kuzey Anadolu’da bozkır yaygındı. Ağaç poleni de bulundu, yani ağaçlar korunaklı yerlerde yaşamayı sürdürdü.",
+        "en": "Steppe was widespread in northern Anatolia. Tree pollen was found too, so trees survived in sheltered places."
+      },
+      "guess": {
+        "tr": "Bu vadideki bitki örtüsü. Kavron’dan bu döneme ait polen bulamadık.",
+        "en": "The plant cover of this valley. We found no pollen of this time from Kavron."
+      }
+    },
+    {
+      "id": "ice-limit",
+      "node": "d",
+      "dir": [84, 14, 600],
+      "level": "inference",
+      "title": { "tr": "Yuvarlak yamaç, sivri doruk", "en": "Rounded slope, sharp peak" },
+      "sci": { "tr": "Buzulun üst sınırı", "en": "Upper limit of the ice" },
+      "see": {
+        "tr": "Yamacın alt bölümü yuvarlak hatlı. Yukarıda kayalar sivri ve parçalı.",
+        "en": "The lower part of the slope is rounded. Higher up, the rocks are sharp and broken."
+      },
+      "proof": {
+        "tr": "Kavron’da buzulun yuvarlattığı kaya tümsekleri ve cilalı kayalar bulundu.",
+        "en": "Rock humps rounded by the glacier and polished rocks were found at Kavron."
+      },
+      "infer": {
+        "tr": "Buz, altında kalan kayayı aşındırıp düzler. Buzun üstünde kalan doruklar ise donma ve çözülmeyle parçalanır.",
+        "en": "Ice wears down and smooths the rock beneath it. Peaks that stand above the ice are broken up by freezing and thawing."
+      },
+      "guess": { "tr": "Sınırın bu yamaçtaki yüksekliği.", "en": "The height of this limit on the slope." }
     }
   ],
   "card": {
@@ -154,8 +266,8 @@
     },
     "continents": {
       "level": "inference",
-      "tr": "Kıtalar bugünkü yerindeydi. Buzullar su tuttuğu için deniz seviyesi 100 m’den fazla düşüktü.",
-      "en": "The continents were where they are today. Glaciers held so much water that sea level was more than 100 m lower."
+      "tr": "Kıtalar neredeyse bugünkü yerindeydi. Buzullar su tuttuğu için deniz seviyesi 100 m’den fazla düşüktü.",
+      "en": "The continents were almost where they are today. Glaciers held so much water that sea level was more than 100 m lower."
     },
     "climate": {
       "level": "inference",
@@ -164,23 +276,23 @@
     },
     "land": {
       "level": "evidence",
-      "tr": "U biçimli vadi, moren sırtları, çizikli ve cilalı kayalar, iri bloklar.",
-      "en": "A U-shaped valley, moraine ridges, scratched and polished rocks, large boulders."
+      "tr": "Kaçkarlar’da U biçimli vadiler, moren sırtları, çizikli ve cilalı kayalar.",
+      "en": "U-shaped valleys, moraine ridges, scratched and polished rocks in the Kaçkar Mountains."
     },
     "plants": {
       "level": "inference",
-      "tr": "Soğuk bozkır bitkileri. Buzulun önüne yalnızca seyrek ot ve yosun koyduk.",
-      "en": "Plants of a cold steppe. We placed only sparse grass and moss in front of the glacier."
+      "tr": "Soğuk bozkır bitkileri. Buzulun önüne yalnızca alçak çalılar, seyrek ot ve yosun koyduk.",
+      "en": "Plants of a cold steppe. We placed only low shrubs, sparse grass and moss in front of the glacier."
     },
     "animals": {
       "level": "none",
-      "tr": "Bu vadiden aynı yaşta hayvan fosili kaydı bulamadık. Mamut gibi hayvanları bu yüzden eklemedik.",
-      "en": "We found no record of animal fossils of this age from the valley, so we did not add animals such as mammoths."
+      "tr": "Bu vadiden aynı yaşta hayvan fosili kaydı bulamadık, bu yüzden hayvan eklemedik. Samsun’da ise mamut dişleri bulundu; onlar daha eski türlere ait.",
+      "en": "We found no record of animal fossils of this age from the valley, so we added no animals. Mammoth teeth were found in Samsun, but they belong to older species."
     },
     "change": {
       "level": "evidence",
-      "tr": "Buzul çağları defalarca gelip geçti. Homo sapiens de bu dönemde ortaya çıktı. Buzullar çekilince U biçimli vadiler ve morenler kaldı.",
-      "en": "Ice ages came and went many times. Homo sapiens also appeared in this period. The retreating glaciers left U-shaped valleys and moraines."
+      "tr": "Buzul çağları defalarca gelip geçti. Kuzeyin soğuk bozkırlarında mamutlar yaşadı. *Homo sapiens* bu dönemde ortaya çıktı ve dünyaya yayıldı.",
+      "en": "Ice ages came and went many times. Mammoths lived on the cold steppes of the north. *Homo sapiens* appeared in this period and spread around the world."
     },
     "turkiye": {
       "level": "evidence",
@@ -207,10 +319,10 @@
     },
     "options": [
       { "tr": "Yalnızca bir akarsu", "en": "Only a river" },
-      { "tr": "Kalın bir buzul", "en": "A thick glacier" },
-      { "tr": "Bir yanardağ patlaması", "en": "A volcanic eruption" }
+      { "tr": "Bir yanardağ patlaması", "en": "A volcanic eruption" },
+      { "tr": "Kalın bir buzul", "en": "A thick glacier" }
     ],
-    "right": 1,
+    "right": 2,
     "why": {
       "tr": "Akarsu çoğunlukla V biçimli vadi açar. U biçimi ve paralel çizikler birlikte buzulu gösterir.",
       "en": "A river usually cuts a V-shaped valley. A U shape together with parallel scratches points to a glacier."
@@ -225,6 +337,13 @@
       "title": "Doğu et al. 1993, Kaçkar Dağında Buzul Şekilleri",
       "url": "https://dergipark.org.tr/en/download/article-file/2153048"
     },
-    { "title": "Geosciences 12, 257 (2022), Kaçkar glaciers", "url": "https://www.mdpi.com/2076-3263/12/7/257" }
+    {
+      "title": "Akçar & Schlüchter 2005, Eiszeitalter und Gegenwart 55",
+      "url": "https://egqsj.copernicus.org/articles/55/102/2005/egqsj-55-102-2005.pdf"
+    },
+    {
+      "title": "Shumilovskikh et al. 2014, Climate of the Past 10",
+      "url": "https://cp.copernicus.org/articles/10/939/2014/"
+    }
   ]
 }

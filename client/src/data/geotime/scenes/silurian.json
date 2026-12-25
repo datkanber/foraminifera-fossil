@@ -2,7 +2,7 @@
   "id": "silurian",
   "age": 428,
   "color": "#B3E1B6",
-  "title": { "tr": "Deniz laleleri ve resif", "en": "Sea lilies and a reef" },
+  "title": { "tr": "Denizlaleleri ve resif", "en": "Sea lilies and a reef" },
   "when": { "tr": "430–427 milyon yıl önce", "en": "430–427 million years ago" },
   "where": { "tr": "Wren’s Nest, İngiltere", "en": "Wren’s Nest, England" },
   "epoch": { "tr": "Venlok epoku", "en": "Wenlock Epoch" },
@@ -26,7 +26,7 @@
       "start": [-2, -14],
       "go": {
         "b": { "tr": "Resife çık", "en": "Up onto the reef" },
-        "c": { "tr": "Deniz lalelerine git", "en": "To the sea lilies" }
+        "c": { "tr": "Denizlalelerine git", "en": "To the sea lilies" }
       },
       "narrow": [1, -24]
     },
@@ -52,7 +52,7 @@
       "eye": [-1.5, 13.5, 1.601],
       "start": [8, -14],
       "go": {
-        "c": { "tr": "Deniz lalelerine git", "en": "To the sea lilies" },
+        "c": { "tr": "Denizlalelerine git", "en": "To the sea lilies" },
         "b": { "tr": "Resife çık", "en": "Up onto the reef" }
       },
       "narrow": [12, -6]
@@ -116,7 +116,7 @@
         "en": "A mound covered with corals rises from the sand."
       },
       "proof": {
-        "tr": "Kireçtaşında katmansız, mercek biçimli kütleler var. Çoğu 2–3 metre yüksek, 3–5 metre geniş.",
+        "tr": "Kireçtaşında katmansız, mercek biçimli kütleler var. Çoğu 2–3 metre yüksekliğinde, 3–5 metre genişliğinde.",
         "en": "The limestone holds lens-shaped masses without layers. Most are 2–3 metres high and 3–5 metres wide."
       },
       "infer": {
@@ -144,8 +144,8 @@
         "en": "*Halysites* is one of the corals that built the reefs at Wren’s Nest. In a cut stone the tubes look like links of a chain."
       },
       "infer": {
-        "tr": "Her büyük tüpte polip denen küçük bir hayvan yaşıyordu. Yeni polipler eklendikçe zincir uzuyordu.",
-        "en": "A tiny animal, a polyp, lived in each large tube. The chain grew longer as new polyps were added."
+        "tr": "Her tüpte polip denen küçük bir hayvan yaşıyordu. Yeni polipler eklendikçe zincir uzuyordu.",
+        "en": "A tiny animal, a polyp, lived in each tube. The chain grew longer as new polyps were added."
       },
       "guess": { "tr": "Mercanın pembe rengi.", "en": "The pink colour of the coral." }
     },
@@ -178,14 +178,14 @@
       "node": "c",
       "at": [-3, 6.85, 2.16],
       "level": "evidence",
-      "title": { "tr": "Deniz lalesi", "en": "Sea lily" },
+      "title": { "tr": "Denizlalesi", "en": "Sea lily" },
       "sci": { "tr": "*Periechocrinus*, Crinoidea", "en": "*Periechocrinus*, Crinoidea" },
       "see": {
         "tr": "Uzun bir sapın ucunda bir gövde ve yelpaze gibi açılan kollar var.",
         "en": "A long stalk carries a body with arms spread like a fan."
       },
       "proof": {
-        "tr": "Dudley’den 60’tan fazla deniz lalesi türü biliniyor. Bir taban parçası volkan külüyle örtülüp olduğu gibi korundu.",
+        "tr": "Dudley’den 60’tan fazla denizlalesi türü biliniyor. Deniz tabanının bir bölümü volkan külüyle örtülüp olduğu gibi korundu.",
         "en": "More than 60 species of sea lily are known from Dudley. One patch of sea floor was buried by volcanic ash and preserved as it was."
       },
       "infer": {
@@ -200,13 +200,13 @@
       "at": [-4.35, 4.9, 0.1],
       "level": "evidence",
       "title": { "tr": "Kireçtaşının ham maddesi", "en": "What limestone is made of" },
-      "sci": { "tr": "Deniz lalesi sap parçaları", "en": "Pieces of sea lily stalk" },
+      "sci": { "tr": "Denizlalesi sap parçaları", "en": "Pieces of sea lily stalk" },
       "see": {
         "tr": "Kumda küçük diskler ve boğumlu çubuklar yatıyor.",
         "en": "Small discs and ringed rods lie on the sand."
       },
       "proof": {
-        "tr": "Deniz lalesinin iskeleti yüzlerce kalsit plakadan oluşur. Sap parçaları sık, bütün hayvanlar seyrek bulunur.",
+        "tr": "Denizlalesinin iskeleti yüzlerce kalsit plakadan oluşur. Sap parçaları sık bulunur, hayvanın tamamı ise seyrek.",
         "en": "The skeleton of a sea lily consists of hundreds of calcite plates. Pieces of stalk are common, whole animals are rare."
       },
       "infer": {
@@ -230,12 +230,12 @@
         "en": "A straight, ringed shell hangs in the water, with the arms below and the tip above."
       },
       "proof": {
-        "tr": "*Dawsonoceras* bu kireçtaşında bulunur. Gotland’dan bir kabukta boyuna renk bantları bile korunmuş.",
-        "en": "*Dawsonoceras* occurs in this limestone. A shell from Gotland even preserves colour bands that run along it."
+        "tr": "*Dawsonoceras* bu kireçtaşında bulunur. İsveç’in Gotland Adası’ndan bir kabuğun her yanında boyuna renk bantları korunmuş.",
+        "en": "*Dawsonoceras* occurs in this limestone. A shell from the island of Gotland, Sweden, keeps colour bands on every side, running along it."
       },
       "infer": {
-        "tr": "Mürekkep balığının uzak akrabasıydı. Bantlar kabuğun her yanında var. Bu, hayvanın suda dik durduğunu düşündürüyor.",
-        "en": "It was a distant relative of squid. The bands are on every side of the shell. This suggests that it floated upright."
+        "tr": "Mürekkep balığının uzak akrabasıydı. Bantların kabuğu her yandan sarması, hayvanın suda dik durduğunu düşündürüyor.",
+        "en": "It was a distant relative of squid. Colour bands on every side of the shell suggest that it floated upright."
       },
       "guess": {
         "tr": "Kollarının sayısı, gözleri ve kabuğun renk tonu.",
@@ -296,7 +296,7 @@
     },
     "continents": {
       "level": "inference",
-      "tr": "Kullandığımız modelde Wren’s Nest yaklaşık 19° güney enleminde. Modeller farklı sonuç veriyor. Yer, tropikal kuşaktaydı.",
+      "tr": "Kullandığımız modelde Wren’s Nest yaklaşık 19° güney enleminde. Modeller farklı sonuç veriyor. Burası tropikal kuşaktaydı.",
       "en": "In the model we use, Wren’s Nest lies at about 19° south. Models give different results. The place lay in the tropical belt."
     },
     "climate": {
@@ -316,7 +316,7 @@
     },
     "animals": {
       "level": "evidence",
-      "tr": "Wren’s Nest ve Dudley çevresinden 600’den fazla fosil türü biliniyor: mercanlar, deniz laleleri, trilobitler, dallıbacaklılar.",
+      "tr": "Wren’s Nest ve Dudley çevresinden 600’den fazla fosil türü biliniyor: mercanlar, denizlaleleri, trilobitler, dallıbacaklılar.",
       "en": "More than 600 fossil species are known from Wren’s Nest and Dudley: corals, sea lilies, trilobites and brachiopods."
     },
     "change": {
@@ -353,10 +353,10 @@
     },
     "options": [
       { "tr": "Kayanın lavdan oluştuğunu", "en": "That the rock formed from lava" },
-      { "tr": "Denizin çok derin ve durgun olduğunu", "en": "That the sea was very deep and still" },
-      { "tr": "Dalgaların tabandaki kumu hareket ettirdiğini", "en": "That waves moved the sand on the sea floor" }
+      { "tr": "Dalgaların tabandaki kumu hareket ettirdiğini", "en": "That waves moved the sand on the sea floor" },
+      { "tr": "Denizin çok derin ve durgun olduğunu", "en": "That the sea was very deep and still" }
     ],
-    "right": 2,
+    "right": 1,
     "why": {
       "tr": "Dalga kırışıkları, suyun kumu ileri geri taşımasıyla oluşur. Dalgalar çok derin tabana ulaşmaz. Bu kayaç lav da değildir: içinde mercan fosilleri var.",
       "en": "Ripple marks form when water moves sand back and forth. Waves do not reach a very deep floor. The rock is not lava either: it holds coral fossils."
