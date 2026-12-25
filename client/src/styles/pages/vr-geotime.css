@@ -1036,6 +1036,12 @@
   .vrg-stage:has(.vrg-notice) .vrg-when {
     display: none;
   }
+
+  .vrg-notice { /* must end below the "next point" button */
+    padding: 6px 12px;
+    font-size: 13.5px;
+    line-height: 1.4;
+  }
 }
 
 @media (max-height: 560px) {

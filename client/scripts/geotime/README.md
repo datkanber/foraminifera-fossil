@@ -21,7 +21,7 @@ Every period has four standpoints, `a` to `d`. Each one has four files:
 | --- | --- | --- |
 | `<period>-a-s.webp` | 1024 × 512 | shown at once, until the large one has arrived |
 | `<period>-a.webp` | 6144 × 3072 | screens |
-| `<period>-a-vr.webp` | stereo pair, left eye above right eye | headsets |
+| `<period>-a-vr.webp` | 5760 × 5760, stereo pair: left eye above right eye | headsets |
 | `<period>-a.bin` | 384 × 192 half floats | 1 / distance in every direction: the page needs it to walk through the scene and to know which place was clicked |
 
 `<period>-thumb.webp` is the small picture in the period bar.
@@ -39,6 +39,7 @@ python render.py jurassic look "a:0,-5,95;b:90,0,60"
 # 2. The files of the site. A few minutes per standpoint on a laptop.
 python render.py jurassic full        # all four standpoints
 python render.py jurassic full b      # only standpoint b
+python render.py jurassic encode      # only the files again, after a change of size or quality in render.py
 ```
 
 Yaw 0 is straight ahead (+y) and grows to the right; pitch grows upwards. One unit is one metre for the visitor. In scenes with very small animals the visitor is "shrunk", and the scene says so in `notice`.

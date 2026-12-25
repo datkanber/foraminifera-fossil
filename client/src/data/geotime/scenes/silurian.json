@@ -1,0 +1,374 @@
+{
+  "id": "silurian",
+  "age": 428,
+  "color": "#B3E1B6",
+  "title": { "tr": "Deniz laleleri ve resif", "en": "Sea lilies and a reef" },
+  "when": { "tr": "430–427 milyon yıl önce", "en": "430–427 million years ago" },
+  "where": { "tr": "Wren’s Nest, İngiltere", "en": "Wren’s Nest, England" },
+  "notice": {
+    "tr": "Burada on kat küçüldün. Bir metre gibi görünen uzunluk aslında 10 santimetre.",
+    "en": "You are ten times smaller here. What looks like one metre is really 10 centimetres."
+  },
+  "map": { "time": 428, "then": [-68.4, -19.4], "now": [-2.1, 52.52] },
+  "thumb": [-4, -14, 62],
+  "nodes": {
+    "a": {
+      "eye": [0, 0, 1.234],
+      "start": [-2, -14],
+      "go": {
+        "b": { "tr": "Resife çık", "en": "Up onto the reef" },
+        "c": { "tr": "Deniz lalelerine git", "en": "To the sea lilies" }
+      },
+      "narrow": [1, -24]
+    },
+    "b": {
+      "eye": [8, 9.2, 1.901],
+      "start": [45, -14],
+      "narrow": [34, -21],
+      "go": {
+        "a": { "tr": "Dalga izlerine dön", "en": "Back to the ripple marks" },
+        "d": { "tr": "Kabuklu düzlüğe in", "en": "Down to the shell bed" }
+      }
+    },
+    "c": {
+      "eye": [-6, 6, 1.626],
+      "start": [82, -6],
+      "go": {
+        "a": { "tr": "Dalga izlerine dön", "en": "Back to the ripple marks" },
+        "d": { "tr": "Kabuklu düzlüğe ilerle", "en": "On to the shell bed" }
+      },
+      "narrow": [77, 7]
+    },
+    "d": {
+      "eye": [-1.5, 13.5, 1.601],
+      "start": [8, -14],
+      "go": {
+        "c": { "tr": "Deniz lalelerine git", "en": "To the sea lilies" },
+        "b": { "tr": "Resife çık", "en": "Up onto the reef" }
+      },
+      "narrow": [12, -6]
+    }
+  },
+  "spots": [
+    {
+      "id": "calymene",
+      "node": "a",
+      "at": [0.05, 2.25, 0.12],
+      "level": "evidence",
+      "title": { "tr": "Dudley böceği", "en": "The Dudley Bug" },
+      "sci": { "tr": "*Calymene blumenbachii*", "en": "*Calymene blumenbachii*" },
+      "see": {
+        "tr": "Gövde yan yana üç bölümden oluşuyor. Arkasında kumda bir iz var.",
+        "en": "The body has three parts side by side. Behind it runs a trail in the sand."
+      },
+      "proof": {
+        "tr": "Dudley’deki kireçtaşından çok sayıda *Calymene* fosili çıktı. Aynı kayaçta hayvanların bıraktığı oyuk ve izler de var.",
+        "en": "Many *Calymene* fossils come from the limestone at Dudley. The same rock also holds burrows and trails left by animals."
+      },
+      "infer": {
+        "tr": "Böcek değil, trilobittir. Gövdesi eklemli olduğu için bükülebiliyordu.",
+        "en": "It is a trilobite, not an insect. Its jointed body could bend."
+      },
+      "guess": {
+        "tr": "Rengi, duyargaları, bacakları ve bu izin sahibi.",
+        "en": "Its colour, feelers, legs, and that it made this trail."
+      }
+    },
+    {
+      "id": "ripples",
+      "node": "a",
+      "at": [1.5, 3.9, 0],
+      "level": "evidence",
+      "title": { "tr": "Dalganın izi", "en": "The mark of waves" },
+      "sci": { "tr": "Dalga kırışıkları", "en": "Ripple marks" },
+      "see": {
+        "tr": "Kum, uzun sırtlar ve çukurlar hâlinde dalgalanıyor.",
+        "en": "The sand rises and falls in long ridges and troughs."
+      },
+      "proof": {
+        "tr": "Wren’s Nest’teki büyük bir kaya yüzeyi eski deniz tabanıdır. Üzerinde dalga kırışıkları açıkça görülüyor.",
+        "en": "A large rock face at Wren’s Nest is an old sea floor. Ripple marks are clearly visible on it."
+      },
+      "infer": {
+        "tr": "Deniz sığdı: dalgaların hareketi tabandaki kuma ulaşıyordu.",
+        "en": "The sea was shallow: the motion of the waves reached the sand on the bottom."
+      },
+      "guess": { "tr": "Sırtların sahnedeki boyu ve yönü.", "en": "The size and direction of the ridges in this scene." }
+    },
+    {
+      "id": "reef",
+      "node": "a",
+      "dir": [60, -2, 9],
+      "level": "evidence",
+      "title": { "tr": "Küçük resif", "en": "A small reef" },
+      "sci": { "tr": "Biyoherm", "en": "Bioherm" },
+      "see": {
+        "tr": "Kum düzlüğünden mercanlarla kaplı bir tepecik yükseliyor.",
+        "en": "A mound covered with corals rises from the sand."
+      },
+      "proof": {
+        "tr": "Kireçtaşında katmansız, mercek biçimli kütleler var. Çoğu 2–3 metre yüksek, 3–5 metre geniş.",
+        "en": "The limestone holds lens-shaped masses without layers. Most are 2–3 metres high and 3–5 metres wide."
+      },
+      "infer": {
+        "tr": "Mercanlar üst üste büyüyerek küçük resifler kurdu. Resif, tek bir hayvanın değil birçok canlının eseridir.",
+        "en": "Corals growing on top of each other built small reefs. A reef is the work of many living things, not of one."
+      },
+      "guess": {
+        "tr": "Tepeciğin tabandan yüksekliği ve mercanların yeri.",
+        "en": "How far the mound stood above the sand and where each coral grew."
+      }
+    },
+    {
+      "id": "halysites",
+      "node": "b",
+      "at": [8.96, 10.78, 1.09],
+      "level": "evidence",
+      "title": { "tr": "Zincir mercan", "en": "Chain coral" },
+      "sci": { "tr": "*Halysites*", "en": "*Halysites*" },
+      "see": {
+        "tr": "Küçük tüpler tek sıra hâlinde diziliyor. Sıralar birleşip aralarında boşluk bırakıyor.",
+        "en": "Small tubes stand in single rows. The rows join and leave gaps between them."
+      },
+      "proof": {
+        "tr": "*Halysites*, Wren’s Nest’teki resifleri kuran mercanlardan biridir. Taşın kesitinde tüpler zincir halkasına benzer.",
+        "en": "*Halysites* is one of the corals that built the reefs at Wren’s Nest. In a cut stone the tubes look like links of a chain."
+      },
+      "infer": {
+        "tr": "Her büyük tüpte polip denen küçük bir hayvan yaşıyordu. Yeni polipler eklendikçe zincir uzuyordu.",
+        "en": "A tiny animal, a polyp, lived in each large tube. The chain grew longer as new polyps were added."
+      },
+      "guess": { "tr": "Mercanın pembe rengi.", "en": "The pink colour of the coral." }
+    },
+    {
+      "id": "favosites",
+      "node": "b",
+      "at": [10.28, 10.25, 1.59],
+      "level": "evidence",
+      "title": { "tr": "Bal peteği mercanı", "en": "Honeycomb coral" },
+      "sci": { "tr": "*Favosites*", "en": "*Favosites*" },
+      "see": {
+        "tr": "Yüzey, birbirine değen köşeli gözlerle kaplı.",
+        "en": "The surface is covered with angular cells that touch each other."
+      },
+      "proof": {
+        "tr": "Wren’s Nest resiflerinin asıl kurucuları, soyu tükenmiş tabulat mercanlardı. En önemlileri *Favosites* ve *Heliolites*.",
+        "en": "Tabulate corals, now extinct, were the main builders of the Wren’s Nest reefs, above all *Favosites* and *Heliolites*."
+      },
+      "infer": {
+        "tr": "Gözler burada bitişik, zincir mercanda ise sıra hâlinde. Bu fark, iki mercanı taşta ayırt ettirir.",
+        "en": "Here the cells are packed together, in chain coral they stand in rows. This difference tells the two apart in stone."
+      },
+      "guess": {
+        "tr": "Sarı rengi. Poliplerin yumuşak bölümleri gösterilmedi.",
+        "en": "The yellow colour. The soft parts of the polyps are not shown."
+      }
+    },
+    {
+      "id": "crinoid",
+      "node": "c",
+      "at": [-3, 6.85, 2.16],
+      "level": "evidence",
+      "title": { "tr": "Deniz lalesi", "en": "Sea lily" },
+      "sci": { "tr": "*Periechocrinus*, Crinoidea", "en": "*Periechocrinus*, Crinoidea" },
+      "see": {
+        "tr": "Uzun bir sapın ucunda bir gövde ve yelpaze gibi açılan kollar var.",
+        "en": "A long stalk carries a body with arms spread like a fan."
+      },
+      "proof": {
+        "tr": "Dudley’den 60’tan fazla deniz lalesi türü biliniyor. Bir taban parçası volkan külüyle örtülüp olduğu gibi korundu.",
+        "en": "More than 60 species of sea lily are known from Dudley. One patch of sea floor was buried by volcanic ash and preserved as it was."
+      },
+      "infer": {
+        "tr": "Bitki değil, denizyıldızının akrabası bir hayvandır. Kollarıyla sudaki besin parçacıklarını topluyordu.",
+        "en": "It is not a plant but an animal related to starfish. Its arms caught bits of food in the water."
+      },
+      "guess": { "tr": "Renkleri ve akıntıya göre eğilmeleri.", "en": "Their colours and the way they lean in the current." }
+    },
+    {
+      "id": "stems",
+      "node": "c",
+      "at": [-4.35, 4.9, 0.1],
+      "level": "evidence",
+      "title": { "tr": "Kireçtaşının ham maddesi", "en": "What limestone is made of" },
+      "sci": { "tr": "Deniz lalesi sap parçaları", "en": "Pieces of sea lily stalk" },
+      "see": {
+        "tr": "Kumda küçük diskler ve boğumlu çubuklar yatıyor.",
+        "en": "Small discs and ringed rods lie on the sand."
+      },
+      "proof": {
+        "tr": "Deniz lalesinin iskeleti yüzlerce kalsit plakadan oluşur. Sap parçaları sık, bütün hayvanlar seyrek bulunur.",
+        "en": "The skeleton of a sea lily consists of hundreds of calcite plates. Pieces of stalk are common, whole animals are rare."
+      },
+      "infer": {
+        "tr": "Hayvan ölünce plakalar dağılıyordu. İskelet ve kabuk parçaları birikip zamanla kireçtaşına dönüştü.",
+        "en": "After death the plates fell apart. Bits of skeleton and shell piled up and in time became limestone."
+      },
+      "guess": {
+        "tr": "Parçaların kumdaki yeri ve sıklığı.",
+        "en": "Where the pieces lie on the sand and how many there are."
+      }
+    },
+    {
+      "id": "nautiloid",
+      "node": "d",
+      "at": [-0.68, 16.7, 1.55],
+      "level": "evidence",
+      "title": { "tr": "Düz kabuklu avcı", "en": "Hunter in a straight shell" },
+      "sci": { "tr": "*Dawsonoceras*", "en": "*Dawsonoceras*" },
+      "see": {
+        "tr": "Halkalı, düz bir kabuk suda duruyor. Kollar aşağıda, kabuğun ucu yukarıda.",
+        "en": "A straight, ringed shell hangs in the water, with the arms below and the tip above."
+      },
+      "proof": {
+        "tr": "*Dawsonoceras* bu kireçtaşında bulunur. Gotland’dan bir kabukta boyuna renk bantları bile korunmuş.",
+        "en": "*Dawsonoceras* occurs in this limestone. A shell from Gotland even preserves colour bands that run along it."
+      },
+      "infer": {
+        "tr": "Mürekkep balığının uzak akrabasıydı. Bantlar kabuğun her yanında var. Bu, hayvanın suda dik durduğunu düşündürüyor.",
+        "en": "It was a distant relative of squid. The bands are on every side of the shell. This suggests that it floated upright."
+      },
+      "guess": {
+        "tr": "Kollarının sayısı, gözleri ve kabuğun renk tonu.",
+        "en": "The number of arms, the eyes and the shade of the shell."
+      }
+    },
+    {
+      "id": "rolled",
+      "node": "d",
+      "at": [0.25, 15.95, 0.55],
+      "level": "evidence",
+      "title": { "tr": "Tortop olmuş trilobit", "en": "Rolled-up trilobite" },
+      "sci": { "tr": "*Calymene*", "en": "*Calymene*" },
+      "see": {
+        "tr": "Bu trilobit yürümüyor. Baş ile kuyruk birbirine kapanmış.",
+        "en": "This trilobite is not walking. Its head and tail have closed together."
+      },
+      "proof": {
+        "tr": "Silüriyen kayaçlarında tortop olmuş *Calymene* fosilleri de bulunuyor.",
+        "en": "Fossils of rolled-up *Calymene* are also found in Silurian rocks."
+      },
+      "infer": {
+        "tr": "Sert kabuk yalnızca sırtı örtüyordu. Hayvan, bugünkü tespih böceği gibi yuvarlanıp yumuşak karnını koruyordu.",
+        "en": "The hard shell covered only the back. By rolling up like a woodlouse today, the animal protected its soft underside."
+      },
+      "guess": { "tr": "Neden şimdi yuvarlandığı.", "en": "Why it has rolled up at this moment." }
+    },
+    {
+      "id": "atrypa",
+      "node": "d",
+      "at": [-2.55, 15.25, 0.15],
+      "level": "evidence",
+      "title": { "tr": "Dallıbacaklı kabukları", "en": "Lamp shells" },
+      "sci": { "tr": "*Atrypa reticularis*, Brachiopoda", "en": "*Atrypa reticularis*, Brachiopoda" },
+      "see": {
+        "tr": "Yuvarlak kabuklarda çizgiler yelpaze gibi açılıyor.",
+        "en": "Ribs fan out across the rounded shells."
+      },
+      "proof": {
+        "tr": "*Atrypa reticularis*, Wren’s Nest’in deniz tabanı fosilleri arasında. *Atrypa* kireçtaşının birkaç düzeyinde bulundu.",
+        "en": "*Atrypa reticularis* is one of the sea floor fossils of Wren’s Nest. *Atrypa* was found at several levels of the limestone."
+      },
+      "infer": {
+        "tr": "Midyeye benzer ama midye değildir. İki kabuk arasında sudan besin süzen bir dallıbacaklıdır.",
+        "en": "It looks like a mussel but is not one. It is a brachiopod, which filtered food from water between its two shells."
+      },
+      "guess": {
+        "tr": "Kabukların bu kadar sık durması ve rengi.",
+        "en": "That the shells lie so close together, and their colour."
+      }
+    }
+  ],
+  "card": {
+    "date": {
+      "level": "evidence",
+      "tr": "Silüriyen, Homeriyen çağı, yaklaşık 430–427 milyon yıl önce. Kayaç: Much Wenlock Kireçtaşı.",
+      "en": "Silurian, Homerian age, about 430–427 million years ago. The rock is the Much Wenlock Limestone."
+    },
+    "continents": {
+      "level": "inference",
+      "tr": "Kullandığımız modelde Wren’s Nest yaklaşık 19° güney enleminde. Modeller farklı sonuç veriyor. Yer, tropikal kuşaktaydı.",
+      "en": "In the model we use, Wren’s Nest lies at about 19° south. Models give different results. The place lay in the tropical belt."
+    },
+    "climate": {
+      "level": "inference",
+      "tr": "Sıcak ve sığ bir tropikal deniz. Küçük resifler, bugünkü tropikal denizlerdeki yama resiflerine benzetiliyor.",
+      "en": "A warm, shallow tropical sea. The small reefs are compared with patch reefs in tropical seas today."
+    },
+    "land": {
+      "level": "evidence",
+      "tr": "Burası deniz tabanıydı: kireç kumu, çamur ve küçük resifler. Bugün kireçtaşı ve şeyl.",
+      "en": "This was a sea floor with lime sand, mud and small reefs. Today it is limestone and shale."
+    },
+    "plants": {
+      "level": "evidence",
+      "tr": "Sahne su altında, kara bitkisi yok. Aynı dönemde karada *Cooksonia* gibi birkaç santimetrelik, yapraksız bitkiler vardı.",
+      "en": "The scene is under water, so it has no land plants. On land at that time grew leafless plants a few centimetres tall, such as *Cooksonia*."
+    },
+    "animals": {
+      "level": "evidence",
+      "tr": "Wren’s Nest ve Dudley çevresinden 600’den fazla fosil türü biliniyor: mercanlar, deniz laleleri, trilobitler, dallıbacaklılar.",
+      "en": "More than 600 fossil species are known from Wren’s Nest and Dudley: corals, sea lilies, trilobites and brachiopods."
+    },
+    "change": {
+      "level": "inference",
+      "tr": "Karada küçük bitkiler yayıldı ve karadaki yaşam çeşitlendi. Denizde ise bu sahnedeki gibi resifler çoğaldı.",
+      "en": "Small plants spread on land and life on land became more varied. In the sea, reefs like the one in this scene flourished."
+    },
+    "turkiye": {
+      "level": "evidence",
+      "tr": "İstanbul çevresinde *Halysites*’li Silüriyen kireçtaşı var. Güneydoğudaki Dadaş Formasyonu ise resif değildir. Tabanında koyu renkli, ince katmanlı bir çamur kayacı (şeyl) vardır.",
+      "en": "Silurian limestone with *Halysites* occurs around İstanbul. The Dadaş Formation in the south-east is not a reef. At its base lies dark shale, a thin-layered mud rock."
+    }
+  },
+  "figure": {
+    "title": { "tr": "Tortop olan trilobit", "en": "How a trilobite rolls up" },
+    "alt": {
+      "tr": "Solda üstten görülen açık trilobit, sağda yandan görülen, baş ve kuyruğu birleşmiş trilobit.",
+      "en": "Left, a stretched-out trilobite from above. Right, a trilobite from the side with head and tail closed together."
+    },
+    "note": {
+      "tr": "Baş tek parçaydı, kuyruk da öyle. Aradaki gövde ise eklemliydi. Gövde kıvrılınca yumuşak karın içeride kalıyordu. Şemadır, ölçekli değil.",
+      "en": "The head was one solid piece, and so was the tail. The body between them was jointed. When it curled, the soft belly was inside. A diagram, not to scale."
+    },
+    "labels": [
+      { "tr": "Açık, üstten", "en": "Open, from above" },
+      { "tr": "Kapalı, yandan", "en": "Closed, from the side" },
+      { "tr": "Ortada: karın", "en": "Centre: the belly" }
+    ]
+  },
+  "quiz": {
+    "q": {
+      "tr": "Wren’s Nest’teki kaya yüzeyinde dalga kırışıkları var. Bu neyi gösterir?",
+      "en": "A rock face at Wren’s Nest carries ripple marks. What does this show?"
+    },
+    "options": [
+      { "tr": "Kayanın lavdan oluştuğunu", "en": "That the rock formed from lava" },
+      { "tr": "Denizin çok derin ve durgun olduğunu", "en": "That the sea was very deep and still" },
+      { "tr": "Dalgaların tabandaki kumu hareket ettirdiğini", "en": "That waves moved the sand on the sea floor" }
+    ],
+    "right": 2,
+    "why": {
+      "tr": "Dalga kırışıkları, suyun kumu ileri geri taşımasıyla oluşur. Dalgalar çok derin tabana ulaşmaz. Bu kayaç lav da değildir: içinde mercan fosilleri var.",
+      "en": "Ripple marks form when water moves sand back and forth. Waves do not reach a very deep floor. The rock is not lava either: it holds coral fossils."
+    }
+  },
+  "sources": [
+    {
+      "title": "Aldridge et al. 2000, British Silurian Stratigraphy, JNCC",
+      "url": "https://data.jncc.gov.uk/data/40858749-02b0-4b7b-8fd8-e1fdfc30b643/gcr-v19-british-silurian-stratigraphy-c4.pdf"
+    },
+    {
+      "title": "Dudley Council, Dudley Museum at the Archives",
+      "url": "https://www.dudley.gov.uk/things-to-do/museums/dudley-museum-at-the-archives/in-the-beginning/"
+    },
+    {
+      "title": "Manda & Turek 2015, Estonian Journal of Earth Sciences",
+      "url": "https://doi.org/10.3176/earth.2015.13"
+    },
+    {
+      "title": "Sayar 1979, Türkiye Jeoloji Kurumu Bülteni",
+      "url": "https://www.jmo.org.tr/resimler/ekler/c1b33f8f6c629c4_ek.pdf"
+    }
+  ]
+}
