@@ -7,7 +7,7 @@ import Markers from "../components/vr-geotime/Markers";
 import PeriodDock from "../components/vr-geotime/PeriodDock";
 import SceneCard from "../components/vr-geotime/SceneCard";
 import WalkPad from "../components/vr-geotime/WalkPad";
-import { createTour, examined, plain } from "../components/vr-geotime/tourStore";
+import { createTour, examined, plain, years } from "../components/vr-geotime/tourStore";
 import { TEXT } from "../components/vr-geotime/tourText";
 import "../styles/pages/vr-geotime.css";
 
@@ -138,6 +138,9 @@ function Tour({ tour, stage }) {
   );
 
   const fingers = window.matchMedia?.("(pointer: coarse)").matches;
+  const small = window.matchMedia?.("(min-width: 341px) and (max-width: 640px), (max-height: 560px)").matches;
+  const task = <span className="vrg-task"><b>{t.task}:</b> {scene.task[lang]}</span>;
+  const taskHint = small && notice?.task && task; // larger screens show it below the title, the smallest only in the scene card
   const hints = [
     notice?.scale && scene.notice[lang],
     notice?.how && (fingers ? t.howTouch : t.how),
@@ -151,13 +154,16 @@ function Tour({ tour, stage }) {
 
       <header className="vrg-head">
         <div>
-          <p className="vrg-period-name">{scene.period.name[lang]}</p>
+          <p className="vrg-period-name">{t.period(scene.period.name[lang])}<span>, {years(scene.period, lang)}</span></p>
           <h1><Rich text={scene.title[lang]} /></h1>
           <p className="vrg-when">{scene.when[lang]}, {scene.where[lang]}</p>
+          {task}
           <div className="vrg-found">
-            <p className="vrg-count" role="status">
-              {!state.ready ? t.loading : seen === all ? t.countDone : t.count(seen, all)}
-            </p>
+            {(state.ready || !state.error) && (
+              <p className="vrg-count" role="status">
+                {!state.ready || state.waiting ? t.loading : seen === all ? t.countDone : t.count(seen, all)}
+              </p>
+            )}
             {state.ready && onward}
           </div>
         </div>
@@ -189,7 +195,7 @@ function Tour({ tour, stage }) {
           {t.failedPicture} <button type="button" onClick={tour.retry}>{t.retry}</button>
         </p>
       ) : (
-        !spot && hints.length > 0 && <p className="vrg-notice" role="status">{hints.join(" ")}</p>
+        !spot && (taskHint || hints.length > 0) && <p className="vrg-notice" role="status">{taskHint}{hints.join(" ")}</p>
       )}
 
       <p className="vrg-hidden" role="status">{stop && plain(t.stop(stop.label[lang], stop.points))}</p>
@@ -214,12 +220,17 @@ export default function VRGeoTime() {
 
   useEffect(() => {
     let made;
+    let first = true;
     try {
       made = createTour(canvas.current, {
         lang,
         sceneId: location.hash.slice(1),
-        // The address names the period, so that a teacher can send a link to it.
-        onScene: (scene) => window.history.replaceState(window.history.state, "", `#${scene.id}`),
+        // The address names the period, so that a teacher can send a link to it and the back button returns to the one before.
+        onScene(scene) {
+          const hash = `#${scene.id}`;
+          if (window.location.hash !== hash) window.history[first ? "replaceState" : "pushState"](window.history.state, "", hash);
+          first = false;
+        },
       });
     } catch (e) { // no WebGL, or a browser that is too old
       console.error(e);

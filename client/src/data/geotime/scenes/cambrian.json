@@ -5,6 +5,15 @@
   "title": { "tr": "Kambriyen denizi", "en": "Cambrian sea" },
   "when": { "tr": "518 milyon yıl önce", "en": "518 million years ago" },
   "where": { "tr": "Chengjiang, Güney Çin", "en": "Chengjiang, South China" },
+  "epoch": { "tr": "2. epok", "en": "Epoch 2" },
+  "task": {
+    "tr": "Deniz tabanındaki canlıları ve bıraktıkları izleri incele.",
+    "en": "Examine the animals of the sea floor and the traces they left."
+  },
+  "goal": {
+    "tr": "Erken hayvan yaşamını ve fosil kanıtlarını tanımak.",
+    "en": "Get to know early animal life and the fossil evidence for it."
+  },
   "notice": {
     "tr": "Burada 10 kat küçüldün: 8 santimetrelik trilobit sana 80 santimetre görünür.",
     "en": "You are 10 times smaller here: a trilobite 8 centimetres long looks 80 centimetres long."

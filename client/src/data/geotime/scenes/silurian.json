@@ -5,6 +5,15 @@
   "title": { "tr": "Deniz laleleri ve resif", "en": "Sea lilies and a reef" },
   "when": { "tr": "430–427 milyon yıl önce", "en": "430–427 million years ago" },
   "where": { "tr": "Wren’s Nest, İngiltere", "en": "Wren’s Nest, England" },
+  "epoch": { "tr": "Venlok epoku", "en": "Wenlock Epoch" },
+  "task": {
+    "tr": "Resifi kuran canlıları bul. Dalga izlerine bak: su sığ mıydı?",
+    "en": "Find the animals that built the reef. Look at the ripple marks: was the water shallow?"
+  },
+  "goal": {
+    "tr": "Kireçtaşının canlı kalıntılarından nasıl oluştuğunu anlamak.",
+    "en": "Understand how limestone forms from the remains of living things."
+  },
   "notice": {
     "tr": "Burada on kat küçüldün. Bir metre gibi görünen uzunluk aslında 10 santimetre.",
     "en": "You are ten times smaller here. What looks like one metre is really 10 centimetres."

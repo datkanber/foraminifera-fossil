@@ -5,6 +5,15 @@
   "title": { "tr": "Kömür bataklığı", "en": "Coal swamp" },
   "when": { "tr": "319–318 milyon yıl önce", "en": "319–318 million years ago" },
   "where": { "tr": "Kozlu, Zonguldak", "en": "Kozlu, Zonguldak, Türkiye" },
+  "epoch": { "tr": "Erken Pensilvaniyen epoku", "en": "Early Pennsylvanian Epoch" },
+  "task": {
+    "tr": "Bitki kalıntılarını yer altındaki katman kesitiyle karşılaştır.",
+    "en": "Compare the plant remains with the layers under the ground."
+  },
+  "goal": {
+    "tr": "Bir ekosistem ile kömür oluşumu arasındaki bağlantıyı anlamak.",
+    "en": "Understand the link between an ecosystem and the formation of coal."
+  },
   "map": { "time": 319, "then": [34.1, -8.9], "now": [31.75, 41.44] },
   "thumb": [-10, 2, 78],
   "nodes": {

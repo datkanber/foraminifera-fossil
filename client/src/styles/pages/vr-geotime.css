@@ -165,6 +165,10 @@
   font-weight: 600;
 }
 
+.vrg-period-name span {
+  font-weight: 400;
+}
+
 .vrg-head h1 {
   font-size: clamp(24px, 2.5vw, 34px);
   font-weight: 500;
@@ -175,6 +179,35 @@
 
 .vrg-when {
   margin-top: 4px !important;
+}
+
+@media (max-width: 640px), (max-height: 560px) {
+  .vrg-period-name span {
+    display: none; /* small screens show the years only in the scene card */
+  }
+}
+
+/* Below the title. On small screens there is no room for it there: the first hint says it. */
+.vrg-task {
+  display: block;
+  max-width: 64ch;
+}
+
+.vrg-task b {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+@media (max-width: 640px), (max-height: 560px) {
+  .vrg-head .vrg-task {
+    display: none;
+  }
+}
+
+@media (max-height: 900px) {
+  .has-evidence .vrg-head .vrg-task { /* an open evidence card reaches up to it */
+    display: none;
+  }
 }
 
 .vrg-found {
@@ -225,6 +258,28 @@
   border: 1px solid var(--line);
 }
 
+/* Small screens do not show the whole card at once: the way on stays in sight, and the text fades out above it. */
+@media (max-width: 640px), (max-height: 560px) {
+  .vrg-stage .vrg-evidence {
+    padding-bottom: 0;
+  }
+
+  .vrg-onward {
+    position: sticky;
+    bottom: 0;
+    margin: 0 -20px;
+    padding: 24px 20px 14px;
+    background: linear-gradient(transparent, var(--panel) 22px);
+    pointer-events: none;
+  }
+
+  .vrg-evidence .vrg-next {
+    width: 100%;
+    margin-top: 0;
+    background: #2A2A2F;
+  }
+}
+
 .vrg-tools {
   display: flex;
   flex: none;
@@ -258,6 +313,7 @@
   color: #FFFFFF;
   cursor: pointer;
   pointer-events: auto;
+  touch-action: none; /* a drag that begins here turns the view */
   will-change: transform;
 }
 
@@ -292,6 +348,17 @@
   border-radius: 0;
   background: none;
   transform: translateY(-2px) rotate(-45deg);
+}
+
+/* The point whose card is open: only a frame, so that the thing itself stays visible. */
+.vrg-pin.is-open i {
+  border-color: var(--accent);
+  background: none;
+  box-shadow: 0 0 0 1.5px rgba(11, 11, 12, 0.6), inset 0 0 0 1.5px rgba(11, 11, 12, 0.6);
+}
+
+.vrg-pin.is-open i::after {
+  display: none;
 }
 
 .vrg-pin.is-go {
@@ -329,6 +396,11 @@
   translate: -50% 0;
   transition: opacity var(--motion-btn) ease;
   pointer-events: none;
+}
+
+.vrg-pin[data-high] span {
+  top: 48px;
+  bottom: auto;
 }
 
 .vrg-pin:is(:hover, :focus-visible, .is-open, .is-aim) i {
@@ -606,6 +678,21 @@
   color: #E7E7EB;
 }
 
+.vrg-parts .vrg-strip {
+  margin: 16px 0;
+}
+
+.vrg-parts dt span {
+  flex-basis: 100%; /* the years stand below the name */
+  color: var(--soft);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.vrg-parts [aria-current] dt {
+  color: var(--accent);
+}
+
 .vrg-globe {
   display: grid;
   grid-template-columns: 148px minmax(0, 1fr);
@@ -682,6 +769,18 @@
   text-align: left;
 }
 
+.vrg-quiz .vrg-next {
+  margin-top: 12px;
+  border-color: transparent;
+  background: var(--primary);
+  font-size: inherit;
+  font-weight: 600;
+}
+
+.vrg-quiz .vrg-next:hover {
+  background: var(--primary-hover);
+}
+
 .vrg-quiz button.is-right {
   border-color: #3FAE78;
   background: #12482F;
@@ -735,9 +834,12 @@
 
 .vrg-era > p {
   margin-bottom: 5px;
+  overflow: hidden;
   color: var(--soft);
   font-size: 12.5px;
   line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .vrg-period {
@@ -1001,6 +1103,9 @@
 
   .vrg-notice {
     max-width: calc(100% - 2 * var(--edge) - 58px); /* the assistant button and the compass are beside it */
+    padding: 8px 12px;
+    font-size: 14px;
+    line-height: 1.4;
   }
 
   .vrg-pad {
@@ -1028,6 +1133,16 @@
 
   .has-evidence .vrg-head > div:first-child {
     visibility: visible;
+  }
+
+  /* The card takes more than half of the picture: what it is about needs the rest. */
+  .has-evidence .vrg-head :is(.vrg-period-name, h1, .vrg-when),
+  .has-evidence .vrg-tools {
+    display: none;
+  }
+
+  .has-evidence .vrg-found {
+    margin-top: 0;
   }
 }
 
@@ -1066,6 +1181,7 @@
 
   .vrg-evidence {
     top: var(--top);
+    bottom: 10px;
     max-height: none;
   }
 
@@ -1079,8 +1195,42 @@
     line-height: 1.4;
   }
 
-  .vrg-stage:has(.vrg-notice) :is(.vrg-when, .vrg-found) { /* no room for both */
+  /* While the first hint is open there is no room below the title: the button to the next point stands beside it. */
+  .vrg-stage:has(.vrg-notice) :is(.vrg-when, .vrg-count) {
     display: none;
+  }
+
+  .vrg-stage:has(.vrg-notice) .vrg-head > div:first-child {
+    display: grid;
+    grid-template-columns: auto auto;
+    column-gap: 18px;
+  }
+
+  .vrg-stage:has(.vrg-notice) .vrg-found {
+    grid-area: 1 / 2 / 3;
+    align-self: center;
+    margin: 0;
+  }
+
+  @media (max-width: 760px) { /* not even there: a smaller title makes room below it */
+    .vrg-head h1 {
+      font-size: 20px;
+    }
+
+    .vrg-stage:has(.vrg-notice) .vrg-head > div:first-child {
+      display: block;
+    }
+
+    .vrg-stage:has(.vrg-notice) .vrg-found {
+      margin-top: 6px;
+    }
+  }
+
+  @media (max-height: 340px) {
+    .vrg-stage:has(.vrg-notice) .vrg-period-name,
+    .vrg-pad {
+      display: none;
+    }
   }
 }
 

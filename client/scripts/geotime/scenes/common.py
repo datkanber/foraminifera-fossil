@@ -529,6 +529,7 @@ def save_distance(path, width=1024):
     s = bpy.context.scene
     r, c, form = s.render, s.cycles, s.render.image_settings
     kept = [(r, k, getattr(r, k)) for k in ("resolution_x", "resolution_y", "filepath", "use_multiview")] + [(c, k, getattr(c, k)) for k in ("samples", "use_denoising", "use_adaptive_sampling")]
+    views = form.views_format  # Blender forgets it when the file format changes
     layer = bpy.context.view_layer
     layer.use_pass_z = True
     r.resolution_x, r.resolution_y, r.use_multiview = width, width // 2, False
@@ -555,6 +556,8 @@ def save_distance(path, width=1024):
     form.file_format, form.color_mode, form.color_depth = "PNG", "RGB", "8"
     for thing, key, value in kept:
         setattr(thing, key, value)
+    if r.use_multiview:
+        form.views_format = views
     layer.use_pass_z = False
 
 
@@ -583,6 +586,9 @@ def render(nodes, name, volume=False, exposure=0.0, look="AgX - Base Contrast", 
     c.transmission_bounces, c.volume_bounces, c.transparent_max_bounces = 4, 1 if volume else 0, 12
     c.caustics_reflective = c.caustics_refractive = False
     c.sample_clamp_indirect = 4.0
+    # The haze is a glow in every material. Without this line Cycles takes each leaf and stone for a lamp.
+    for m in bpy.data.materials:
+        m.cycles.emission_sampling = "NONE"
     s.render.use_persistent_data = True
     s.view_settings.view_transform = "AgX"
     s.view_settings.look = look

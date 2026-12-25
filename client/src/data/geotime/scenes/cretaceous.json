@@ -1,0 +1,386 @@
+{
+  "id": "cretaceous",
+  "age": 67,
+  "color": "#9BD674",
+  "title": { "tr": "Kretase denizi", "en": "Cretaceous sea" },
+  "when": { "tr": "67 milyon yıl önce", "en": "67 million years ago" },
+  "where": { "tr": "Devrekani, Kastamonu", "en": "Devrekani, Kastamonu, Türkiye" },
+  "epoch": { "tr": "Geç Kretase epoku", "en": "Late Cretaceous Epoch" },
+  "task": {
+    "tr": "Mosasaurun denizde yaşadığını gösteren özellikleri bul ve çenesini incele.",
+    "en": "Find the features that show the mosasaur lived in the sea, and examine its jaw."
+  },
+  "goal": {
+    "tr": "Bir hayvanın nasıl yaşadığını kemiklerinden ve dişlerinden çıkarmak.",
+    "en": "Work out from bones and teeth how an animal lived."
+  },
+  "notice": {
+    "tr": "Burada her şey gerçek boyunda. Yalnız sudaki minik kabukları yaklaşık 300 kat büyüttük.",
+    "en": "Everything here is life-size. Only the tiny shells in the water are drawn about 300 times larger."
+  },
+  "map": { "time": 67, "then": [36.9, 31.7], "now": [33.85, 41.6] },
+  "thumb": [-24, 12, 66],
+  "nodes": {
+    "a": {
+      "eye": [0, 0, 1.499],
+      "start": [-13, -1],
+      "narrow": [-15, 9],
+      "go": { "c": { "tr": "Açık ağzın önüne yaklaş", "en": "Move up to the open jaws" } }
+    },
+    "b": {
+      "eye": [6.5, 14.5, 0.835],
+      "start": [-138, -17],
+      "narrow": [-138, -26],
+      "go": {
+        "c": { "tr": "Yaşayan hayvana dön", "en": "Back to the living animal" },
+        "d": { "tr": "Katmanlı basamağa git", "en": "Go to the layered step" }
+      }
+    },
+    "c": {
+      "eye": [3.7, 4.3, 1.425],
+      "start": [-52, 10],
+      "narrow": [-49, 22],
+      "go": {
+        "a": { "tr": "Geri çekil, bütün gövdeyi gör", "en": "Back off to see the whole body" },
+        "b": { "tr": "Kumdaki çeneye ilerle", "en": "On to the jaw in the sand" }
+      }
+    },
+    "d": {
+      "eye": [-2.6, 18, 0.95],
+      "start": [-56, -6],
+      "narrow": [-42, 2],
+      "go": { "b": { "tr": "Çenenin yanına dön", "en": "Back to the jaw" } }
+    }
+  },
+  "spots": [
+    {
+      "id": "mosasaur",
+      "node": "a",
+      "at": [-3.62, 6.59, 2.69],
+      "side": "left",
+      "level": "evidence",
+      "title": { "tr": "Dev deniz sürüngeni", "en": "Giant sea reptile" },
+      "sci": { "tr": "*Mosasaurus hoffmannii*", "en": "*Mosasaurus hoffmannii*" },
+      "see": {
+        "tr": "Uzun çeneli, dört yüzgeçli, iri bir hayvan önünden geçiyor. Belirgin bir boynu yok.",
+        "en": "A huge animal with long jaws and four paddles is passing by. It has no clear neck."
+      },
+      "proof": {
+        "tr": "Üst çenesinin parçaları, dişleri ve bir elmacık kemiği Devrekani’de bulundu. Gövdenin biçimi başka yerlerdeki iskeletlerden biliniyor.",
+        "en": "Pieces of its upper jaw, its teeth and a cheekbone were found at Devrekani. The shape of the body is known from skeletons found elsewhere."
+      },
+      "infer": {
+        "tr": "Dinozor değildi. Kertenkele ve yılanlarla aynı büyük gruptandı ve denizde yaşıyordu.",
+        "en": "It was not a dinosaur. It belonged to the same large group as lizards and snakes, and it lived in the sea."
+      },
+      "guess": {
+        "tr": "Boyu. Burada 11 metre; yayınlardaki tahminler yaklaşık 11 ile 17 metre arasında.",
+        "en": "The length: 11 metres here. Published estimates run from about 11 to 17."
+      }
+    },
+    {
+      "id": "tail",
+      "node": "a",
+      "at": [-8.23, 5.9, 1.95],
+      "side": "left",
+      "level": "inference",
+      "title": { "tr": "Aşağı kıvrılan kuyruk", "en": "Tail that bends down" },
+      "sci": { "tr": "Kuyruk yüzgeci", "en": "Tail fluke" },
+      "see": {
+        "tr": "Kuyruğun ucunda iki lob var. Alttaki lob daha uzun.",
+        "en": "The tail ends in two lobes. The lower lobe is longer."
+      },
+      "proof": {
+        "tr": "Ürdün’de bulunan başka bir mosasaur fosilinde kuyruk yüzgecinin yumuşak kenarı da korunmuş.",
+        "en": "In another mosasaur fossil, from Jordan, the soft outline of the tail fluke is preserved too."
+      },
+      "infer": {
+        "tr": "Bu hayvanlar kuyruklarını iki yana sallayarak, köpek balıklarına benzer biçimde yüzüyordu.",
+        "en": "These animals swam by beating the tail from side to side, much as sharks do."
+      },
+      "guess": {
+        "tr": "Kuyruk yüzgecinin kenarı. Devrekani’de kuyruk bulunmadı.",
+        "en": "The outline of the fluke. No tail was found at Devrekani."
+      }
+    },
+    {
+      "id": "surface",
+      "node": "a",
+      "dir": [8, 46, 14],
+      "level": "inference",
+      "title": { "tr": "Nefes almak için yukarı", "en": "Up for a breath" },
+      "sci": { "tr": "Akciğer solunumu", "en": "Breathing with lungs" },
+      "see": {
+        "tr": "Başının üstünde su yüzeyi parlıyor. Güneş ışınları aşağı iniyor.",
+        "en": "The surface of the water shines above you. Sunbeams reach down."
+      },
+      "proof": {
+        "tr": "Mosasaurlar sürüngendir. Davutlar Formasyonu’ndaki küçük kabuklular da sığ bir denizi gösteriyor.",
+        "en": "Mosasaurs are reptiles. Small shelled crustaceans in the Davutlar Formation also point to a shallow sea."
+      },
+      "infer": {
+        "tr": "Bütün sürüngenler gibi havayla soluyorlardı. Bu yüzden düzenli olarak yüzeye çıkmaları gerekiyordu.",
+        "en": "Like all reptiles they breathed air. So they had to come up to the surface regularly."
+      },
+      "guess": {
+        "tr": "Suyun 17 metre derin olması. Kesin derinliği bilmiyoruz.",
+        "en": "The depth of 17 metres. We do not know the exact depth."
+      }
+    },
+    {
+      "id": "bite",
+      "node": "c",
+      "at": [0.6, 6.67, 2.98],
+      "level": "evidence",
+      "title": { "tr": "Avcının dişleri", "en": "Teeth of a hunter" },
+      "sci": { "tr": "Kenar dişleri", "en": "Marginal teeth" },
+      "see": {
+        "tr": "İki çene boyunca sivri, geriye kıvrık dişler sıralanıyor.",
+        "en": "Pointed teeth that curve backwards line both jaws."
+      },
+      "proof": {
+        "tr": "Devrekani’deki üst çene parçalarında bu dişlerden yaklaşık on iki tane var.",
+        "en": "The upper jaw pieces from Devrekani hold about a dozen of these teeth."
+      },
+      "infer": {
+        "tr": "Et yiyen bir avcıydı. Geriye kıvrık dişler kaygan avın kaçmasını zorlaştırıyordu.",
+        "en": "It was a meat-eating hunter. Teeth that curve backwards made it hard for slippery prey to escape."
+      },
+      "guess": {
+        "tr": "Ağzın bu anda açık olması ve dişlerin rengi.",
+        "en": "The mouth being open at this moment and the colour of the teeth."
+      }
+    },
+    {
+      "id": "paddle",
+      "node": "c",
+      "at": [-1.42, 6.33, 1.8],
+      "level": "inference",
+      "title": { "tr": "Yüzgeç olmuş bacak", "en": "A leg turned paddle" },
+      "sci": { "tr": "Yüzgeç biçimli üye", "en": "Paddle-shaped limb" },
+      "see": {
+        "tr": "Göğsün iki yanında geniş, yassı birer yüzgeç var. Parmaklar ayrı ayrı görünmüyor.",
+        "en": "A broad, flat paddle sits on each side of the chest. No separate toes can be seen."
+      },
+      "proof": {
+        "tr": "Mosasaur iskeletlerinde yüzgecin içinde beş parmağın kemikleri var. Ürdün’deki bir fosilde yüzgecin dış kenarı da korunmuş.",
+        "en": "In mosasaur skeletons the paddle holds the bones of five toes. In a fossil from Jordan the outline of the paddle is preserved too."
+      },
+      "infer": {
+        "tr": "Ataları karada yürüyen kertenkelelerdi. Bacakları suda dönmeye ve dengeye yarayan yüzgeçlere dönüştü.",
+        "en": "Its ancestors were lizards that walked on land. Their legs became paddles for steering and balance in the water."
+      },
+      "guess": {
+        "tr": "Yüzgecin boyu ve kenarı. Devrekani’de yüzgeç kemiği bulunmadı.",
+        "en": "The size and outline of the paddle. No paddle bones were found at Devrekani."
+      }
+    },
+    {
+      "id": "skin",
+      "node": "c",
+      "at": [-1.65, 6.79, 3.25],
+      "level": "inference",
+      "title": { "tr": "Koyu sırt, açık karın", "en": "Dark back, pale belly" },
+      "sci": { "tr": "Melanin, renk maddesi", "en": "Melanin, a pigment" },
+      "see": {
+        "tr": "Sırt koyu mavi-gri, karın soluk. Aralarındaki sınır lekeli.",
+        "en": "The back is dark blue-grey and the belly is pale. The border between them is blotchy."
+      },
+      "proof": {
+        "tr": "Başka bir mosasaurun fosil derisinde koyu renk maddesi melanin bulundu.",
+        "en": "Melanin, a dark pigment, was found in the fossil skin of another mosasaur."
+      },
+      "infer": {
+        "tr": "Mosasaurların en azından bir bölümü koyu renkliydi. Koyu deri ısınmaya veya gizlenmeye yaramış olabilir.",
+        "en": "At least some mosasaurs were dark. Dark skin may have helped them warm up or hide."
+      },
+      "guess": {
+        "tr": "Soluk karın ve lekeler. Bugünkü açık deniz hayvanlarına bakarak çizdik.",
+        "en": "The pale belly and the blotches, drawn after open-sea animals of today."
+      }
+    },
+    {
+      "id": "jaw",
+      "node": "b",
+      "at": [5.05, 12.98, -0.24],
+      "level": "evidence",
+      "title": { "tr": "Kumdaki üst çene", "en": "Upper jaw in the sand" },
+      "sci": { "tr": "*Mosasaurus hoffmannii*", "en": "*Mosasaurus hoffmannii*" },
+      "see": {
+        "tr": "Üst çenenin ön bölümü ters dönmüş. İki sıra sivri diş yukarı bakıyor, bazı dişler eksik.",
+        "en": "The front of an upper jaw lies upside down. Two rows of pointed teeth face up. Some are missing."
+      },
+      "proof": {
+        "tr": "Sağ ve sol üst çene parçaları Beyler Barajı’nın yanında, kumlu kireçtaşında bulundu. Kaya, Kretase’nin en son katmanlarından.",
+        "en": "Pieces of both upper jaws were found in sandy limestone beside the Beyler Dam, in the very last layers of the Cretaceous."
+      },
+      "infer": {
+        "tr": "Bilim insanları bu parçaların *Mosasaurus hoffmannii* türünden olduğunu belirledi. Ölen hayvanın kemiklerini kum ve kireç çamuru örtmüştü.",
+        "en": "Scientists identified the pieces as the species *Mosasaurus hoffmannii*. Sand and lime mud had covered the bones of the dead animal."
+      },
+      "guess": {
+        "tr": "Çenenin duruşu ve bütünlüğü. Gerçek fosil kırık parçalardan oluşuyor.",
+        "en": "The position of the jaw and its good state. The real fossil is in pieces."
+      }
+    },
+    {
+      "id": "tooth",
+      "node": "b",
+      "at": [5.73, 12.93, -0.33],
+      "level": "evidence",
+      "title": { "tr": "Dişin içindeki diş", "en": "A tooth within a tooth" },
+      "sci": { "tr": "Yedek diş", "en": "Replacement tooth" },
+      "see": {
+        "tr": "Kumda tek bir diş yatıyor. Açık renkli ucu sivri, kökü kalın.",
+        "en": "A single tooth lies in the sand. Its pale tip is pointed and its root is thick."
+      },
+      "proof": {
+        "tr": "Araştırmacılar Devrekani’deki bir dişi kesti. İçinde büyümekte olan yeni bir diş vardı.",
+        "en": "Researchers cut open one of the teeth from Devrekani. A new tooth was growing inside it."
+      },
+      "infer": {
+        "tr": "Aşınan veya kırılan dişin yerine yenisi geliyordu. Kesilen yerdeki diş dokusu, içindeki ince çizgilere göre yaklaşık 511 günde birikmişti.",
+        "en": "New teeth took the place of worn or broken ones. Judging by its fine growth lines, the tooth tissue at the cut had taken about 511 days to build up."
+      },
+      "guess": { "tr": "Dişin tek başına burada yatması.", "en": "The tooth lying here on its own." }
+    },
+    {
+      "id": "layers",
+      "node": "d",
+      "at": [-5.7, 19.6, 0.75],
+      "level": "evidence",
+      "title": { "tr": "Üst üste deniz tabanları", "en": "Sea floors in a stack" },
+      "sci": { "tr": "Davutlar Formasyonu, kumlu kireçtaşı", "en": "Davutlar Formation, sandy limestone" },
+      "see": {
+        "tr": "Alçak basamakta sert ve yumuşak katmanlar sıralanıyor. Dibinde kırık taşlar, önünde kum dalgacıkları var.",
+        "en": "Hard and soft layers alternate in the low step. Broken stones lie at its foot, sand ripples in front."
+      },
+      "proof": {
+        "tr": "Çene fosili sarımsı, yumrulu ve kumlu kireçtaşından çıktı.",
+        "en": "The fossil jaw came out of yellowish, lumpy, sandy limestone."
+      },
+      "infer": {
+        "tr": "Her katman bir zamanlar deniz tabanıydı. Alttaki katman üsttekinden daha yaşlıdır. Kum karadan geldi; kıyı uzak değildi.",
+        "en": "Each layer was once the sea floor. A lower layer is older than the one above it. The sand came from land, so the coast was not far away."
+      },
+      "guess": {
+        "tr": "Deniz tabanındaki bu basamak. Katmanları görebilmen için ekledik.",
+        "en": "This step in the sea floor. We added it so that you can see the layers."
+      }
+    },
+    {
+      "id": "forams",
+      "node": "d",
+      "at": [-3.577, 19.449, 1.04],
+      "level": "evidence",
+      "title": { "tr": "Zamanı gösteren kabuklar", "en": "Shells that tell the time" },
+      "sci": { "tr": "*Abathomphalus mayaroensis*", "en": "*Abathomphalus mayaroensis*" },
+      "see": {
+        "tr": "Suda beyaz, loblu kabuklar süzülüyor. Odacıkları bir sarmal boyunca büyüyor.",
+        "en": "White, lobed shells drift in the water. Their chambers grow larger along a spiral."
+      },
+      "proof": {
+        "tr": "Davutlar Formasyonu’ndan 16 planktonik foraminifer türü bildirildi. Biri *Abathomphalus mayaroensis*.",
+        "en": "Sixteen species of planktonic foraminifera are reported from the Davutlar Formation. One is *Abathomphalus mayaroensis*."
+      },
+      "infer": {
+        "tr": "Bu tür yalnız Kretase’nin sonunda yaşadı. Bulunduğu katmanın yaşını bu yüzden gösterir. Ölünce dibe inen kabuklar kireç çamuruna karıştı.",
+        "en": "This species lived only at the end of the Cretaceous, so it tells the age of a layer. When they died, the shells sank and became part of the lime mud."
+      },
+      "guess": {
+        "tr": "Kabukların boyu ve sayısı. Gerçekte bir kum tanesi kadardılar.",
+        "en": "The size and number of the shells. Real ones were as small as sand grains."
+      }
+    }
+  ],
+  "card": {
+    "date": {
+      "level": "evidence",
+      "tr": "Kretase’nin son bölümü, yaklaşık 67–66 milyon yıl önce. Kayaçlar bugün Devrekani’deki Davutlar Formasyonu.",
+      "en": "The last part of the Cretaceous, about 67–66 million years ago. The rocks are now the Davutlar Formation at Devrekani."
+    },
+    "continents": {
+      "level": "inference",
+      "tr": "Kullandığımız modelde Devrekani yaklaşık 32° kuzey enleminde. Modeller farklı sonuç veriyor: 32° ile 43° arası.",
+      "en": "In the model we use, Devrekani lies at about 32° north. Models give different results, from 32° to 43°."
+    },
+    "climate": {
+      "level": "inference",
+      "tr": "Devrekani için ölçüm bulamadık. Aynı dönemde Hollanda ve Belçika’daki denizin ortalama sıcaklığı, fosil kabuklara göre yaklaşık 20 °C idi.",
+      "en": "We found no measurements for Devrekani. At the same time the sea in the Netherlands and Belgium averaged about 20 °C, judging by fossil shells."
+    },
+    "land": {
+      "level": "evidence",
+      "tr": "Kıyıya yakın, sığ bir deniz. Tabanda kum ve kireç çamuru birikti, sonra kumlu kireçtaşına dönüştü.",
+      "en": "A shallow sea close to the coast. Sand and lime mud settled on the floor and later became sandy limestone."
+    },
+    "plants": {
+      "level": "evidence",
+      "tr": "Deniz tabanında bitki göstermedik. Davutlar Formasyonu’ndaki polenler, yakındaki karada çiçekli bitkilerin yetiştiğini gösteriyor.",
+      "en": "We show no plants on the sea floor. Pollen in the Davutlar Formation shows that flowering plants grew on land nearby."
+    },
+    "animals": {
+      "level": "evidence",
+      "tr": "*Mosasaurus*. Sudaki minik foraminiferler hayvan değil, tek hücreli canlılardır. Bazı katmanlarda iri ammonitler (mürekkep balığı akrabaları) ve yengeçler de var; onları göstermedik.",
+      "en": "*Mosasaurus*. The tiny foraminifera in the water are not animals but single-celled organisms. Some layers also hold large ammonites (squid relatives) and crabs, not shown here."
+    },
+    "change": {
+      "level": "evidence",
+      "tr": "Çiçekli bitkiler yayıldı, Kuzey Amerika’da *Tyrannosaurus* yaşadı. 66 milyon yıl önce çarpan asteroit kuş olmayan dinozorları, mosasaurları ve çoğu planktonik foraminiferi yok etti.",
+      "en": "Flowering plants spread; *Tyrannosaurus* lived in North America. The asteroid impact 66 million years ago wiped out non-bird dinosaurs, mosasaurs and most planktonic foraminifera."
+    },
+    "turkiye": {
+      "level": "evidence",
+      "tr": "Bu sahne Türkiye’den. Fosil, Ankara’da Hacettepe Üniversitesi Jeoloji Mühendisliği Bölümü’nde. Göynük yakınında çarpmadan kalan ince, kızıl bir katman da bulundu.",
+      "en": "This scene is in Türkiye. The fossil is at Hacettepe University in Ankara, in Geological Engineering. Near Göynük a thin reddish layer left by the impact was found."
+    }
+  },
+  "figure": {
+    "title": { "tr": "Mosasaur dişinin kesiti", "en": "Section through a mosasaur tooth" },
+    "alt": {
+      "tr": "Çene kemiğine kökle tutunan sivri bir diş. Kökün içindeki boşlukta küçük bir yedek diş büyüyor.",
+      "en": "A pointed tooth held in the jawbone by its root. A small replacement tooth grows in a hollow in the root."
+    },
+    "note": {
+      "tr": "Devrekani’deki bir diş kesilince içinden yeni bir diş çıktı. Yeni diş büyüdükçe eskisinin yerini alıyordu. Şemadır, ölçekli değil.",
+      "en": "When a tooth from Devrekani was cut open, a new one was found inside. As it grew, it took the place of the old one. A diagram, not to scale."
+    },
+    "labels": [
+      { "tr": "Sivri diş ucu", "en": "Pointed tooth crown" },
+      { "tr": "Kalın kök", "en": "Thick root" },
+      { "tr": "Yeni büyüyen diş", "en": "New tooth growing" },
+      { "tr": "Çene kemiği", "en": "Jawbone" }
+    ]
+  },
+  "quiz": {
+    "q": {
+      "tr": "Devrekani’deki mosasaur dişi kesilince içinde küçük bir diş daha görüldü. Bu neyi gösterir?",
+      "en": "When the mosasaur tooth from Devrekani was cut open, a second small tooth was seen inside. What does this show?"
+    },
+    "options": [
+      { "tr": "Hayvanın başka bir mosasauru yediğini", "en": "That the animal had eaten another mosasaur" },
+      { "tr": "Hayvanın yavru olduğunu", "en": "That the animal was a baby" },
+      { "tr": "Dişlerin yenilendiğini", "en": "That the teeth were replaced" }
+    ],
+    "right": 2,
+    "why": {
+      "tr": "Yeni diş eskisinin içinde büyüyordu. Yutulan bir diş orada olamazdı. Yalnız yavrular değil, yetişkinler de diş yeniliyordu.",
+      "en": "The new tooth was growing inside the old one. A swallowed tooth could not end up there. Adults replaced their teeth too, not only babies."
+    }
+  },
+  "sources": [
+    {
+      "title": "Tunoğlu & Bardet 2006, Türkiye Jeoloji Bülteni",
+      "url": "https://dergipark.org.tr/tr/download/article-file/289834"
+    },
+    {
+      "title": "Chinsamy, Tunoğlu & Thomas 2012, Bulletin de la Société Géologique de France",
+      "url": "https://aperta.ulakbim.gov.tr/records/88355"
+    },
+    { "title": "Lindgren et al. 2013, Nature Communications", "url": "https://lup.lub.lu.se/record/4170477" },
+    {
+      "title": "Açıkalın et al. 2015, Cretaceous Research",
+      "url": "https://dspace.library.uu.nl/handle/1874/329919"
+    }
+  ]
+}

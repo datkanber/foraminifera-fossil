@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { describe, test } from "node:test";
-import { PERIODS } from "../src/data/geotime/periods.js";
+import { BEFORE, ERAS, PERIODS } from "../src/data/geotime/periods.js";
 import { CARD_ROWS, TEXT } from "../src/components/vr-geotime/tourText.js";
 import { route } from "../src/components/vr-geotime/ways.js";
 
@@ -34,6 +34,15 @@ test("the periods follow each other without gaps", () => {
   assert.equal(PERIODS.at(-1).to, 0);
 });
 
+test("the four parts of Earth history follow each other and hold the periods", () => {
+  assert.equal(BEFORE.to, ERAS[0].from);
+  for (const era of ERAS) {
+    const inside = PERIODS.filter((p) => p.era === era.id);
+    assert.deepEqual([era.from, era.to], [inside[0].from, inside.at(-1).to], era.id);
+  }
+  checkTexts([BEFORE, ...ERAS], "parts");
+});
+
 test("the page has the same words in both languages", () => {
   assert.deepEqual(shape(TEXT.en), shape(TEXT.tr));
 });
@@ -54,6 +63,7 @@ for (const period of PERIODS) {
     test("lies in its period and has complete texts", () => {
       assert.equal(scene.id, period.id);
       assert.ok(scene.age <= period.from && scene.age >= period.to, `${scene.age} is outside the period`);
+      for (const key of ["title", "when", "where", "epoch", "task", "goal"]) assert.ok(scene[key], `${key} is missing`);
       checkTexts(scene, period.id);
     });
 
@@ -73,6 +83,7 @@ for (const period of PERIODS) {
       for (const spot of scene.spots) {
         assert.ok(LEVELS.includes(spot.level), spot.id);
         assert.ok(spot.at || spot.dir, `${spot.id} has no position`);
+        assert.ok(!spot.side || spot.side === "left", `${spot.id}: unknown side`); // of its headset panel
         for (const key of ["title", "sci", "see", "proof", "infer"]) assert.ok(spot[key], `${spot.id}.${key}`);
       }
     });

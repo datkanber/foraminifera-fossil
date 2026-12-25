@@ -5,6 +5,15 @@
   "title": { "tr": "Kaçkar buzul vadisi", "en": "Kaçkar glacier valley" },
   "when": { "tr": "22 bin yıl önce", "en": "22,000 years ago" },
   "where": { "tr": "Kavron Vadisi, Rize", "en": "Kavron Valley, Rize, Türkiye" },
+  "epoch": { "tr": "Pleyistosen epoku", "en": "Pleistocene Epoch" },
+  "task": {
+    "tr": "Buzulun aşındırdığı vadiyi ve taşıdığı malzemeleri incele.",
+    "en": "Examine the valley the glacier wore down and the material it carried."
+  },
+  "goal": {
+    "tr": "İklimin yeryüzü şekillerini nasıl değiştirdiğini anlamak.",
+    "en": "Understand how climate changes the shape of the land."
+  },
   "map": { "time": 0, "then": [41.1, 40.9], "now": [41.1, 40.9] },
   "thumb": [0, -2, 60],
   "nodes": {

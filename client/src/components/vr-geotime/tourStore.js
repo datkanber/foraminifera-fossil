@@ -1,4 +1,5 @@
 import { loadCoast, SCENES } from "../../data/geotime";
+import { BEFORE, ERAS } from "../../data/geotime/periods";
 import { drawGlobe, facing, readCoast } from "./globe";
 import { CARD_ROWS, TEXT } from "./tourText";
 import { bearing, createTourWorld, direction, turn } from "./tourWorld";
@@ -37,6 +38,37 @@ export const examined = (state, scene) => scene.spots.filter((p) => state.found.
 export const evidenceRows = (spot, lang) =>
   ["see", "proof", "infer", "guess"].filter((k) => spot[k]).map((k) => [TEXT[lang][k], spot[k][lang]]);
 
+/** The scene that comes next in time. After the last one there is none. */
+export const following = (scene) => SCENES[SCENES.indexOf(scene) + 1];
+
+/** What the scene card says under one heading. The date also names the place. */
+export const cardText = (scene, key, lang) => (key === "date" ? `${scene.where[lang]}. ` : "") + scene.card[key][lang];
+
+/** "143–66 million years ago": start and end of a period or an era, rounded as in textbooks. */
+export const years = ({ from, to }, lang) => {
+  const t = TEXT[lang];
+  const age = (n) => (n < 10 ? n : Math.round(n)).toLocaleString(lang);
+  return to ? `${age(from)}–${t.then(age(to))}` : `${t.then(age(from))}–${t.now.toLocaleLowerCase(lang)}`;
+};
+
+/** Eon › era › period › epoch: daily speech calls all of them "periods", a geologist does not. */
+export const ranks = ({ period, epoch }, lang) => {
+  const t = TEXT[lang];
+  const era = ERAS.find((e) => e.id === period.era);
+  const whole = (name) => name.replaceAll(" ", "\u00a0"); // a line breaks between two ranks, not inside a name
+  const names = [t.eon, t.era(era.name[lang]), t.period(period.name[lang]), epoch[lang]].map(whole);
+  names[2] += ` (${years(period, lang)})`;
+  return names.join(" › ");
+};
+
+/** The four big parts of Earth history: name, what happened, years. */
+export const partRows = (lang) =>
+  [BEFORE, ...ERAS].map((part) => [
+    `${part.when ? part.name[lang] : TEXT[lang].era(part.name[lang])}: ${part.life[lang]}`,
+    part.story[lang],
+    part.when ? part.when[lang] : years(part, lang),
+  ]);
+
 /** The drawing with its labels in one language. */
 export const labelled = (scene, lang) =>
   scene.drawing.replace(/\{(\d+)\}/g, (_, i) =>
@@ -56,11 +88,12 @@ export function createTour(canvas, { lang, sceneId, onScene }) {
     spot: null,
     markers: [],
     aim: null, // the marker a click would choose
-    notice: null, // { scale, how, noWay, look }: which hints to show
+    notice: null, // { task, scale, how, noWay, look }: which hints to show
     led: false, // the open point was chosen by "next point", not by the visitor
     stop: null, // { label, points }: said by a screen reader after a walk
     progress: 0, // of the sharp picture, 0–1
     ready: false, // the first picture is on screen
+    waiting: false, // another period was chosen, but its picture is not here yet
     moving: false,
     error: false,
     presenting: false,
@@ -97,10 +130,11 @@ export function createTour(canvas, { lang, sceneId, onScene }) {
 
   const world = createTourWorld(canvas, {
     frame: () => watchers.forEach((f) => f()),
-    leaving: () => set({ moving: true }),
+    leaving: () => set({ moving: true, waiting: false }),
     shown(pictures) {
       standing = pictures;
-      set({ moving: false, ready: true });
+      set({ moving: false, ready: true, waiting: false });
+      labelMenu();
       mark();
       if (standing !== state.scene.pictures[state.node]) return; // the next picture is on its way
       if (plan.length) onward();
@@ -119,7 +153,10 @@ export function createTour(canvas, { lang, sceneId, onScene }) {
       wanted = false;
       if (state.notice && !state.notice.how) set({ notice: null }); // how to move stays until it was done once
     },
-    progress: (progress) => set({ progress }),
+    progress(progress) {
+      set({ progress });
+      labelMenu();
+    },
     error(e) {
       console.error(e);
       halt();
@@ -129,7 +166,8 @@ export function createTour(canvas, { lang, sceneId, onScene }) {
       // After a walk that failed the visitor still stands at the old place: everything there goes on working.
       const { pictures } = state.scene;
       const node = Object.keys(pictures).find((n) => pictures[n] === standing) || missing;
-      set({ error: true, moving: false, node });
+      set({ error: true, moving: false, waiting: false, node });
+      labelMenu();
       if (node !== missing) mark();
       if (world.presenting) panelError();
     },
@@ -149,11 +187,16 @@ export function createTour(canvas, { lang, sceneId, onScene }) {
       halt();
       held = null;
       set({ presenting, spot: null });
-      if (!presenting) mark();
+      mark();
     },
     xrReady: panelIntro,
   });
-  world.setMenuLabel(text().vr.menu);
+  /** A headset shows no progress bar: there the menu button says that the sharp picture is still on its way. */
+  function labelMenu() {
+    const loading = (state.waiting || state.progress < 1) && !state.error;
+    world.setMenuLabel(loading ? text().vr.loading : text().vr.menu);
+  }
+  labelMenu();
 
   const checkSupport = () => world.vrSupport().then((support) => set({ support }));
   checkSupport();
@@ -174,6 +217,7 @@ export function createTour(canvas, { lang, sceneId, onScene }) {
       label: plain(p.title[state.lang]),
       pos: fromEye(eye, p),
       done: found.includes(spotKey(scene, p)),
+      open: p === state.spot,
     }));
     const markers = [...paths, ...spots].map((m) => ({ ...m, color: scene.color }));
     world.setMarkers(markers);
@@ -187,8 +231,9 @@ export function createTour(canvas, { lang, sceneId, onScene }) {
     const scene = SCENES.find((s) => s.id === id) || SCENES[0];
     if (scene === state.scene && node === state.node && !state.error) return;
     if (state.scene) world.setMarkers([]); // they belong to the picture that is leaving
-    lesson = { scale: !!scene.notice, how: !moved };
-    set({ scene, node, spot: null, aim: null, stop: null, markers: [], error: false, notice: lesson });
+    lesson = { task: true, scale: !!scene.notice, how: !moved };
+    set({ scene, node, spot: null, aim: null, stop: null, markers: [], error: false, waiting: state.ready, notice: lesson });
+    labelMenu();
     const [yaw, pitch] = firstView(scene.nodes[node]);
     halt();
     walked = null;
@@ -199,14 +244,17 @@ export function createTour(canvas, { lang, sceneId, onScene }) {
 
   const AHEAD = []; // keep looking where the visitor looks now
 
-  /** Move to another standpoint and turn to a view on the way: to what it is about, unless told otherwise. */
-  function walk(to, [yaw, pitch] = firstView(state.scene.nodes[to])) {
+  /**
+   * Move to another standpoint and turn to a view on the way: to what it is about, unless told otherwise.
+   * In a headset only those who are being guided (`ahead`) are turned.
+   */
+  function walk(to, [yaw, pitch] = firstView(state.scene.nodes[to]), ahead = false) {
     const { scene } = state;
     moved = true;
     walked = scene.nodes[state.node].go[to] || Object.values(scene.nodes).find((n) => n.go[to]).go[to];
     keepFocus();
     set({ node: to, spot: null, notice: null, aim: null, error: false });
-    world.show(scene.pictures[to], { walk: true, yaw, pitch });
+    world.show(scene.pictures[to], { walk: true, yaw, pitch, ahead });
     if (world.presenting) show(null);
   }
 
@@ -216,7 +264,7 @@ export function createTour(canvas, { lang, sceneId, onScene }) {
     setOff = performance.now();
     const to = plan.shift();
     const spot = !plan.length && state.scene.spots.find((p) => p.id === goal);
-    walk(to, spot ? bearing(fromEye(state.scene.nodes[to].eye, spot)) : AHEAD);
+    walk(to, spot ? bearing(fromEye(state.scene.nodes[to].eye, spot)) : AHEAD, !!spot);
   }
 
   /** Take the visitor to a point that was not opened yet: the nearest one here, else one at the nearest standpoint. */
@@ -233,6 +281,7 @@ export function createTour(canvas, { lang, sceneId, onScene }) {
     const spot = left.reduce((a, b) => (effort(b) < effort(a) ? b : a));
     keepFocus();
     closeSpot();
+    if (world.presenting) show(null);
     goal = spot.id;
     plan = route(scene.nodes, node, spot.node);
     if (plan.length) onward();
@@ -385,7 +434,11 @@ export function createTour(canvas, { lang, sceneId, onScene }) {
     if (world.presenting) panelEvidence(spot);
   }
 
-  const closeSpot = () => { if (state.spot) set({ spot: null }); };
+  const closeSpot = () => {
+    if (!state.spot) return;
+    set({ spot: null });
+    if (world.presenting) mark(); // the name above the point goes away
+  };
 
   function answer(index) {
     set({ answers: { ...state.answers, [state.scene.id]: index } });
@@ -402,7 +455,8 @@ export function createTour(canvas, { lang, sceneId, onScene }) {
   let explained = false;
   function panelIntro() {
     const { scene, lang: l } = state;
-    const rows = scene.notice ? [["", scene.notice[l]]] : [];
+    const rows = [[text().task, scene.task[l]], [text().goal, scene.goal[l]]];
+    if (scene.notice) rows.push(["", scene.notice[l]]);
     if (!explained) rows.push(["", text().vr.intro]);
     explained = true;
     show({
@@ -426,8 +480,9 @@ export function createTour(canvas, { lang, sceneId, onScene }) {
       sub: spot.sci[state.lang],
       rows: evidenceRows(spot, state.lang),
       buttons: seen < all
-        ? [{ text: t.vr.close, act: "close", tone: "main" }]
+        ? [{ text: t.next, act: "next", tone: "main" }, { text: t.vr.close, act: "close" }]
         : [{ text: t.toQuiz, act: "quiz", tone: "main" }, { text: t.vr.close, act: "close" }],
+      left: spot.side === "left",
     }, yaw);
   }
 
@@ -443,31 +498,35 @@ export function createTour(canvas, { lang, sceneId, onScene }) {
         tone: s === state.scene ? "on" : "plain",
       })),
       foot: [
-        { act: "card:0", text: t.card },
-        { act: "quiz", text: t.quiz },
-        { act: "exit", text: t.exit },
-        { act: "close", text: t.close, tone: "main" },
+        [
+          ...(examined(state, state.scene) < state.scene.spots.length ? [{ act: "next", text: text().next }] : []),
+          { act: "card:0", text: t.card },
+          { act: "quiz", text: t.quiz },
+        ],
+        [{ act: "turn", text: t.turn }, { act: "exit", text: t.exit }, { act: "close", text: t.close, tone: "main" }],
       ],
     });
   }
 
-  const CARD_PAGES = [CARD_ROWS.slice(0, 2), CARD_ROWS.slice(2, 5), CARD_ROWS.slice(5), []]; // the last page is the drawing
+  const CARD_PAGES = [CARD_ROWS.slice(0, 2), CARD_ROWS.slice(2, 5), CARD_ROWS.slice(5), "parts", "drawing"];
   async function panelCard(page, stay) {
     const { scene, lang: l } = state;
     const t = text();
     const mine = ++turnOfPanel;
     const picture = await cardPicture(page);
     if (mine !== turnOfPanel) return;
-    const drawing = page === CARD_PAGES.length - 1;
+    const what = CARD_PAGES[page];
     show({
       tag: `${t.vr.card} ${page + 1}/${CARD_PAGES.length}`,
-      title: drawing ? scene.figure.title[l] : scene.title[l],
+      title: { drawing: scene.figure.title[l], parts: t.partsTitle }[what] || scene.title[l],
+      sub: (page === 0 || what === "parts") && ranks(scene, l),
       picture,
       long: true,
       stay,
-      rows: drawing
-        ? [["", scene.figure.note[l]]]
-        : CARD_PAGES[page].map((k) => [t.card[k], scene.card[k][l], t.level[scene.card[k].level]]),
+      rows:
+        what === "drawing" ? [["", scene.figure.note[l]]]
+        : what === "parts" ? partRows(l)
+        : what.map((k) => [t.card[k], cardText(scene, k, l), t.level[scene.card[k].level]]),
       buttons: [
         { text: t.vr.next, act: `card:${(page + 1) % CARD_PAGES.length}`, tone: "main" },
         { text: t.vr.close, act: "close" },
@@ -514,6 +573,7 @@ export function createTour(canvas, { lang, sceneId, onScene }) {
     const t = text();
     const given = state.answers[scene.id];
     const { q, options, right, why } = scene.quiz;
+    const after = given === right && following(scene);
     show({
       tag: t.quizTitle,
       title: t.vr.quizTitle,
@@ -522,7 +582,8 @@ export function createTour(canvas, { lang, sceneId, onScene }) {
       rows: [["", q[l]], ...(given == null ? [] : [["", given === right ? `${t.right} ${why[l]}` : t.wrong]])],
       buttons: [
         ...options.map((o, i) => ({ text: plain(o[l]), act: `answer:${i}`, tone: given !== i ? "plain" : i === right ? "right" : "wrong" })),
-        { text: t.vr.close, act: "close", tone: "main" },
+        ...(after ? [{ text: t.onward(after.period.name[l]), act: `scene:${after.id}`, tone: "main" }] : []),
+        { text: t.vr.close, act: "close", tone: after ? "plain" : "main" },
       ],
     });
   }
@@ -539,6 +600,7 @@ export function createTour(canvas, { lang, sceneId, onScene }) {
     const [what, arg] = name.split(":");
     if (what !== "answer") closeSpot();
     if (what === "menu") panelMenu();
+    if (what === "next") next();
     if (what === "scene") {
       if (arg === state.scene.id && state.node === "a" && !state.error) show(null);
       else open(arg);
@@ -550,6 +612,10 @@ export function createTour(canvas, { lang, sceneId, onScene }) {
       panelQuiz(true);
     }
     if (what === "close") show(null);
+    if (what === "turn") { // for hands and gaze: only controllers have a stick to turn with
+      show(null);
+      world.lookTo(world.facing() + 180);
+    }
     if (what === "retry") retry();
     if (what === "exit") world.exitVR();
   }
@@ -589,6 +655,7 @@ export function createTour(canvas, { lang, sceneId, onScene }) {
       return () => watchers.delete(f);
     },
     project: world.project,
+    share: world.share,
     lookAt: (pos) => world.lookTo(...bearing(pos)),
     bringTo: world.bringTo,
     open,
@@ -606,7 +673,7 @@ export function createTour(canvas, { lang, sceneId, onScene }) {
     setLanguage(next) {
       if (next === state.lang) return;
       set({ lang: next });
-      world.setMenuLabel(text().vr.menu);
+      labelMenu();
       mark();
     },
     dispose() {

@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { SCENES } from "../../data/geotime";
 import { ERAS, PERIODS } from "../../data/geotime/periods";
-import { examined, plain } from "./tourStore";
+import { examined, plain, years } from "./tourStore";
 import { TEXT } from "./tourText";
 
 const START = PERIODS[0].from;
@@ -18,7 +18,8 @@ export default function PeriodDock({ state, onOpen }) {
     const cell = box.querySelector("[aria-current]");
     if (box.scrollWidth <= box.clientWidth) return;
     const left = cell.getBoundingClientRect().left - box.getBoundingClientRect().left + box.scrollLeft;
-    box.scrollTo({ left: left - (box.clientWidth - cell.offsetWidth) / 2, behavior: "smooth" });
+    const calm = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    box.scrollTo({ left: left - (box.clientWidth - cell.offsetWidth) / 2, behavior: calm ? "auto" : "smooth" });
   }, [scene]);
 
   return (
@@ -28,7 +29,7 @@ export default function PeriodDock({ state, onOpen }) {
           const scenes = SCENES.filter((s) => s.period.era === era.id);
           return (
             <div className="vrg-era" key={era.id} style={{ flexGrow: scenes.length }}>
-              <p>{era.name[lang]}</p>
+              <p>{t.era(era.name[lang])}: {era.life[lang]}</p>
               <div>
                 {scenes.map((s) => {
                   const done = examined(state, s) === s.spots.length;
@@ -39,7 +40,7 @@ export default function PeriodDock({ state, onOpen }) {
                       className={`vrg-period${done ? " is-done" : ""}`}
                       style={{ "--accent": s.color }}
                       aria-current={s === scene ? "true" : undefined}
-                      title={`${plain(s.title[lang])}, ${s.when[lang]}`}
+                      title={`${t.period(s.period.name[lang])}, ${years(s.period, lang)}. ${plain(s.title[lang])}: ${s.when[lang]}`}
                       onClick={() => onOpen(s.id)}
                     >
                       <img src={s.thumbnail} alt="" width="168" height="100" />

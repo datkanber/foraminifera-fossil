@@ -22,7 +22,7 @@ export default function EvidenceCard({ spot, lang, onClose, children }) {
           </div>
         ))}
       </dl>
-      {children}
+      <div className="vrg-onward">{children}</div>
       <button type="button" className="vrg-close" onClick={onClose} aria-label={TEXT[lang].close}>×</button>
     </div>
   );

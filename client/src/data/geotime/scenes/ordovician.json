@@ -1,0 +1,362 @@
+{
+  "id": "ordovician",
+  "age": 478,
+  "color": "#4FC9AC",
+  "title": { "tr": "Soğuk Ordovisiyen denizi", "en": "Cold Ordovician sea" },
+  "when": { "tr": "478 milyon yıl önce", "en": "478 million years ago" },
+  "where": { "tr": "Fezouata, Fas", "en": "Fezouata, Morocco" },
+  "epoch": { "tr": "Erken Ordovisiyen epoku", "en": "Early Ordovician Epoch" },
+  "task": {
+    "tr": "Besinini sudan süzen ve çamurdan toplayan canlıları birbirinden ayır.",
+    "en": "Tell the animals that filtered food from the water from those that took it from the mud."
+  },
+  "goal": {
+    "tr": "Deniz yaşamının nasıl çeşitlendiğini ve bu canlıların nasıl korunduğunu anlamak.",
+    "en": "Understand how sea life became more varied and how these animals were preserved."
+  },
+  "notice": {
+    "tr": "Burada 4 kat küçüldün: 25 santimetrelik trilobit sana 1 metre görünür.",
+    "en": "You are 4 times smaller here: a trilobite 25 centimetres long looks 1 metre long."
+  },
+  "map": { "time": 478, "then": [-91.9, -77.8], "now": [-5.85, 30.5] },
+  "thumb": [2, 6, 66],
+  "nodes": {
+    "a": {
+      "eye": [0, 0, 1.4],
+      "start": [6, -2],
+      "narrow": [4, 7],
+      "go": {
+        "b": { "tr": "Saplı canlıların yanına git", "en": "On to the stalked animals" },
+        "c": { "tr": "Çamur basamağına git", "en": "On to the step in the mud" }
+      }
+    },
+    "b": {
+      "eye": [6.9, 3.3, 1.41],
+      "start": [84, -10],
+      "go": {
+        "a": { "tr": "Devin yanına dön", "en": "Back to the giant’s side" },
+        "d": { "tr": "Devin önüne geç", "en": "Round to the giant’s front" }
+      }
+    },
+    "c": {
+      "eye": [-6.4, 2.4, 1.4],
+      "start": [-62, -14],
+      "narrow": [-34, -22],
+      "go": { "a": { "tr": "Yüzen devin yanına dön", "en": "Back to the swimming giant" } }
+    },
+    "d": {
+      "eye": [7, 7.5, 1.4],
+      "start": [-105, 0],
+      "go": { "b": { "tr": "Saplı canlılara dön", "en": "Back to the stalked animals" } },
+      "narrow": [-108, 6]
+    }
+  },
+  "spots": [
+    {
+      "id": "giant",
+      "node": "a",
+      "at": [0.61, 4.84, 2.49],
+      "level": "evidence",
+      "title": { "tr": "İki metrelik dev", "en": "Two-metre giant" },
+      "sci": { "tr": "*Aegirocassis benmoulai*", "en": "*Aegirocassis benmoulai*" },
+      "see": {
+        "tr": "Başının üstünde uzun, sivri bir kalkan var. Gövdesinin yanlarında kanatçıklar sıralanıyor.",
+        "en": "A long, pointed shield covers its head. Flaps line the sides of its body."
+      },
+      "proof": {
+        "tr": "Fezouata’da boyu 2 metreyi aşan fosilleri bulundu. Her gövde bölümünde altta ve üstte birer çift kanatçık korunmuş.",
+        "en": "Fossils more than 2 metres long were found at Fezouata. Each body segment keeps one lower and one upper pair of flaps."
+      },
+      "infer": {
+        "tr": "Kanatçıklarını dalgalandırarak yüzüyordu. Böcek ve yengeçlerin de içinde olduğu eklem bacaklıların uzak bir akrabasıydı.",
+        "en": "It swam by waving its flaps. It was a distant relative of the arthropods, the group of insects and crabs."
+      },
+      "guess": {
+        "tr": "Rengi, gözleri ve dibe bu kadar yakın yüzmesi. Gözlerini fosillerde bilmiyoruz.",
+        "en": "Its colour, its eyes (unknown in fossils) and how low it swims."
+      }
+    },
+    {
+      "id": "trail",
+      "node": "a",
+      "at": [2.4, 3.6, 0.1],
+      "level": "inference",
+      "title": { "tr": "Çamurdaki iz", "en": "Trail in the mud" },
+      "sci": { "tr": "*Cruziana* tipi iz", "en": "*Cruziana*-type trail" },
+      "see": {
+        "tr": "Uzun dikenli bir trilobit ilerliyor. Arkasında iki şeritli, çizikli bir oluk kalıyor.",
+        "en": "A trilobite with a long tail spine moves along. Behind it runs a scratched groove with two lanes."
+      },
+      "proof": {
+        "tr": "Bu dönemin sığ deniz kayaçlarında böyle çizikli izler çok yaygın. *Megistaspis*’in ön bacaklarındaki dikenler bu çiziklere uyuyor.",
+        "en": "Scratched trails like this are very common in shallow-sea rocks of this period. The spines on the front legs of *Megistaspis* fit the scratches."
+      },
+      "infer": {
+        "tr": "Hayvan yürürken çamuru eşeleyip yiyecek arıyordu.",
+        "en": "The animal dug through the mud for food as it walked."
+      },
+      "guess": {
+        "tr": "Böyle bir izin burada olması ve trilobitin rengi.",
+        "en": "That such a trail was made right here, and the trilobite’s colour."
+      }
+    },
+    {
+      "id": "eocrinoid",
+      "node": "b",
+      "at": [10.2, 3, 1.2],
+      "level": "evidence",
+      "title": { "tr": "Saplı süzücüler", "en": "Filter feeders on stalks" },
+      "sci": { "tr": "*Rhopalocystis*", "en": "*Rhopalocystis*" },
+      "see": {
+        "tr": "Bir sapın ucunda plakalı bir gövde, onun üstünde ince kollar var.",
+        "en": "Each stalk carries a body made of plates, with thin arms on top."
+      },
+      "proof": {
+        "tr": "Fezouata’nın bu katmanlarında bol bulunuyor. Fosillerde sap, plakalar ve kollar görülüyor.",
+        "en": "It is common in these layers at Fezouata. The fossils show the stalk, the plates and the arms."
+      },
+      "infer": {
+        "tr": "Bitkiye benziyor ama hayvandı: denizyıldızının uzak akrabası. Yiyeceğini kollarıyla sudan topluyordu.",
+        "en": "It looks like a plant but was an animal, a distant relative of starfish. Its arms caught food from the water."
+      },
+      "guess": { "tr": "Renkleri ve dibe tutunma biçimleri.", "en": "Their colours and how they hold on to the bottom." }
+    },
+    {
+      "id": "sponge",
+      "node": "b",
+      "at": [9.25, 4.25, 0.7],
+      "level": "evidence",
+      "title": { "tr": "Dikenli sünger", "en": "Prickly sponge" },
+      "sci": { "tr": "*Pellipirania gloria*", "en": "*Pellipirania gloria*" },
+      "see": {
+        "tr": "Fıçı biçimli gövdesi iğnelerle kaplı. En üstte uzun iğnelerden bir taç var.",
+        "en": "Its barrel-shaped body is covered in needles. A crown of longer needles stands on top."
+      },
+      "proof": {
+        "tr": "Tür, Fezouata’da bulunan 84 milimetrelik bir fosille tanımlandı. İğneleri hâlâ yerli yerinde duruyor.",
+        "en": "The species was named from a fossil 84 millimetres tall, found at Fezouata. Its needles are still in place."
+      },
+      "infer": {
+        "tr": "İğneler yerinde kaldıysa sünger dağılmadan gömülmüştür. Süngerler suyu gövdelerinden geçirip süzerek beslenir.",
+        "en": "Needles still in place mean the sponge was buried before it fell apart. Sponges feed by filtering water through their bodies."
+      },
+      "guess": {
+        "tr": "Rengi ve bu kadar sık olması. Elde yalnızca birkaç fosil var.",
+        "en": "Its colour and how many stand here. Only a few fossils are known."
+      }
+    },
+    {
+      "id": "queue",
+      "node": "b",
+      "at": [8.68, 2.7, 0.3],
+      "level": "evidence",
+      "title": { "tr": "Sıraya giren trilobitler", "en": "Trilobites in a queue" },
+      "sci": { "tr": "*Ampyx priscus*", "en": "*Ampyx priscus*" },
+      "see": {
+        "tr": "Küçük, uzun dikenli trilobitler arka arkaya dizilmiş. Dikenleri birbirine değiyor.",
+        "en": "Small trilobites with long spines line up one behind another. Their spines touch."
+      },
+      "proof": {
+        "tr": "Fezouata’da bir kayaç yüzeyinde aynı yöne bakan 3 ile 22 arası trilobit sıra hâlinde bulundu.",
+        "en": "At Fezouata, rows of 3 to 22 trilobites facing the same way were found on single rock surfaces."
+      },
+      "infer": {
+        "tr": "Gözleri yoktu. Dikenleriyle dokunarak sırayı koruyup birlikte göç ediyor olabilirler.",
+        "en": "They had no eyes. They may have moved together, keeping the line by touch with their spines."
+      },
+      "guess": { "tr": "Renkleri ve gittikleri yön.", "en": "Their colour and the direction they are heading." }
+    },
+    {
+      "id": "legs",
+      "node": "c",
+      "at": [-7.6, 4.4, 0.4],
+      "level": "evidence",
+      "title": { "tr": "Trilobitin altı", "en": "The underside of a trilobite" },
+      "sci": { "tr": "*Megistaspis hammondi*", "en": "*Megistaspis hammondi*" },
+      "see": {
+        "tr": "Ölü bir trilobit ters dönmüş, bacakları yukarıda. Kuyruğunu açık renkli kum örtüyor.",
+        "en": "A dead trilobite lies on its back with its legs up. Pale sand covers its tail."
+      },
+      "proof": {
+        "tr": "Fezouata’daki üç fosilde bacaklar, solungaç dalları ya da bağırsak korunmuş. Çoğu trilobitten yalnızca sert kabuk kalır.",
+        "en": "Three fossils from Fezouata keep legs, gill branches or the gut. Most trilobites leave only their hard shell."
+      },
+      "infer": {
+        "tr": "Bağırsağın içi çevredeki çamurla aynıydı. Hayvan besinini büyük olasılıkla çamurdan alıyordu.",
+        "en": "The gut was filled with the same mud as the rock around it. The animal probably fed on scraps in the mud."
+      },
+      "guess": { "tr": "Hayvanın nasıl öldüğü, duruşu ve renkleri.", "en": "How the animal died, its pose and its colours." }
+    },
+    {
+      "id": "layers",
+      "node": "c",
+      "at": [-9.3, 2.2, 0.8],
+      "level": "inference",
+      "title": { "tr": "Fırtına katmanları", "en": "Storm layers" },
+      "sci": { "tr": "Fırtına çökeli (tempestit)", "en": "Storm deposit (tempestite)" },
+      "see": {
+        "tr": "Basamağın yüzünde koyu çamur ve açık renkli kum üst üste. En üstte de kum var.",
+        "en": "The face of the step shows dark mud and pale sand in turn. Sand lies on top as well."
+      },
+      "proof": {
+        "tr": "Fezouata’nın kayaçlarında ince taneli çamurtaşlarının arasına fırtınaların bıraktığı katmanlar giriyor.",
+        "en": "In the rocks of Fezouata, layers left by storms lie between fine mudstones."
+      },
+      "infer": {
+        "tr": "Dip çoğu zaman sakindi. Büyük fırtınalar arada bir kum ve çamur getirip ölü hayvanların üstünü örttü.",
+        "en": "The bottom was calm most of the time. Now and then a big storm brought sand and mud and covered dead animals."
+      },
+      "guess": {
+        "tr": "Bu basamak. Katmanları görebilmen için ekledik.",
+        "en": "This step. We added it so that you can see the layers."
+      }
+    },
+    {
+      "id": "shield",
+      "node": "c",
+      "at": [-6.2, -1.7, 0.5],
+      "level": "inference",
+      "title": { "tr": "Boş kalkan", "en": "Empty shield" },
+      "sci": { "tr": "*Aegirocassis* baş kalkanı", "en": "Head shield of *Aegirocassis*" },
+      "see": {
+        "tr": "Dipte uzun, sivri bir kalkan yatıyor. Üstünü yer yer çamur kaplamış.",
+        "en": "A long, pointed shield lies on the bottom. Mud covers parts of it."
+      },
+      "proof": {
+        "tr": "*Aegirocassis*’in uzun baş kalkanı fosillerden biliniyor. Fezouata’da bu grubun kolları gövdeden ayrı da bulunuyor.",
+        "en": "The long head shield of *Aegirocassis* is known from fossils. At Fezouata, arms of this group are also found apart from the body."
+      },
+      "infer": {
+        "tr": "Hayvan ölünce ya da kabuk değiştirince sert parçalar dağılıyordu. Tek bir parçadan bütün hayvanı tanımak zordur.",
+        "en": "When the animal died or shed its shell, the hard parts came apart. It is hard to know the whole animal from one piece."
+      },
+      "guess": { "tr": "Kalkanın burada, tek parça hâlinde durması.", "en": "That a shield lay here in one piece." }
+    },
+    {
+      "id": "comb",
+      "node": "d",
+      "at": [1.36, 5.85, 1.62],
+      "level": "evidence",
+      "title": { "tr": "Tarak kollar", "en": "Comb arms" },
+      "sci": { "tr": "Süzerek beslenme", "en": "Filter feeding" },
+      "see": {
+        "tr": "Başın altında iki kol sarkıyor. Kolların uzun çubukları ince kıllarla kaplı.",
+        "en": "Two arms hang below the head. Their long blades carry rows of fine bristles."
+      },
+      "proof": {
+        "tr": "Bu kollar Fezouata’da kıllarına kadar korunmuş. Kılların arası, tuttuğu besinin boyunu hesaplamaya yarıyor.",
+        "en": "These arms are preserved at Fezouata down to the bristles. The gaps between them help to work out the size of the food."
+      },
+      "infer": {
+        "tr": "Avcı değildi. Suda yüzen çok küçük canlıları bugünkü balinalar gibi süzerek yiyordu.",
+        "en": "It was no hunter. It strained tiny drifting life from the water, as some whales do today."
+      },
+      "guess": { "tr": "Kolların bu andaki duruşu.", "en": "How it holds its arms at this moment." }
+    },
+    {
+      "id": "graptolite",
+      "node": "d",
+      "at": [6.6, 11.6, 2.6],
+      "level": "evidence",
+      "title": { "tr": "Yüzen ağlar", "en": "Drifting nets" },
+      "sci": { "tr": "Graptolit: *Sagenograptus murrayi*", "en": "Graptolite: *Sagenograptus murrayi*" },
+      "see": {
+        "tr": "İpliklerden örülmüş huniler suda asılı duruyor. Çevrede şemsiyeye benzeyenleri de var.",
+        "en": "Funnels woven from threads hang in the water. Others nearby look like umbrellas."
+      },
+      "proof": {
+        "tr": "Graptolitler Fezouata’nın kayaç yüzeylerinde yassı ağlar hâlinde duruyor. Katmanların yaşını belirlemede bu türden yararlanılıyor.",
+        "en": "Graptolites lie on the rock surfaces of Fezouata as flattened nets. This species is used to date the layers."
+      },
+      "infer": {
+        "tr": "Her ağ, çok sayıda minik hayvanın ortak eviydi. Ağlar suda sürükleniyor, ölünce dibe çöküyordu.",
+        "en": "Each net was the shared home of many tiny animals. The nets drifted in the water and sank when they died."
+      },
+      "guess": { "tr": "Renkleri ve bu kadar sık olmaları.", "en": "Their colour and how many there are." }
+    }
+  ],
+  "card": {
+    "date": {
+      "level": "evidence",
+      "tr": "Erken Ordovisiyen, yaklaşık 478 milyon yıl önce. Yaşı kayaçlardaki graptolitler gösteriyor.",
+      "en": "Early Ordovician, about 478 million years ago. Graptolites in the rocks show the age."
+    },
+    "continents": {
+      "level": "inference",
+      "tr": "Kullandığımız modelde Fezouata yaklaşık 78° güney enleminde, Gondvana kıtasının kıyısında. Modeller farklı sonuç veriyor; bir araştırma yaklaşık 65° güney diyor.",
+      "en": "In the model we use, Fezouata lies at about 78° south, on the edge of the continent Gondwana. Models give different results; one study says about 65° south."
+    },
+    "climate": {
+      "level": "inference",
+      "tr": "Yüksek güney enleminde olduğu için denizin soğuk olduğunu düşünüyoruz. Suyun sıcaklığını gösteren bir ölçüm bulamadık.",
+      "en": "At a high southern latitude the sea was probably cold. We found no measurement of the water temperature."
+    },
+    "land": {
+      "level": "evidence",
+      "tr": "Çamurlu, açık bir deniz. Dip, en büyük fırtına dalgalarının ulaşabildiği derinliğe yakındı. Çamur bugün ince katmanlı kayaç.",
+      "en": "A muddy, open sea. The bottom lay near the depth that the biggest storm waves could reach. Today the mud is finely layered rock."
+    },
+    "plants": {
+      "level": "none",
+      "tr": "Burada kara bitkisi fosili kaydı bulamadık. Kayaçlarda mikroskopla görülen akritark fosilleri var. Bunların çoğu büyük olasılıkla suda yüzen tek hücreli canlılardı.",
+      "en": "We found no record of land plants here. The rocks hold acritarchs, fossils seen only under a microscope. Most were probably single-celled life drifting in the water."
+    },
+    "animals": {
+      "level": "evidence",
+      "tr": "Trilobitler, süngerler, solucanlar, graptolitler, denizyıldızının akrabaları ve büyük eklem bacaklılar biliniyor. Sahnede birkaçını görüyorsun.",
+      "en": "Trilobites, sponges, worms, graptolites, relatives of starfish and large arthropods are known. The scene shows a few of them."
+    },
+    "change": {
+      "level": "inference",
+      "tr": "Bu dönemde deniz canlılarının çeşidi çok arttı. Bu sahne artışın başlarından. Dönemin sonunda buzul çağı ve büyük bir yok oluş yaşandı.",
+      "en": "In this period the variety of sea life grew greatly. This scene is from the start of that rise. The period ended with an ice age and a mass extinction."
+    },
+    "turkiye": {
+      "level": "evidence",
+      "tr": "Seydişehir Formasyonu’nda Erken Ordovisiyen trilobitleri var. Mardin yakınındaki Bedinan Formasyonu’ndan Geç Ordovisiyen’e ait bir *Ampyx* türü biliniyor.",
+      "en": "The Seydişehir Formation holds Early Ordovician trilobites. A Late Ordovician species of *Ampyx* is known from the Bedinan Formation near Mardin."
+    }
+  },
+  "figure": {
+    "title": { "tr": "Bir trilobitin içi ve altı", "en": "Inside and under a trilobite" },
+    "alt": {
+      "tr": "Üstten çizilmiş trilobit. Başında geniş kursak, kuyruğa uzanan ince bağırsak; sağ yanında dikenli ve düz bacaklar.",
+      "en": "Trilobite from above. A wide crop in the head, a thin gut to the tail; spiny and smooth legs on its right side."
+    },
+    "note": {
+      "tr": "Çizim, Fezouata’da bulunan iki *Megistaspis* fosilini birleştiriyor: birinde bağırsak, ötekinde bir yanın bacakları korunmuş. Çürüme bitmeden gömülmeselerdi bunlar kalmazdı. Şemadır.",
+      "en": "The drawing joins two *Megistaspis* fossils from Fezouata: one keeps the gut, the other the legs of one side. Without burial before decay was complete, none of this would remain. A diagram."
+    },
+    "labels": [
+      { "tr": "Kursak", "en": "Crop" },
+      { "tr": "Dikenli baş bacağı", "en": "Spiny head leg" },
+      { "tr": "Yürüme bacağı", "en": "Walking leg" },
+      { "tr": "Bağırsak", "en": "Gut" }
+    ]
+  },
+  "quiz": {
+    "q": {
+      "tr": "Bir trilobit fosilinde bacaklar ve bağırsak da korunmuş. Bu neyi gösterir?",
+      "en": "A trilobite fossil also keeps its legs and gut. What does this show?"
+    },
+    "options": [
+      { "tr": "Trilobitin karada yaşadığını", "en": "That the trilobite lived on land" },
+      { "tr": "Her trilobitin böyle korunduğunu", "en": "That every trilobite is preserved like this" },
+      { "tr": "Çürüme bitmeden çamura gömüldüğünü", "en": "That mud buried it before decay was complete" }
+    ],
+    "right": 2,
+    "why": {
+      "tr": "Yumuşak parçalar çabuk çürür, bu yüzden çoğu trilobitten yalnızca sert kabuk kalır. Fosilin bulunduğu kayaç deniz çamurudur, kara değil.",
+      "en": "Soft parts rot fast, so most trilobites leave only their hard shell. The rock around the fossil was mud on the sea floor, not land."
+    }
+  },
+  "sources": [
+    { "title": "Van Roy et al. 2015, Nature", "url": "https://doi.org/10.1038/nature14256" },
+    { "title": "Gutiérrez-Marco et al. 2017, Scientific Reports", "url": "https://doi.org/10.1038/srep39728" },
+    {
+      "title": "Vannier et al. 2019, Scientific Reports",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6797724/"
+    },
+    { "title": "Martin et al. 2016, Gondwana Research", "url": "https://researchonline.jcu.edu.au/62145/" }
+  ]
+}

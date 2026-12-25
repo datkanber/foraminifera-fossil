@@ -44,11 +44,12 @@ python render.py jurassic encode      # only the files again, after a change of 
 
 Yaw 0 is straight ahead (+y) and grows to the right; pitch grows upwards. One unit is one metre for the visitor. In scenes with very small animals the visitor is "shrunk", and the scene says so in `notice`.
 
-If you move something that has a point on it, change its `at` (x, y, z in the scene) in the JSON file too.
+If you move something that has a point on it, change its `at` (x, y, z in the scene) in the JSON file too. In a headset the text of a point opens on its right; `"side": "left"` puts it on the other side, for example where it would lie on the head of the animal.
 
 ## Rules for a scene
 
 - One narrow time and one place per period. Only species that lived there together.
+- `task` is what a student does in the scene, `goal` is what they learn from it, `epoch` is the epoch of the scene (the page adds eon, era and period).
 - Every point says what one sees (`see`), what the evidence is (`proof`), and what follows from it (`infer`). `guess` names what nobody knows, such as colours. `level` is `evidence`, `inference` or `artistic`.
 - Texts mark scientific names with `*asterisks*`.
 - Neighbouring standpoints are a short, clear walk apart, and ways lead in both directions.

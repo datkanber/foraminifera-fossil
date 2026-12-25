@@ -1,0 +1,8 @@
+<svg viewBox="0 0 320 184"><rect width="320" height="184" rx="10" fill="#5d3a2c"/>
+<path d="M0 44H320V62H0Z" fill="#cfc6b4"/><path d="M0 122H320V140H0Z" fill="#cfc6b4"/>
+<path d="M0 62H320V84H0Z" fill="#7a3d29"/><path d="M0 84H320V122H0Z" fill="#8a4a33"/><path d="M0 100H40M96 112H150M0 74H110M90 158H150M60 170H150" stroke="#4a2a1f" stroke-width="1.6"/>
+<g fill="#efe5c9"><circle cx="54" cy="88" r="5.5"/><circle cx="54" cy="98" r="5.5"/><circle cx="108" cy="88" r="5.5"/><circle cx="108" cy="98" r="5.5"/><rect x="54" y="88.500" width="54" height="9" rx="3"/></g>
+<path d="M16 150V34M16 34l-5 8M16 34l5 8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M130 53H142M124 93H142M130 131H142" stroke="#fff" stroke-width="1.6"/>
+<rect x="142" y="42" width="178" height="22" fill="#33211a"/><rect x="142" y="82" width="178" height="22" fill="#33211a"/><rect x="142" y="120" width="178" height="22" fill="#33211a"/>
+<text x="148" y="58">{0}</text><text x="148" y="98">{1}</text><text x="148" y="136">{2}</text><text x="10" y="25">{3}</text><text x="10" y="170">{4}</text></svg>

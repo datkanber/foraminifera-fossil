@@ -259,8 +259,9 @@ export function createTourWorld(canvas, on = {}) {
     return inflight.get(url);
   }
 
-  // How many large pictures may stay on the graphics card (75 MB each). A computer
-  // keeps the neighbours ready; a phone or a headset has little memory to spare.
+  // How many large pictures may stay on the graphics card: one for the screen takes 75 MB
+  // there, a stereo pair for a headset 133 MB. A computer keeps the neighbours ready; a phone
+  // or a headset has little memory to spare.
   const plenty = navigator.deviceMemory >= 8 && !window.matchMedia?.("(pointer: coarse)").matches;
   const room = () => (plenty && !xrOn() ? 4 : 2);
 
@@ -321,7 +322,25 @@ export function createTourWorld(canvas, on = {}) {
     tweens.clear();
   };
 
-  /** Go to a picture. With `walk` the visitor moves there through the scene; without it the pictures dissolve. */
+  /** Headset: a moment of darkness, in which the picture may change or turn. */
+  async function blink(job) {
+    await tween(170, (t) => front.material.color.setScalar(1 - t));
+    job();
+    front.material.color.setScalar(0);
+    await tween(240, (t) => front.material.color.setScalar(t));
+  }
+  /** Headset: turn the picture. The menu button stays in front of the visitor. */
+  function turnBy(angle) {
+    heading = turn(heading + angle);
+    pillYaw = turn(pillYaw + angle);
+  }
+  /** Headset: turn the picture until this direction lies straight ahead. */
+  const turnTo = (yaw) => turnBy(turn(yaw - headYaw()));
+
+  /**
+   * Go to a picture. With `walk` the visitor moves there through the scene; without it the pictures dissolve.
+   * After a walk in a headset the visitor still faces the same way, unless `ahead` asks for the new view.
+   */
   let queue = Promise.resolve();
   function show(set, options) {
     const mine = ++ticket;
@@ -333,7 +352,7 @@ export function createTourWorld(canvas, on = {}) {
       .then(() => (queue = queue.then(() => change(mine, set, options)).catch(fail)), fail);
   }
 
-  async function change(mine, set, { yaw, pitch, walk = false } = {}) {
+  async function change(mine, set, { yaw, pitch, walk = false, ahead = false } = {}) {
     if (mine !== ticket || disposed) return;
     const first = !current;
     const way = walk && current ? new THREE.Vector3(...set.eye).sub(tmp.set(...current.eye)) : null;
@@ -341,7 +360,7 @@ export function createTourWorld(canvas, on = {}) {
     const low = await picture(set.low).catch(() => picture(wanted)); // the small picture only hides the wait
     const depths = way && !xrOn() && !calm?.matches ? await inTime(Promise.all([shape(current.far), shape(set.far)]), 1200, []) : [];
     if (mine !== ticket || disposed) return;
-    const ready = cache.get(wanted);
+    const ready = cache.get(xrOn() ? set.vr : set.full); // asked again: a headset may have started during the wait
     current = set;
     here = null;
     shape(set.far).then((t) => { if (set === current) here = t; });
@@ -349,19 +368,16 @@ export function createTourWorld(canvas, on = {}) {
       if (!xrOn()) {
         if (yaw != null) view.yaw = yaw;
         if (pitch != null) view.pitch = pitch;
-      } else if (yaw != null && !way) {
-        heading = turn(yaw - headYaw() + heading);
-      }
+      } else if (yaw != null && (!way || ahead)) turnTo(yaw);
     };
     if (xrOn()) {
-      await tween(170, (t) => front.material.color.setScalar(1 - t));
-      back.set(ready || low, !!ready);
-      back.material.opacity = 1;
-      swap();
-      apply();
-      on.shown?.(set);
-      front.material.color.setScalar(0);
-      await tween(240, (t) => front.material.color.setScalar(t));
+      await blink(() => {
+        back.set(ready || low, !!ready);
+        back.material.opacity = 1;
+        swap();
+        apply();
+        on.shown?.(set);
+      });
     } else if (first) {
       back.set(ready || low, false);
       swap();
@@ -526,8 +542,9 @@ export function createTourWorld(canvas, on = {}) {
       was = k;
     };
   }
-  /** Smoothly bring a direction into view. */
+  /** Bring a direction into view: smoothly on a screen, in the dark in a headset, where a moving view makes sick. */
   function lookTo(yaw, pitch) {
+    if (xrOn()) return blink(() => turnTo(yaw));
     const step = turning(yaw, pitch);
     if (!calm?.matches) return tween(700, (t) => step(ease(t)));
     step(1);
@@ -646,6 +663,22 @@ export function createTourWorld(canvas, on = {}) {
   events.pointercancel = events.pointerup;
   for (const [k, f] of Object.entries(events)) canvas.addEventListener(k, f, k === "wheel" ? { passive: false } : undefined);
 
+  /** Buttons lie over the picture. A drag that begins on one of them turns the view, and the wheel zooms there too. */
+  function share(box) {
+    let from = null;
+    const handlers = {
+      pointerdown(e) { from = e; },
+      pointermove(e) {
+        if (!from || !e.buttons || Math.hypot(e.clientX - from.clientX, e.clientY - from.clientY) < 12) return;
+        from = null;
+        events.pointerdown(e); // the picture takes the pointer over, so the button is not pressed
+      },
+      wheel: events.wheel,
+    };
+    for (const [k, f] of Object.entries(handlers)) box.addEventListener(k, f, { passive: false });
+    return () => Object.entries(handlers).forEach(([k, f]) => box.removeEventListener(k, f));
+  }
+
   function resize() {
     if (xrOn()) return;
     const w = canvas.clientWidth || 1;
@@ -708,6 +741,16 @@ export function createTourWorld(canvas, on = {}) {
     ctx.lineWidth = s * 0.07;
     ctx.beginPath();
     ctx.arc(s / 2, s / 2, s * 0.36, 0, 7);
+    if (m.open) { // only a frame: what its panel is about stays visible
+      ctx.lineWidth = s * 0.12;
+      ctx.strokeStyle = "rgba(11,11,12,.6)";
+      ctx.stroke();
+      ctx.lineWidth = s * 0.07;
+      ctx.strokeStyle = m.color;
+      ctx.stroke();
+      b.refresh();
+      return;
+    }
     ctx.fillStyle = hot ? "#fff" : m.done ? m.color : "rgba(11,11,12,.72)";
     ctx.fill();
     ctx.strokeStyle = "#fff";
@@ -761,10 +804,11 @@ export function createTourWorld(canvas, on = {}) {
       tag.refresh();
       tag.mesh.position.copy(pos).addScaledVector(b.mesh.up, size * 0.42 + t * 0.6);
       tag.mesh.lookAt(0, 0, 0);
-      tag.mesh.visible = m.kind === "go";
+      tag.mesh.visible = m.kind === "go" || m.open;
       markerGroup.add(b.mesh, tag.mesh);
       drawMarker(b, m, false);
-      return { ...m, pos, board: b, tag, reach: size * 0.85, hot: false };
+      const [yaw, pitch] = bearing(m.pos);
+      return { ...m, pos, yaw, pitch, board: b, tag, reach: size * 0.85, hot: false };
     });
     hotKey = ""; // new marker objects: work out the highlight again
     dirty = true;
@@ -851,11 +895,13 @@ export function createTourWorld(canvas, on = {}) {
     info.refresh();
   }
 
-  /** spec: { tag, title, sub, color, picture: { image, share }, rows: [[name, text, note]], long, buttons, cols, foot, stay } */
+  /** spec: { tag, title, sub, color, picture: { image, share }, rows: [[name, text, note]], long, buttons, cols, foot: rows of buttons, stay } */
   function layInfo(hot, H) {
     const { ctx, cv } = info;
     const s = infoSpec;
-    const [W, m, col] = [cv.width, 56, 172];
+    const [W, m] = [cv.width, 56];
+    ctx.font = `600 34px ${FONT}`;
+    const col = 30 + Math.max(...(s.rows || []).map(([name]) => ctx.measureText(name).width)); // for the short names
     ctx.clearRect(0, 0, W, cv.height);
     info.zones = [];
     ctx.beginPath();
@@ -922,7 +968,7 @@ export function createTourWorld(canvas, on = {}) {
     };
     grid(s.buttons, s.cols || s.buttons?.length || 1);
     if (s.foot) y += 14;
-    grid(s.foot, s.foot?.length || 1);
+    for (const row of s.foot || []) grid(row, row.length);
     return y + (count ? 28 : 10);
   }
 
@@ -955,13 +1001,18 @@ export function createTourWorld(canvas, on = {}) {
     mesh.lookAt(head.x, mesh.position.y + (head.y - mesh.position.y) * tilt, head.z);
   }
 
-  /** Show a panel beside a direction (yaw), or straight ahead. With `spec.stay` it keeps its place. */
+  /**
+   * Show a panel beside a direction (yaw), or straight ahead. With `spec.stay` it keeps its place.
+   * It opens towards the middle of the visitor's view. Who looks straight at the thing gets it on
+   * the right, or on the left with `spec.left`: where it covers less of that thing.
+   */
   function setPanel(spec, yaw = null) {
     const stay = spec?.stay && info.mesh.visible;
     infoSpec = spec;
     if (spec && xrOn() && !stay) {
-      const y = yaw == null ? headYaw() : yaw + (turn(yaw - headYaw()) > 0 ? -27 : 27);
-      place(info.mesh, y, -3, 1.55);
+      const off = yaw == null ? 0 : turn(yaw - headYaw());
+      const left = Math.abs(off) < 12 ? spec.left : off > 0;
+      place(info.mesh, yaw == null ? headYaw() : yaw + (left ? -27 : 27), -3, 1.55);
     }
     drawInfo();
   }
@@ -1073,7 +1124,7 @@ export function createTourWorld(canvas, on = {}) {
       const h = hot.has(m.id);
       if (h === m.hot) continue;
       m.hot = h;
-      m.tag.mesh.visible = h || m.kind === "go";
+      m.tag.mesh.visible = h || m.kind === "go" || m.open;
       m.board.mesh.scale.setScalar(h ? 1.2 : 1);
       drawMarker(m.board, m, h);
     }
@@ -1098,9 +1149,8 @@ export function createTourWorld(canvas, on = {}) {
     stride = forth;
     const now = pushed(x, stick);
     if (now && now !== stick) {
-      heading = turn(heading + 30 * now);
-      pillYaw = turn(pillYaw + 30 * now);
-      // An open panel turns with the picture; the menu button stays in front of the visitor.
+      turnBy(30 * now);
+      // An open panel turns with the picture.
       info.mesh.position.sub(head).applyAxisAngle(UP, 30 * now * RAD).add(head);
       info.mesh.rotateOnWorldAxis(UP, 30 * now * RAD);
     }
@@ -1119,14 +1169,20 @@ export function createTourWorld(canvas, on = {}) {
   }
   async function enterVR() {
     const session = await navigator.xr.requestSession("immersive-vr", { optionalFeatures: ["hand-tracking", "layers"] });
+    const end = () => session.end().catch(() => {});
+    if (disposed) return end(); // the visitor left the page before allowing the headset
     // A picture sphere is cheap to draw, so use the panel's real resolution and no edge blur.
     const native = window.XRWebGLLayer?.getNativeFramebufferScaleFactor?.(session) || 1;
     renderer.xr.setFramebufferScaleFactor(clamp(native, 1, 1.5));
     renderer.xr.setFoveation(0);
-    await renderer.xr.setSession(session);
+    await renderer.xr.setSession(session).catch((e) => {
+      end();
+      throw e;
+    });
   }
   let fresh = false;
   let pillYaw = 0;
+  let pillPitch = -38;
   renderer.xr.addEventListener("sessionstart", () => {
     fresh = true;
     flush();
@@ -1146,6 +1202,7 @@ export function createTourWorld(canvas, on = {}) {
     rig.rotation.set(0, 0, 0);
     heading = 0;
     front.material.color.setScalar(1);
+    if (cache.has(current?.low)) front.set(cache.get(current.low), false); // the stereo pair does not suit a screen
     resize();
     sharpen();
     on.xr?.(false);
@@ -1181,8 +1238,11 @@ export function createTourWorld(canvas, on = {}) {
       rig.rotation.y = heading * RAD;
       const drift = turn(headYaw() - pillYaw);
       if (Math.abs(drift) > 32) pillYaw = turn(pillYaw + (drift - Math.sign(drift) * 32) * 0.12);
-      place(pill.mesh, pillYaw, -38, 1.25, 1);
-      markerGroup.visible = true;
+      // Some points lie near the visitor's feet, where the menu button is: it makes room for them.
+      const covers = markers.some((m) => m.pitch < -32 && m.pitch > -44 && Math.abs(turn(m.yaw - pillYaw)) < 12);
+      pillPitch += ((covers ? -50 : -38) - pillPitch) * 0.12;
+      place(pill.mesh, pillYaw, pillPitch, 1.25, 1);
+      markerGroup.visible = front.material.color.r > 0.3; // not in the dark of a blink
       hover();
       renderer.render(scene, camera);
       return;
@@ -1225,12 +1285,14 @@ export function createTourWorld(canvas, on = {}) {
     bringTo,
     zoom,
     nudge,
+    share,
     view,
     /** The direction the visitor faces, in picture degrees. */
     facing: () => (xrOn() ? headYaw() : view.yaw),
     exitVR: () => renderer.xr.getSession()?.end(),
     get presenting() { return xrOn(); },
     setMenuLabel(text) {
+      if (text === pillText) return;
       pillText = text;
       drawPill();
     },

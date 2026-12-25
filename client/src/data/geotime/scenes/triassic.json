@@ -1,0 +1,370 @@
+{
+  "id": "triassic",
+  "age": 230,
+  "color": "#D3A0E2",
+  "title": { "tr": "İlk dinozorların ovası", "en": "Plain of early dinosaurs" },
+  "when": { "tr": "Yaklaşık 230 milyon yıl önce", "en": "About 230 million years ago" },
+  "where": { "tr": "Ischigualasto, Arjantin", "en": "Ischigualasto, Argentina" },
+  "epoch": { "tr": "Geç Triyas epoku", "en": "Late Triassic Epoch" },
+  "task": {
+    "tr": "İlk dinozorları öteki hayvanlardan ayır ve kemiklerin yaşını veren kül katmanını bul.",
+    "en": "Tell the first dinosaurs from the other animals and find the ash layer that dates the bones."
+  },
+  "goal": {
+    "tr": "Bir fosilin yaşının çevresindeki katmanlardan nasıl bulunduğunu anlamak.",
+    "en": "Understand how the layers around a fossil give its age."
+  },
+  "map": { "time": 230, "then": [-30.9, -42.9], "now": [-67.9, -30.1] },
+  "thumb": [-2, -16, 58],
+  "nodes": {
+    "a": {
+      "eye": [0, 0, 1.62],
+      "start": [-4, -17],
+      "narrow": [-2, -25],
+      "go": {
+        "b": { "tr": "Katmanlı duvara yürü", "en": "Walk to the layered bank" },
+        "c": { "tr": "Nehir kıyısına in", "en": "Down to the river shore" },
+        "d": { "tr": "Ağaçların arasına gir", "en": "Walk in among the trees" }
+      }
+    },
+    "b": {
+      "eye": [10.5, 7.8, 1.01],
+      "start": [14, -17],
+      "narrow": [30, -10],
+      "go": { "a": { "tr": "Otçulların yanına dön", "en": "Back to the plant eaters" } }
+    },
+    "c": {
+      "eye": [-5.8, 3.1, 1.25],
+      "start": [-10, -10],
+      "narrow": [-22, -8],
+      "go": { "a": { "tr": "Otçulların yanına dön", "en": "Back to the plant eaters" } }
+    },
+    "d": {
+      "eye": [2.9, -8, 1.68],
+      "start": [158, -12],
+      "narrow": [160, -8],
+      "go": { "a": { "tr": "Otçulların yanına dön", "en": "Back to the plant eaters" } }
+    }
+  },
+  "spots": [
+    {
+      "id": "hyperodapedon",
+      "node": "a",
+      "at": [-0.5, 2.9, 0.14],
+      "level": "evidence",
+      "title": { "tr": "Gagalı otçul", "en": "Beaked plant eater" },
+      "sci": { "tr": "*Hyperodapedon*", "en": "*Hyperodapedon*" },
+      "see": {
+        "tr": "Fıçı gibi bir gövde, geniş bir kafa ve aşağı kıvrık bir gaga.",
+        "en": "A barrel-shaped body, a wide head and a beak that curves down."
+      },
+      "proof": {
+        "tr": "Formasyonun alt bölümündeki Cancha de Bochas katmanlarında fosillerin yaklaşık %60’ı ona ait.",
+        "en": "In the Cancha de Bochas beds, low in the formation, about 60% of the fossils belong to it."
+      },
+      "infer": {
+        "tr": "Bu ovada en sık görülen hayvan bir dinozor değildi. *Hyperodapedon* rinkozor denen otçul bir sürüngendi.",
+        "en": "The most common animal here was not a dinosaur. *Hyperodapedon* was a plant-eating reptile, a rhynchosaur."
+      },
+      "guess": {
+        "tr": "Derinin rengi ve hayvanların birlikte beslenmesi.",
+        "en": "The skin colour, and that the animals feed together."
+      }
+    },
+    {
+      "id": "exaeretodon",
+      "node": "a",
+      "at": [2.32, 3.86, 0.1],
+      "level": "evidence",
+      "title": { "tr": "Memelilerin akrabası", "en": "A relative of mammals" },
+      "sci": { "tr": "*Exaeretodon*", "en": "*Exaeretodon*" },
+      "see": {
+        "tr": "Alçak gövdeli, uzun kafalı, dört ayaklı bir hayvan.",
+        "en": "A low animal on four legs, with a long head."
+      },
+      "proof": {
+        "tr": "Kemikleri alt katmanlarda sık bulunur. Çene ve dişleri, bitkileri öğüterek yediğini gösterir.",
+        "en": "Its bones are common in the lower beds. Its jaws and teeth show that it ground up plants."
+      },
+      "infer": {
+        "tr": "Sinodont denen gruptandı. Memeliler de bu grubun içinden çıktı.",
+        "en": "It was a cynodont, a member of the group from which mammals arose."
+      },
+      "guess": {
+        "tr": "Rengi ve kısa kılları. Kılı olup olmadığını bilmiyoruz.",
+        "en": "Its colour and its short hair. We do not know whether it had hair."
+      }
+    },
+    {
+      "id": "cracks",
+      "node": "a",
+      "dir": [-44, -33, 2.7],
+      "level": "inference",
+      "title": { "tr": "Çatlamış çamur", "en": "Cracked mud" },
+      "sci": { "tr": "Mevsimlik kuruma", "en": "Seasonal drying" },
+      "see": {
+        "tr": "Çamur kuruyup çok kenarlı parçalara ayrılmış.",
+        "en": "The mud has dried and split into many-sided plates."
+      },
+      "proof": {
+        "tr": "Kayaçlarda, ıslanınca şişen ve kuruyunca çatlayan eski killi topraklar var.",
+        "en": "The rocks hold ancient clay soils that swelled when wet and cracked when dry."
+      },
+      "infer": {
+        "tr": "Yağış yıl içinde düzenli değildi. Yağışlı ve kurak mevsimler birbirini izliyordu.",
+        "en": "Rain did not fall evenly through the year. Wet and dry seasons followed each other."
+      },
+      "guess": { "tr": "Çatlakların yeri ve biçimi.", "en": "The place and shape of the cracks." }
+    },
+    {
+      "id": "skeleton",
+      "node": "b",
+      "at": [13.6, 11.25, 0],
+      "level": "evidence",
+      "title": { "tr": "Çamurdaki iskelet", "en": "Skeleton in the mud" },
+      "sci": { "tr": "Taşkın ovası çamurtaşı", "en": "Floodplain mudstone" },
+      "see": {
+        "tr": "Kırmızı çamurda bir kafatası, omurlar ve kaburgalar. Açık renkli kül bandının altındalar.",
+        "en": "A skull, backbones and ribs in red mud. They lie below the pale ash band."
+      },
+      "proof": {
+        "tr": "Ischigualasto Formasyonu’nun fosilleri nehir kanalı ve taşkın ovası çökellerinde bulunur.",
+        "en": "The fossils of the Ischigualasto Formation are found in river channel and floodplain deposits."
+      },
+      "infer": {
+        "tr": "Çamur, kemikleri örtüp korudu. Alttaki katman önce çökeldi. Bu yüzden iskelet üstündeki külden yaşlıdır.",
+        "en": "Mud covered the bones and preserved them. The lower layer formed first, so the skeleton is older than the ash above it."
+      },
+      "guess": { "tr": "Bu iskeletin yeri ve duruşu.", "en": "The place and pose of this skeleton." }
+    },
+    {
+      "id": "ash",
+      "node": "b",
+      "at": [11.85, 12.15, 0.3],
+      "level": "evidence",
+      "title": { "tr": "Tarih veren katman", "en": "The layer that gives a date" },
+      "sci": { "tr": "Volkanik kül", "en": "Volcanic ash" },
+      "see": {
+        "tr": "Kırmızı katmanların arasında açık renkli, ince bir bant uzanıyor.",
+        "en": "A thin pale band runs between the red layers."
+      },
+      "proof": {
+        "tr": "Formasyonun tabanına yakın kül yaklaşık 231,4, tepesine yakın kül yaklaşık 225,9 milyon yıllık.",
+        "en": "Ash near the base of the formation is about 231.4 million years old, ash near the top about 225.9."
+      },
+      "infer": {
+        "tr": "Külün yaşı ölçülebilir. İki kül arasında kalan bir kemiğin yaşı da bu iki tarihin arasındadır.",
+        "en": "Ash can be dated. A bone found between two ash layers has an age between the two dates."
+      },
+      "guess": {
+        "tr": "Bu duvarın renk sırası ve kalınlıkları.",
+        "en": "The order of colours and the thicknesses in this wall."
+      }
+    },
+    {
+      "id": "eoraptor",
+      "node": "b",
+      "at": [9.95, 10.45, -0.42],
+      "level": "evidence",
+      "title": { "tr": "Küçük dinozor", "en": "Small dinosaur" },
+      "sci": { "tr": "*Eoraptor*", "en": "*Eoraptor*" },
+      "see": {
+        "tr": "İnce, iki ayaklı bir hayvan. Kuyruğu uzun, kolları kısa.",
+        "en": "A slender animal on two legs, with a long tail and short arms."
+      },
+      "proof": {
+        "tr": "Bu formasyonda *Eoraptor* iskeletleri bulundu. Hayvanın boyu yaklaşık 1–1,3 metreydi.",
+        "en": "*Eoraptor* skeletons were found in this formation. The animal was about 1 to 1.3 metres long."
+      },
+      "infer": {
+        "tr": "Bilinen en eski dinozorlardan biridir. İlk dinozorların çoğu küçüktü.",
+        "en": "It is one of the oldest known dinosaurs. Many of the first dinosaurs were small."
+      },
+      "guess": { "tr": "Derinin rengi ve deseni.", "en": "The colour and pattern of the skin." }
+    },
+    {
+      "id": "herrerasaurus",
+      "node": "c",
+      "at": [-7.8, 9.1, 0.15],
+      "level": "evidence",
+      "title": { "tr": "Avcı dinozor", "en": "Hunting dinosaur" },
+      "sci": { "tr": "*Herrerasaurus*", "en": "*Herrerasaurus*" },
+      "see": {
+        "tr": "Kum adasında iki ayak üzerinde duran, uzun kuyruklu bir hayvan.",
+        "en": "An animal with a long tail stands on two legs on the sand bar."
+      },
+      "proof": {
+        "tr": "Kemikleri bu formasyondan biliniyor. Alt katmanlardaki omurgalı buluntularının yaklaşık %11’i dinozor, bazı sayımlarda daha da az.",
+        "en": "Its bones are known from this formation. In the lower beds dinosaurs make up about 11% of the vertebrates found, in some counts even less."
+      },
+      "infer": {
+        "tr": "Bu ovanın en büyük dinozorlarındandı. Yine de dinozorlar burada hayvanların küçük bir bölümüydü.",
+        "en": "It was among the largest dinosaurs of this plain. Even so, dinosaurs were only a small part of the animals here."
+      },
+      "guess": {
+        "tr": "Derinin rengi ve kum adasında durması.",
+        "en": "The skin colour, and that it stands on the sand bar."
+      }
+    },
+    {
+      "id": "river",
+      "node": "c",
+      "dir": [30, -9, 13.8],
+      "level": "evidence",
+      "title": { "tr": "Çamurlu nehir", "en": "Muddy river" },
+      "sci": { "tr": "Nehir kumtaşı", "en": "River sandstone" },
+      "see": {
+        "tr": "Su kahverengi ve bulanık. Ortasında alçak bir kum adası var.",
+        "en": "The water is brown and cloudy. A low sand bar lies in the middle."
+      },
+      "proof": {
+        "tr": "Formasyonun büyük bölümü nehir kanallarında ve taşkın ovasında çökelen kumtaşı, silttaşı ve çamurtaşı.",
+        "en": "Most of the formation is sandstone, siltstone and mudstone laid down in river channels and on their floodplain."
+      },
+      "infer": {
+        "tr": "Kum kanalda birikti. Taşkınlar ince çamuru ovaya yaydı. Kayaç türü bize nehrin yerini gösterir.",
+        "en": "Sand settled in the channel. Floods spread fine mud over the plain. The rock type shows where the river ran."
+      },
+      "guess": {
+        "tr": "Ufuktaki yanardağ ve kıyıdaki atkuyruğu benzeri bitkiler.",
+        "en": "The volcano on the horizon and the horsetail-like plants on the bank."
+      }
+    },
+    {
+      "id": "saurosuchus",
+      "node": "d",
+      "at": [4.8, -13.8, 0.8],
+      "level": "evidence",
+      "title": { "tr": "Dört ayaklı avcı", "en": "Four-legged hunter" },
+      "sci": { "tr": "*Saurosuchus*", "en": "*Saurosuchus*" },
+      "see": {
+        "tr": "Dört ayaklı iri bir hayvan. Kafası derin, sırtı boyunca küçük plakalar diziliyor.",
+        "en": "A big animal on four legs. Its head is deep, and small plates run along its back."
+      },
+      "proof": {
+        "tr": "Ischigualasto Formasyonu’ndan birkaç örneği biliniyor. Bazılarında kafatası da korunmuş.",
+        "en": "Several specimens are known from the Ischigualasto Formation. Some of them preserve parts of the skull."
+      },
+      "infer": {
+        "tr": "Dinozor değildi, timsahların uzak akrabasıydı. Bu ovanın en iri kara avcılarındandı.",
+        "en": "It was not a dinosaur but a distant relative of crocodiles. It was one of the largest land hunters of this plain."
+      },
+      "guess": {
+        "tr": "Rengi. Boyu da kesin değil: tahminler yaklaşık 5,5 ile 9 metre arasında.",
+        "en": "Its colour. Its length is uncertain: estimates run from about 5.5 to 9 metres."
+      }
+    },
+    {
+      "id": "trunk",
+      "node": "d",
+      "at": [6.2, -7.8, 0.3],
+      "level": "evidence",
+      "title": { "tr": "Devrilmiş ağaç", "en": "Fallen tree" },
+      "sci": { "tr": "Silisleşmiş gövde", "en": "Silicified trunk" },
+      "see": {
+        "tr": "Yerde uzun bir gövde yatıyor. Çevresinde seyrek ağaçlar ve çalılar var.",
+        "en": "A long trunk lies on the ground. Scattered trees and shrubs stand around it."
+      },
+      "proof": {
+        "tr": "Formasyonda taşlaşmış gövdeler ve odun kömürü parçaları var. Gövdelerin çoğu orta ve üst katmanlardan.",
+        "en": "The formation holds trunks turned to stone, and pieces of charcoal. Most of the trunks come from its middle and upper beds."
+      },
+      "infer": {
+        "tr": "Nehir boyunda ağaçlar vardı. Odun kömürü, orman yangınları çıktığını gösterir.",
+        "en": "Trees grew along the river. The charcoal points to wildfires."
+      },
+      "guess": {
+        "tr": "Alt katmanlarda çoğunlukla kök izi var. Buradaki ağaç türleri tahmin.",
+        "en": "The lower beds hold mostly root traces. The kinds of trees here are a guess."
+      }
+    }
+  ],
+  "card": {
+    "date": {
+      "level": "evidence",
+      "tr": "Formasyonun tabanına ve tepesine yakın iki kül katmanı yaklaşık 231,4 ve 225,9 milyon yıllık. Alt katmanlar, Geç Triyas’ın Karniyen çağından.",
+      "en": "Two ash layers near the base and the top of the formation are about 231.4 and 225.9 million years old. The lower beds belong to the Carnian age of the Late Triassic."
+    },
+    "continents": {
+      "level": "inference",
+      "tr": "Kıtalar tek bir büyük kıtada, Pangea’da birleşikti. Kullandığımız modelde burası yaklaşık 43° güney enleminde. Modeller farklı sonuç veriyor.",
+      "en": "The continents were joined in one large continent, Pangaea. In the model we use, this place lies at about 43° south. Models give different results."
+    },
+    "climate": {
+      "level": "inference",
+      "tr": "Eski topraklar, yağışlı ve kurak mevsimleri olan bir iklimi gösterir. Kuraklık zaman içinde artıp azaldı.",
+      "en": "Ancient soils point to a climate with wet and dry seasons. How dry it was changed over time."
+    },
+    "land": {
+      "level": "evidence",
+      "tr": "Nehirler ve geniş taşkın ovaları. Kum ve çamur katmanlarının arasında volkanik kül var.",
+      "en": "Rivers and wide floodplains. Volcanic ash lies between the layers of sand and mud."
+    },
+    "plants": {
+      "level": "evidence",
+      "tr": "Tohumlu eğreltilerin yaprak ve gövdeleri ile kozalaklı ağaç gövdeleri biliniyor. Çoğu orta ve üst katmanlardan. Çimen ve çiçek kanıtı bilinmiyor.",
+      "en": "Leaves and trunks of seed ferns and trunks of conifers are known, mostly from the middle and upper beds. No evidence of grass or flowers is known."
+    },
+    "animals": {
+      "level": "evidence",
+      "tr": "*Hyperodapedon* ve *Exaeretodon* en sık bulunan otçullardandı. Alt katmanlardaki buluntuların yaklaşık %11’i dinozor, bazı sayımlarda daha da az.",
+      "en": "*Hyperodapedon* and *Exaeretodon* were among the most common plant eaters. Dinosaurs make up about 11% of the finds in the lower beds, in some counts even less."
+    },
+    "change": {
+      "level": "inference",
+      "tr": "En büyük yok oluştan sonra yaşam toparlandı. İlk dinozorlar ve erken memeliler ortaya çıktı. Pangea’nın bazı bölgeleri kuraktı. Triyas yeni bir kitlesel yok oluşla bitti.",
+      "en": "Life recovered after the largest extinction. The first dinosaurs and early mammals appeared. Some regions of Pangaea were dry. The Triassic ended with another mass extinction."
+    },
+    "turkiye": {
+      "level": "evidence",
+      "tr": "Antalya’da Alakır Çayı Vadisi’nde yaklaşık 212 milyon yıllık resif kireçtaşı blokları var. İçlerinde çok iyi korunmuş mercanlar bulunur.",
+      "en": "In the Alakır Çay valley, Antalya, there are blocks of reef limestone about 212 million years old. They hold very well preserved corals."
+    }
+  },
+  "figure": {
+    "title": { "tr": "İki kül arasındaki kemik", "en": "A bone between two ash layers" },
+    "alt": {
+      "tr": "Üst üste çamur ve kül katmanları. Alttaki külün yaşı 231,4, üsttekinin 225,9 milyon yıl. Kemik ikisinin arasında.",
+      "en": "A pile of mud and ash layers. The lower ash is 231.4, the upper ash 225.9 million years old. A bone lies between them."
+    },
+    "note": {
+      "tr": "Alttaki katman önce çökelir. Kemik alttaki külden genç, üstteki külden yaşlıdır. Kalınlıklar ölçekli değildir.",
+      "en": "The lower layer forms first. The bone is younger than the ash below and older than the ash above. Thicknesses are not to scale."
+    },
+    "labels": [
+      { "tr": "Üst kül: 225,9 milyon yıl", "en": "Ash: 225.9 million years" },
+      { "tr": "Kemik: ikisinin arasında", "en": "Bone: between the two" },
+      { "tr": "Alt kül: 231,4 milyon yıl", "en": "Ash: 231.4 million years" },
+      { "tr": "Genç", "en": "Younger" },
+      { "tr": "Yaşlı", "en": "Older" }
+    ]
+  },
+  "quiz": {
+    "q": {
+      "tr": "Bir kemik 231,4 milyon yıllık külün üstünde, 225,9 milyon yıllık külün altında bulundu. Kemik kaç yıllık olabilir?",
+      "en": "A bone was found above an ash layer 231.4 million years old and below one 225.9 million years old. How old can the bone be?"
+    },
+    "options": [
+      { "tr": "240 milyon yıllık", "en": "240 million years" },
+      { "tr": "220 milyon yıllık", "en": "220 million years" },
+      { "tr": "229 milyon yıllık", "en": "229 million years" }
+    ],
+    "right": 2,
+    "why": {
+      "tr": "Kemik alttaki külden sonra, üstteki külden önce gömüldü. 240 milyon yıl alttaki külden yaşlı, 220 milyon yıl üstteki külden genç olurdu.",
+      "en": "The bone was buried after the lower ash and before the upper ash. 240 million years would be older than the lower ash, 220 million years younger than the upper ash."
+    }
+  },
+  "sources": [
+    { "title": "Curry Rogers et al. 2024, PLOS ONE", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10990230/" },
+    { "title": "Colombi et al. 2012, PLOS ONE", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3515583/" },
+    {
+      "title": "Colombi & Parrish 2004, Geological Society of America",
+      "url": "https://gsa.confex.com/gsa/2004AM/webprogram/Paper79742.html"
+    },
+    {
+      "title": "Frankowiak et al. 2016, Science Advances",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5099983/"
+    }
+  ]
+}

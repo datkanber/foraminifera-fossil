@@ -1,7 +1,8 @@
 import { useEffect, useRef } from "react";
 import GlobeView from "./GlobeView";
 import { Level, Rich } from "./EvidenceCard";
-import { labelled, plain } from "./tourStore";
+import { BEFORE, ERAS } from "../../data/geotime/periods";
+import { cardText, following, labelled, partRows, plain, ranks } from "./tourStore";
 import { CARD_ROWS, TEXT } from "./tourText";
 
 const SHARED_SOURCES = [
@@ -9,12 +10,37 @@ const SHARED_SOURCES = [
   ["timeSource", "https://stratigraphy.org/chart"],
 ];
 
-/** Everything about one period: facts, globe, evidence drawing, question, sources. */
+/** All of Earth history, drawn to scale, and the place of the scene in it. */
+function Parts({ scene, lang }) {
+  const parts = [BEFORE, ...ERAS];
+  const here = (i) => parts[i].id === scene.period.era;
+  return (
+    <div className="vrg-parts">
+      <div className="vrg-strip" aria-hidden="true">
+        {parts.map((p, i) => (
+          <span key={p.id} className={here(i) ? "is-now" : undefined} style={{ flexGrow: p.from - p.to, background: p.color }} />
+        ))}
+        <i style={{ left: `${(1 - scene.age / BEFORE.from) * 100}%` }} />
+      </div>
+      <dl className="vrg-facts">
+        {partRows(lang).map(([name, story, when], i) => (
+          <div key={name} aria-current={here(i) ? "true" : undefined}>
+            <dt>{name} <span>{when}</span></dt>
+            <dd>{story}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+}
+
+/** Everything about one period: task, facts, time, globe, evidence drawing, question, sources. */
 export default function SceneCard({ tour, state, onClose }) {
   const { scene, lang } = state;
   const t = TEXT[lang];
   const { figure, quiz } = scene;
   const given = state.answers[scene.id];
+  const after = given === quiz.right && following(scene);
   const box = useRef(null);
   useEffect(() => { box.current.scrollTop = 0; }, [scene]);
 
@@ -26,16 +52,25 @@ export default function SceneCard({ tour, state, onClose }) {
       </header>
       <div ref={box}>
         <dl className="vrg-facts">
+          {[["task", scene.task[lang]], ["goal", scene.goal[lang]], ["time", ranks(scene, lang)]].map(([key, text]) => (
+            <div key={key}>
+              <dt>{t[key]}</dt>
+              <dd>{text}</dd>
+            </div>
+          ))}
           {CARD_ROWS.map((key) => (
             <div key={key}>
               <dt>
                 {t.card[key]}
                 <Level level={scene.card[key].level} lang={lang} />
               </dt>
-              <dd><Rich text={scene.card[key][lang]} /></dd>
+              <dd><Rich text={cardText(scene, key, lang)} /></dd>
             </div>
           ))}
         </dl>
+
+        <h3>{t.partsTitle}</h3>
+        <Parts scene={scene} lang={lang} />
 
         <h3>{t.globeTitle}</h3>
         <GlobeView key={scene.id} scene={scene} lang={lang} />
@@ -62,6 +97,11 @@ export default function SceneCard({ tour, state, onClose }) {
           <p role="status">
             {given != null && (given === quiz.right ? <>{t.right} <Rich text={quiz.why[lang]} /></> : t.wrong)}
           </p>
+          {after && (
+            <button type="button" className="vrg-next" onClick={() => { onClose(); tour.open(after.id); }}>
+              {t.onward(after.period.name[lang])}
+            </button>
+          )}
         </section>
 
         <h3>{t.sources}</h3>

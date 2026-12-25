@@ -5,6 +5,15 @@
   "title": { "tr": "Jura ırmak ovası", "en": "Jurassic floodplain" },
   "when": { "tr": "150 milyon yıl önce", "en": "150 million years ago" },
   "where": { "tr": "Morrison Formasyonu, ABD", "en": "Morrison Formation, USA" },
+  "epoch": { "tr": "Geç Jura epoku", "en": "Late Jurassic Epoch" },
+  "task": {
+    "tr": "Canlıları gözlemle ve dönemin kıta haritasını incele.",
+    "en": "Observe the living things and examine the map of the continents at that time."
+  },
+  "goal": {
+    "tr": "Canlıların dağılımını coğrafyayla ilişkilendirmek.",
+    "en": "Relate the distribution of living things to geography."
+  },
   "map": { "time": 150, "then": [-36.5, 38.1], "now": [-109.3, 40.44] },
   "thumb": [-52, 4, 56],
   "nodes": {

@@ -4,11 +4,19 @@ const LanguageContext = createContext();
 
 export const LanguageProvider = ({ children }) => {
   const [lang, setLang] = useState(() => {
-    return localStorage.getItem('foram_lang') || 'tr';
+    try {
+      return localStorage.getItem('foram_lang') || 'tr';
+    } catch {
+      return 'tr'; // this browser refuses storage
+    }
   });
 
   useEffect(() => {
-    localStorage.setItem('foram_lang', lang);
+    try {
+      localStorage.setItem('foram_lang', lang);
+    } catch {
+      // Without storage the choice lasts one visit.
+    }
     document.documentElement.lang = lang;
   }, [lang]);
 

@@ -1,10 +1,46 @@
 // International Chronostratigraphic Chart v2026/06 (ICS): start and end of each
 // period in million years before today, with the chart's official colours.
 export const ERAS = [
-  { id: "paleozoic", name: { tr: "Paleozoyik", en: "Paleozoic" } },
-  { id: "mesozoic", name: { tr: "Mezozoyik", en: "Mesozoic" } },
-  { id: "cenozoic", name: { tr: "Senozoyik", en: "Cenozoic" } },
+  {
+    id: "paleozoic", from: 538.8, to: 251.902, color: "#99C08D",
+    name: { tr: "Paleozoyik", en: "Paleozoic" },
+    life: { tr: "eski yaşam", en: "ancient life" },
+    story: {
+      tr: "Deniz canlıları çeşitlendi. Bitkiler ve hayvanlar karaya yayıldı, ilk ormanlar oluştu.",
+      en: "Sea life diversified. Plants and animals spread onto land, and the first forests grew.",
+    },
+  },
+  {
+    id: "mesozoic", from: 251.902, to: 66, color: "#67C5CA",
+    name: { tr: "Mezozoyik", en: "Mesozoic" },
+    life: { tr: "orta yaşam", en: "middle life" },
+    story: {
+      tr: "Dinozorlar ortaya çıktı ve çeşitlendi. Pangea süperkıtası parçalandı.",
+      en: "Dinosaurs appeared and diversified. The supercontinent Pangaea broke apart.",
+    },
+  },
+  {
+    id: "cenozoic", from: 66, to: 0, color: "#F2F91D",
+    name: { tr: "Senozoyik", en: "Cenozoic" },
+    life: { tr: "yeni yaşam", en: "recent life" },
+    story: {
+      tr: "Memeliler çeşitlendi. Son bölümünde buzullar tekrar tekrar büyüdü ve insanlar yayıldı.",
+      en: "Mammals diversified. Late in this era ice sheets grew again and again, and humans spread.",
+    },
+  },
 ];
+
+// Not a period and not an era: three eons, the longest part of Earth history.
+export const BEFORE = {
+  id: "precambrian", from: 4567, to: 538.8, color: "#F74370",
+  name: { tr: "Prekambriyen", en: "Precambrian" },
+  life: { tr: "Kambriyen öncesi", en: "before the Cambrian" },
+  when: { tr: "4,6 milyar–539 milyon yıl önce", en: "4.6 billion–539 million years ago" },
+  story: {
+    tr: "Hadeen, Arkeen ve Proterozoyik eonları: Dünya tarihinin yaklaşık %88’i. İlk yaşam başladı, atmosferde oksijen arttı, çok hücreli canlılar gelişti.",
+    en: "The Hadean, Archean and Proterozoic Eons: about 88% of Earth’s history. Life began, oxygen built up in the air, and living things with many cells developed.",
+  },
+};
 
 export const PERIODS = [
   { id: "cambrian", era: "paleozoic", name: { tr: "Kambriyen", en: "Cambrian" }, from: 538.8, to: 486.85, color: "#7FA056" },
